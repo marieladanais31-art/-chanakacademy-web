@@ -121,5 +121,21 @@
       "sisProgramId": "wyoming-esa",
       "approvedServiceName": "Monthly Virtual Academic Support Package & Initial Academic Assessment & ILP Setup"
     }
-  ]
+  ],
+  "microschool": {
+    "partnershipModel": "Institutional Alliance (Microschool / Academic Partner)",
+    "affiliation": {
+      "hasInstitutionalCost": true,
+      "publishPublicPercentages": false,
+      "agreementDocument": "Acuerdo Marco / Master Agreement (delivered in writing after initial meeting)",
+      "summaryEs": "Abrir o afiliarse como Microschool / Academic Partner es una alianza institucional con coste de afiliación y condiciones económicas propias entregadas por escrito en el Acuerdo Marco tras la reunión inicial, sin porcentajes ni cifras internas públicas.",
+      "summaryEn": "Opening or affiliating as a Microschool / Academic Partner is an institutional partnership with an affiliation fee and specific financial terms delivered in writing in the Master Agreement after the initial meeting, with no public percentages or internal figures."
+    },
+    "familyFunding": {
+      "privatePaymentEverywhere": true,
+      "esaSelectUsStatesOnly": true,
+      "esaConditionsEs": "La Microschool opera con pago privado de las familias en cualquier país o estado. Únicamente en determinados estados de EE. UU. las familias pueden usar fondos ESA para cubrir servicios elegibles, sujeto a la normativa del programa estatal, la aprobación vigente del proveedor y la elegibilidad del estudiante.",
+      "esaConditionsEn": "The Microschool operates with private family payments in any country or state. Only in select U.S. states may families use ESA funds for eligible services, subject to state program regulations, active provider approval, and student eligibility."
+    }
+  }
 }
