@@ -10,11 +10,13 @@ from site_i18n import T, LINKS, FAQ
 import notice_content
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(ROOT, 'data', 'chanak-catalog.json'), 'r', encoding='utf-8') as _cf:
+    CATALOG = json.load(_cf)
+
 BASE = 'https://www.chanakacademy.org'
-V = '20261117'
+V = '20261202'
 LANGS = ['es', 'en', 'ca', 'fr', 'pt']
-STATES = [('Florida', '/florida-home-education/'), ('Arizona', '/arizona/'), ('Utah', '/utah/'), ('Wyoming', '/wyoming/'),
-          ('Alabama', '/alabama/'), ('South Carolina', '/south-carolina/'), ('New Hampshire', '/new-hampshire/')]
+STATES = [(s['name'], s['url']) for s in CATALOG['esaStates']]
 IMG = '/assets/img/gen/'
 
 
@@ -103,9 +105,11 @@ def head(lang, title, desc, canonical, alternates, extra_ld=''):
 def header(lang, lang_urls):
     L = LINKS[lang]
     langs = ''.join(f'<a href="{lang_urls[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else '') + f'>{l.upper()}</a>' for l in LANGS if l in lang_urls)
+    es_en = ''.join(f'<a href="{lang_urls[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else '') + f'>{l.upper()}</a>' for l in ('es', 'en') if l in lang_urls)
     return f'''<div class="cx-top"><div class="cx-wrap cx-top-in"><span>{t('top', lang)}</span><a href="https://sis.chanakacademy.org/login" rel="noopener">{t('n_portal', lang)} →</a></div></div>
 <header class="cx-head"><div class="cx-wrap cx-head-in">
 <a class="cx-brand" href="{L['home']}"><img src="/assets/chanak-logo.png" alt="Chanak International Academy" width="74" height="48"><span><b>Chanak International Academy</b><small>{t('brand_sub', lang)}</small></span></a>
+<span class="cx-langs cx-langs-top" aria-label="ES / EN">{es_en}</span>
 <button class="cx-burger" type="button" aria-expanded="false" aria-controls="cx-nav">☰ {t('menu', lang)}</button>
 <nav class="cx-nav" id="cx-nav" aria-label="{t('menu', lang)}">
 <div class="cx-dropdown"><a href="{L['hs']}">{t('n_hs', lang)} ▾</a><div class="cx-dropdown-menu"><a href="{L['hs']}#planes">{t('m_opt_guiado', lang)}</a><a href="{L['hs']}#full-enrollment">{t('m_opt_full', lang)}</a></div></div>
@@ -194,7 +198,14 @@ def home(lang):
     out += f'<div role="note" style="padding:14px 22px;text-align:center;background:#eaf5f1;color:#103d4b;font:600 14px system-ui,sans-serif">{t("acc_note", lang, u=L["acc"])}</div>\n'
     out += header(lang, {l: LINKS[l]['home'] for l in LANGS})
     pills = ''.join(f'<a href="{u}">{n}</a>' for n, u in STATES)
-    faq_html = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)
+    def format_faq_answer(q, a):
+        esc = html.escape(a)
+        if 'tarifas' in q.lower() or 'fees' in q.lower() or 'tarifes' in q.lower() or 'tarifs' in q.lower() or 'mensalidades' in q.lower():
+            fees_label = 'página de tarifas (/tarifas/)' if lang == 'es' else 'tuition &amp; fees (/tarifas/)'
+            esa_label = 'Fondos ESA (/scholarships/)' if lang == 'es' else 'State ESA Funds (/scholarships/)'
+            return f'{esc} <a href="{L["fees"]}">{fees_label}</a> · <a href="/scholarships/">{esa_label}</a>'
+        return esc
+    faq_html = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{format_faq_answer(q, a)}</p></details>' for q, a in faq)
     def route(key, img, url, url2=None, cta2=None):
         b2 = f'<a class="cx-btn cx-btn-o" href="{url2}">{cta2}</a>' if url2 else ''
         return f'''<article class="cx-route" id="{key}"><img src="{IMG}{img}.webp" alt="{html.escape(t(key + '_alt', lang))}" width="1200" height="800" loading="lazy" decoding="async">
@@ -299,16 +310,19 @@ def home(lang):
 # ───────────────────────── TARIFAS ─────────────────────────
 PRICING = {
     'cycle': '2026-2027',
-    'full_enrollment': [  # USD, igual en todos los países
-        dict(g='K–5', fee=295, m=275, q=687.50, y=3045),
-        dict(g='6–8', fee=295, m=320, q=800, y=3495),
-        dict(g='9–12', fee=295, m=365, q=912.50, y=3945)],
+    'full_enrollment': [
+        dict(
+            g=tier['band'],
+            fee=CATALOG['offCampus']['viaB']['setupFeeUsd'],
+            m=tier['monthlyUsd'],
+            q=tier['quarterlyUsd'],
+            y=tier['annualTotalUsd'],
+        )
+        for tier in CATALOG['offCampus']['viaB']['tiers']
+    ],
     'guided': [  # (país es, país en, mensualidad, matrícula anual)
         ('España', 'Spain', 'US$80/mes · <b>70 €/mes</b>', 'US$80/mo · <b>€70/mo</b>', '180 €', 'es'),
-        ('México', 'Mexico', '$3,500 MXN/mes', 'MXN 3,500/mo', '$4,500 MXN', 'mx'),
-        ('Panamá', 'Panama', 'US$80/mes', 'US$80/mo', 'US$180', 'pa'),
-        ('Colombia', 'Colombia', '$225.000 COP/mes', 'COP 225,000/mo', '$575.000 COP', 'co'),
-        ('Internacional', 'International', 'US$80/mes', 'US$80/mo', 'US$180', 'global')],
+        ('Latinoamérica y resto del mundo (fuera de EE. UU.)', 'Latin America & International (outside U.S.)', 'US$80/mes', 'US$80/mo', 'US$180', 'global')],
     'dual': [
         ('España', 'Spain', '110 € · 129 € · 148 € · 167 €/mes <small>itinerarios de 4, 3 y 2 años e intensivo</small>', '€110 · €129 · €148 · €167/mo <small>4-, 3-, 2-year and intensive tracks</small>', '210 €', '35 €'),
         ('México', 'Mexico', 'desde $3,400 MXN/mes <small>$4,100 · $5,800 · $6,500 según el itinerario</small>', 'from MXN 3,400/mo <small>3,400 · 4,100 · 5,800 · 6,500 by track</small>', '$4,300 MXN', '$850 MXN'),
@@ -348,7 +362,14 @@ def tarifas(lang):
         {"@type": "Offer", "name": "Dual Diploma · Spain (4-year track)", "price": "110", "priceCurrency": "EUR", "description": "Monthly fee, 10 payments; €210 enrollment", "seller": {"@id": BASE + "/#school"}}]}
     out = head(lang, title, desc, url, alternates, ld(ORG_LD, crumbs, offers, faq_ld(faq)))
     out += header(lang, {'es': '/tarifas/', 'en': '/en/tuition/'})
-    faq_html = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)
+    def format_faq_answer(q, a):
+        esc = html.escape(a)
+        if 'tarifas' in q.lower() or 'fees' in q.lower() or 'tarifes' in q.lower() or 'tarifs' in q.lower() or 'mensalidades' in q.lower():
+            fees_label = 'página de tarifas (/tarifas/)' if lang == 'es' else 'tuition &amp; fees (/tarifas/)'
+            esa_label = 'Fondos ESA (/scholarships/)' if lang == 'es' else 'State ESA Funds (/scholarships/)'
+            return f'{esc} <a href="{L["fees"]}">{fees_label}</a> · <a href="/scholarships/">{esa_label}</a>'
+        return esc
+    faq_html = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{format_faq_answer(q, a)}</p></details>' for q, a in faq)
     out += f'''<main id="main">
 <section class="cx-navy cx-phead"><div class="cx-wrap">
 <nav class="cx-crumbs" aria-label="Breadcrumb"><a href="{L['home']}">Chanak</a> › {tx('Tarifas', 'Tuition')}</nav>
@@ -358,25 +379,25 @@ def tarifas(lang):
 </div></section>
 
 <section class="cx-sec" id="homeschool"><div class="cx-wrap">
-<div class="cx-eyebrow">Off-Campus K–12</div><h2>{tx('Homeschool: dos planes, disponibles en todos los países', 'Homeschool: two plans, available in every country')}</h2>
+<div class="cx-eyebrow">Off-Campus K–12</div><h2>{tx('Off-Campus K–12: dos vías claras', 'Off-Campus K–12: two clear pathways')}</h2>
 <div class="cx-plans">
-<div class="cx-plan"><div class="tagline">{tx('La familia lidera', 'The family leads')}</div><h3>{tx('Homeschool Guiado', 'Guided Homeschool')}</h3>
-<p class="amount">US$80<small style="font-size:1rem">/{tx('mes', 'mo')}</small></p><p class="eq">{tx('70 €/mes en España · matrícula anual 180 €', '€70/mo in Spain · €180 annual enrollment fee')}</p>
-<ul class="cx-list"><li>{tx('Diagnóstico académico y PEI', 'Academic diagnostic and individual plan')}</li><li>{tx('Mentoría familiar mensual', 'Monthly family mentoring')}</li><li>{tx('Plataforma, seguimiento e informes', 'Platform, tracking and reports')}</li><li>{tx('Currículo a elegir: A.C.E., LIFEPAC, Christian Light o Chanak Flex', 'Choice of curriculum: A.C.E., LIFEPAC, Christian Light or Chanak Flex')}</li></ul>
-<div class="cx-btns"><a class="cx-btn cx-btn-o" href="{L['hs']}">{tx('Ver el plan →', 'See the plan →')}</a></div></div>
-<div class="cx-plan feat"><div class="tagline">{tx('Matrícula escolar completa', 'Full school enrollment')}</div><h3>Full Enrollment · Guided Virtual School</h3>
-<p class="amount">{tx('desde', 'from')} US$275<small style="font-size:1rem">/{tx('mes', 'mo')}</small></p><p class="eq">{tx('10 mensualidades · matrícula anual US$295 · mismo precio en USD en todos los países', '10 monthly payments · US$295 annual enrollment fee · same USD price in every country')}</p>
-<ul class="cx-list"><li>{tx('Tres clases en vivo de inglés (ELA) por semana', 'Three live English (ELA) classes per week')}</li><li>{tx('Mentoría individual semanal y Life Skills en vivo', 'Weekly one-to-one mentoring and live Life Skills')}</li><li>{tx('Currículo, plataformas, evaluación y boletines', 'Curriculum, platforms, assessment and report cards')}</li><li>{tx('Expediente y diploma al cumplir los requisitos', 'Transcript and diploma once requirements are met')}</li></ul>
-<div class="cx-btns"><a class="cx-btn cx-btn-t" href="{L['hs']}">{tx('Ver el plan →', 'See the plan →')}</a></div></div>
+<div class="cx-plan"><div class="tagline">{tx('Vía A · Solo fuera de EE. UU.', 'Pathway A · Outside the U.S. Only')}</div><h3>{tx('Homeschool Guiado', 'Guided Homeschool')}</h3>
+<p class="amount">70 € / US$80<small style="font-size:1rem">/{tx('mes', 'mo')}</small></p><p class="eq">{tx('70 €/mes (matrícula 180 €) en España · US$80/mes (matrícula US$180) en Latinoamérica y resto del mundo · No disponible en EE. UU.', '€70/mo (€180 setup) in Spain · US$80/mo (US$180 setup) in Latin America &amp; International · Not available in the U.S.')}</p>
+<ul class="cx-list"><li>{tx('Diagnóstico académico y PEI', 'Academic diagnostic and individual plan')}</li><li>{tx('Mentoría familiar mensual', 'Monthly family mentoring')}</li><li>{tx('Plataforma, seguimiento e informes', 'Platform, tracking and reports')}</li><li>{tx('Materiales curriculares aparte (A.C.E., LIFEPAC, CLE o Chanak Flex)', 'Curriculum materials separate (A.C.E., LIFEPAC, CLE or Chanak Flex)')}</li></ul>
+<div class="cx-btns"><a class="cx-btn cx-btn-o" href="{L['hs']}">{tx('Ver Vía A →', 'See Pathway A →')}</a></div></div>
+<div class="cx-plan feat"><div class="tagline">{tx('Vía B · EE. UU., Fondos ESA e Internacional', 'Pathway B · U.S., ESA Funds &amp; International')}</div><h3>Full Enrollment · {tx('Programa EE. UU.', 'U.S. Program')}</h3>
+<p class="amount">{tx('desde', 'from')} US$275<small style="font-size:1rem">/{tx('mes', 'mo')}</small></p><p class="eq">{tx('10 mensualidades · matrícula anual US$295 · escala única oficial en USD', '10 monthly payments · US$295 initial setup/ILP · single official USD scale')}</p>
+<ul class="cx-list"><li>{tx('Mentoría individual semanal y Life Skills & Leadership', 'Weekly 1:1 mentoring and Life Skills &amp; Leadership')}</li><li>{tx('Seguimiento académico y prueba estandarizada', 'Academic tracking and standardized testing')}</li><li>{tx('ClassWallet (AZ, AL, SC, NH): trimestral por adelantado · Odyssey (UT, WY) y EMA (FL): mensual', 'ClassWallet (AZ, AL, SC, NH): quarterly in advance · Odyssey (UT, WY) &amp; EMA (FL): monthly')}</li><li>{tx('Prueba Diagnóstica de entrada independiente: $58 USD', 'Standalone Academic Diagnostic: $58 USD')}</li></ul>
+<div class="cx-btns"><a class="cx-btn cx-btn-t" href="{L['hs']}#full-enrollment">{tx('Ver Vía B →', 'See Pathway B →')}</a><a class="cx-btn cx-btn-o" href="/scholarships/">{tx('Fondos ESA (EE. UU.) →', 'U.S. ESA Funds →')}</a></div></div>
 </div>
 
-<h3 style="margin-top:44px">Full Enrollment · {tx('mensual, trimestral o anual', 'monthly, quarterly or annual')}</h3>
-<div class="cx-table-w"><table class="cx-table"><thead><tr><th>{tx('Etapa', 'Level')}</th><th>{tx('Mensual', 'Monthly')}</th><th>{tx('Trimestral', 'Quarterly')}</th><th>{tx('Anual', 'Annual')}</th><th>{tx('Matrícula anual', 'Annual enrollment fee')}</th><th>{tx('Total del curso', 'Total per year')}</th></tr></thead><tbody>{fe_rows}</tbody></table></div>
-<p class="cx-note">{tx('La matrícula anual se cobra una sola vez por estudiante y curso, sea cual sea la forma de pago. Importes en dólares estadounidenses; si pagas en tu moneda local, te confirmamos el total exacto antes de formalizar. Impuestos o comisiones, si aplican, se muestran antes del pago.', 'The annual enrollment fee is charged once per student per school year, whichever payment schedule you choose. Amounts in U.S. dollars; if you pay in your local currency we confirm the exact total before you enroll. Any taxes or fees are shown before payment.')}</p>
+<h3 style="margin-top:44px">{tx('Vía B · Full Enrollment / Programa EE. UU. (escala oficial en USD)', 'Pathway B · Full Enrollment / U.S. Program (official USD scale)')}</h3>
+<div class="cx-table-w"><table class="cx-table"><thead><tr><th>{tx('Etapa', 'Level')}</th><th>{tx('Mensual (10 meses)', 'Monthly (10 mos)')}</th><th>{tx('Trimestral (3 meses)', 'Quarterly (3 mos)')}</th><th>{tx('Anual colegiatura', 'Annual tuition')}</th><th>{tx('Matrícula / ILP', 'Setup / ILP')}</th><th>{tx('Total del curso', 'Total per year')}</th></tr></thead><tbody>{fe_rows}</tbody></table></div>
+<p class="cx-note">{tx('En ClassWallet (Arizona, Alabama, South Carolina, New Hampshire) la facturación es trimestral por adelantado (3 meses juntos + $295 inicial en el primer pago; en Alabama ajustado al tope anual de $2,000/estudiante). En Odyssey (Utah, Wyoming) y EMA (Florida) es mensual a mes vencido / servicio prestado.', 'On ClassWallet (Arizona, Alabama, South Carolina, New Hampshire), billing is quarterly in advance (3 months together + $295 initial setup on first payment; Alabama adjusted to the $2,000/student annual cap). On Odyssey (Utah, Wyoming) and EMA (Florida), billing is monthly as services are rendered.')}</p>
 
-<h3 style="margin-top:44px">{tx('Homeschool Guiado · por país', 'Guided Homeschool · by country')}</h3>
-<div class="cx-table-w"><table class="cx-table"><thead><tr><th>{tx('País', 'Country')}</th><th>{tx('Mensualidad', 'Monthly fee')}</th><th>{tx('Matrícula anual', 'Annual enrollment fee')}</th></tr></thead><tbody>{g_rows}<tr><td><b>{tx('Estados Unidos', 'United States')}</b></td><td colspan="2">{tx('Con fondos ESA o pago privado según tu estado.', 'With ESA funds or private pay depending on your state.')} <a href="/scholarships/">{tx('Ver estados →', 'See states →')}</a></td></tr></tbody></table></div>
-<p class="cx-note">{tx('La equivalencia en euros es una tarifa comercial fija, no un tipo de cambio. Materiales curriculares no incluidos.', 'The euro equivalent is a fixed commercial rate, not a live exchange rate. Curriculum materials not included.')}</p>
+<h3 style="margin-top:44px">{tx('Vía A · Homeschool Guiado (solo fuera de EE. UU.)', 'Pathway A · Guided Homeschool (outside the U.S. only)')}</h3>
+<div class="cx-table-w"><table class="cx-table"><thead><tr><th>{tx('Región', 'Region')}</th><th>{tx('Mensualidad', 'Monthly fee')}</th><th>{tx('Matrícula anual', 'Annual enrollment fee')}</th></tr></thead><tbody>{g_rows}<tr><td><b>{tx('Estados Unidos', 'United States')}</b></td><td colspan="2">{tx('No disponible (aplica Vía B / Programa EE. UU. con fondos ESA o pago privado).', 'Not available (Pathway B / U.S. Program applies with ESA funds or private pay).')} <a href="/scholarships/">{tx('Ver 7 estados ESA →', 'See 7 ESA states →')}</a></td></tr></tbody></table></div>
+<p class="cx-note">{tx('Materiales curriculares aparte. Prueba Diagnóstica / Academic Diagnostic transversal de entrada: $58 USD.', 'Curriculum materials separate. Entry Academic Diagnostic assessment: $58 USD.')} <a href="{L['diag']}">{tx('Ver diagnóstico →', 'View diagnostic →')}</a></p>
 </div></section>
 
 <section class="cx-sec cx-soft" id="dual"><div class="cx-wrap">

@@ -46,10 +46,11 @@ body.cx-page{margin:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',s
 .cx-dropdown:hover .cx-dropdown-menu,.cx-dropdown:focus-within .cx-dropdown-menu{display:block}
 .cx-dropdown-menu a{display:block;padding:9px 18px;color:var(--navy);font-size:.88rem;font-weight:600;text-decoration:none;border-radius:0}
 .cx-dropdown-menu a:hover{background:var(--off);color:var(--teal-d)}
-.cx-langs{display:flex;gap:2px;margin-left:8px;border:1px solid var(--border);border-radius:999px;padding:3px}
-.cx-langs a{padding:.2rem .5rem;font-size:.74rem;border-radius:999px;font-weight:700;color:var(--muted)}
+.cx-langs{display:inline-flex;gap:2px;margin-left:8px;border:1px solid var(--border);border-radius:999px;padding:3px;flex-shrink:0}
+.cx-langs-top{margin-left:auto;margin-right:4px}
+.cx-langs a{padding:.2rem .55rem;font-size:.74rem;border-radius:999px;font-weight:700;color:var(--muted);text-decoration:none}
 .cx-langs a[aria-current]{background:var(--navy);color:#fff}
-.cx-burger{display:none;margin-left:auto;background:none;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1.1rem;cursor:pointer;color:var(--navy)}
+.cx-burger{display:none;margin-left:4px;background:none;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1.1rem;cursor:pointer;color:var(--navy)}
 @media(max-width:1419px){
   .cx-burger{display:block}
   .cx-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:14px 20px 20px;border-bottom:1px solid var(--border);box-shadow:var(--sh)}
@@ -57,7 +58,7 @@ body.cx-page{margin:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',s
   .cx-nav a{padding:.8rem .6rem}
   .cx-dropdown-menu{position:static;display:block;background:var(--off);border:none;box-shadow:none;border-radius:8px;padding:4px 0 4px 12px;margin:4px 0 8px;min-width:auto}
   .cx-dropdown-menu a{padding:.6rem .8rem;font-size:.84rem}
-  .cx-langs{align-self:flex-start;margin:8px 0}
+  .cx-nav .cx-langs{align-self:flex-start;margin:8px 0}
   .cx-brand small{display:none}
 }
 
@@ -98,11 +99,8 @@ body.cx-page{margin:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',s
 .cx-route li::before,.cx-list li::before{content:"✓";position:absolute;left:0;color:var(--teal-d);font-weight:800}
 .cx-price,.cx-route-badge{font-size:.86rem;background:var(--off);border:1px solid var(--border);border-radius:10px;padding:.65rem .85rem;margin-bottom:1.1rem;color:var(--navy);font-weight:600}
 .cx-price b,.cx-route-badge b{color:var(--navy);font-weight:700}
-.cx-route .cx-btns{margin-top:auto}
-.cx-route .cx-btn{flex:1}
-@media(max-width:960px){.cx-routes{grid-template-columns:1fr}}
-.cx-route .cx-btns{margin-top:auto}
-.cx-route .cx-btn{flex:1}
+.cx-route .cx-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.cx-route .cx-btn{flex:1 1 160px;white-space:nowrap;border-radius:12px;padding:.75rem 1.1rem;line-height:1.25}
 @media(max-width:960px){.cx-routes{grid-template-columns:1fr}}
 
 /* Dos columnas con imagen */

@@ -52,13 +52,13 @@
       tuition_pep_912: "High School (Grades 9–12): <strong>$365 / month</strong> (10 payments · $3,650 / year) · Item ID: 20172870",
       tuition_pep_setup: "Initial Academic Assessment &amp; Setup Fee: <strong>$295 one-time fee</strong> (Item ID: 20174498 · Status: In Review · subject to specific scholarship line authorization)",
       tuition_pep_footnote: "Curriculum materials are parent-selected and purchased separately. This program provides instructional support and progress monitoring; it does not constitute full private school enrollment or school-of-record transcript services.",
-      tuition_private_header: "Full Private School Tuition (Off-Campus K–12)",
-      tuition_private_badge: "School of Record · Private K–12 Tuition",
-      tuition_private_annual: "Comprehensive Annual Tuition: <strong>~$4,500 – $5,400 / academic year</strong>",
-      tuition_private_installments: "Flexible payment: Quarterly installments of <strong>~$1,125 – $1,350</strong> or 10-month plans.",
-      tuition_private_k5: "Elementary (Grades 1–5): $1,125 / quarter ($4,500 / year)",
-      tuition_private_68: "Middle School (Grades 6–8): $1,237.50 / quarter ($4,950 / year)",
-      tuition_private_912: "High School (Grades 9–12): $1,350 / quarter ($5,400 / year)",
+      tuition_private_header: "Full Enrollment / U.S. Program (Off-Campus K–12)",
+      tuition_private_badge: "Pathway B · Full Enrollment K–12",
+      tuition_private_annual: "Annual Total: <strong>$3,045 – $3,945 USD / academic year</strong>",
+      tuition_private_installments: "ClassWallet (AZ, AL, SC, NH): <strong>quarterly in advance</strong> ($825–$1,095/qtr + $295 setup). Odyssey (UT, WY) &amp; EMA (FL): <strong>monthly</strong>.",
+      tuition_private_k5: "Elementary (Grades K–5): $275/mo ($825/quarter · $3,045/year incl. $295 setup)",
+      tuition_private_68: "Middle School (Grades 6–8): $320/mo ($960/quarter · $3,495/year incl. $295 setup)",
+      tuition_private_912: "High School (Grades 9–12): $365/mo ($1,095/quarter · $3,945/year incl. $295 setup)",
       tuition_private_inclusions: "Includes School of Record administration under FLDOE #134620, official transcript issuance, graduation credit audit, and American High School Diploma.",
       tuition_private_funding: "Fully eligible for state programs covering out-of-state/online private school tuition (Arizona ESA via ClassWallet, Utah Fits All via Odyssey, New Hampshire EFA, etc.).",
       tuition_private_footnote: "Textbooks and curriculum materials (A.C.E. PACEs, LIFEPAC, or CLE) are purchased separately by parents according to the student's individualized plan.",
@@ -176,7 +176,7 @@ page_title: "Chanak Academy & State Education Funding | ClassWallet, Odyssey & E
       serv_setup_period: "one-time fee / initial payment",
       serv_monthly_badge: "Monthly Guided Academic Support",
       serv_monthly_lead: "Continuous pedagogical guidance and weekly accountability tailored to each academic stage:",
-      grade_k5_title: "Elementary School (Grades 1–5)",
+      grade_k5_title: "Elementary School (Grades K–5)",
       grade_k5_rate: "$275",
       grade_68_title: "Middle School (Grades 6–8)",
       grade_68_rate: "$320",
@@ -443,13 +443,13 @@ page_title: "Chanak Academy & State Education Funding | ClassWallet, Odyssey & E
       tuition_pep_912: "Bachillerato (Grados 9–12): <strong>$365 / mes</strong> (10 cuotas · $3,650 / año) · Item ID: 20172870",
       tuition_pep_setup: "Cuota Inicial de Evaluación Académica y Apertura: <strong>$295 pago único</strong> (Item ID: 20174498 · En revisión · sujeta a autorización de línea de beca)",
       tuition_pep_footnote: "Los materiales curriculares son elegidos y adquiridos por separado por la familia. Este servicio proporciona apoyo pedagógico y seguimiento; no constituye matrícula escolar completa ni emite transcripts o diplomas escolares.",
-      tuition_private_header: "Colegiatura de Escuela Privada (Off-Campus K–12)",
-      tuition_private_badge: "Escuela de Registro · Colegiatura K–12",
-      tuition_private_annual: "Colegiatura Anual Completa: <strong>~$4,500 – $5,400 USD / año</strong>",
-      tuition_private_installments: "Opciones de pago: Cuotas trimestrales de <strong>~$1,125 – $1,350</strong> o planes de 10 mensualidades.",
-      tuition_private_k5: "Primaria (Grados 1–5): $1,125 / trimestre ($4,500 / año)",
-      tuition_private_68: "Secundaria (Grados 6–8): $1,237.50 / trimestre ($4,950 / año)",
-      tuition_private_912: "Bachillerato (Grados 9–12): $1,350 / trimestre ($5,400 / año)",
+      tuition_private_header: "Full Enrollment / Programa EE. UU. (Off-Campus K–12)",
+      tuition_private_badge: "Vía B · Full Enrollment K–12",
+      tuition_private_annual: "Total Anual Oficial: <strong>$3,045 – $3,945 USD / año académico</strong>",
+      tuition_private_installments: "ClassWallet (AZ, AL, SC, NH): <strong>trimestral por adelantado</strong> ($825–$1,095/trim + $295 inicial). Odyssey (UT, WY) y EMA (FL): <strong>mensual</strong>.",
+      tuition_private_k5: "Primaria (Grados K–5): $275/mes ($825/trimestre · $3,045/año incl. $295 inicial)",
+      tuition_private_68: "Secundaria (Grados 6–8): $320/mes ($960/trimestre · $3,495/año incl. $295 inicial)",
+      tuition_private_912: "Bachillerato (Grados 9–12): $365/mes ($1,095/trimestre · $3,945/año incl. $295 inicial)",
       tuition_private_inclusions: "Incluye administración de Escuela de Registro (FLDOE #134620), emisión de transcripts oficiales, auditoría de créditos y diploma de High School.",
       tuition_private_funding: "Elegible para fondos estatales que financian colegiatura privada a distancia (Arizona ESA vía ClassWallet, Utah Fits All vía Odyssey, New Hampshire EFA, etc.).",
       tuition_private_footnote: "Los libros y materiales curriculares se adquieren de forma independiente según el Plan Educativo Individualizado.",
@@ -803,8 +803,8 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       walletClass: "odyssey",
       approval: { en: "Qualified Vendor on Odyssey (Offerings Pending Approval)", es: "Proveedor calificado en Odyssey (Ofertas pendientes de aprobación)" },
       service: { en: "Virtual Academic Support & Educational Classes", es: "Apoyo Académico Virtual y Clases Educativas" },
-      offering: { en: "Grades 1–12 Support ($275–$365/mo) + Standalone Courses", es: "Grados 1–12 Apoyo ($275–$365/mes) + Cursos Individuales" },
-      payment: { en: "Direct Invoicing via Odyssey", es: "Facturación Directa vía Odyssey" },
+      offering: { en: "Grades K–12 Support ($275–$365/mo) + Standalone Courses", es: "Grados K–12 Apoyo ($275–$365/mes) + Cursos Individuales" },
+      payment: { en: "Monthly in Arrears via Odyssey", es: "Mensual a mes vencido vía Odyssey" },
       landingUrl: "/utah/",
       featured: true
     },
@@ -817,8 +817,8 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       walletClass: "odyssey",
       approval: { en: "Approved Vendor on Odyssey (Offerings Pending Approval)", es: "Proveedor aprobado en Odyssey (Ofertas pendientes de aprobación)" },
       service: { en: "Virtual Academic Support & Educational Classes", es: "Apoyo Académico Virtual y Clases Educativas" },
-      offering: { en: "Grades 1–12 Support ($275–$365/mo) + Standalone Courses", es: "Grados 1–12 Apoyo ($275–$365/mes) + Cursos Individuales" },
-      payment: { en: "Direct Invoicing via Odyssey", es: "Facturación Directa vía Odyssey" },
+      offering: { en: "Grades K–12 Support ($275–$365/mo) + Standalone Courses", es: "Grados K–12 Apoyo ($275–$365/mes) + Cursos Individuales" },
+      payment: { en: "Monthly in Arrears via Odyssey", es: "Mensual a mes vencido vía Odyssey" },
       landingUrl: "/wyoming/",
       featured: true
     },
@@ -830,10 +830,10 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       wallet: "ClassWallet",
       walletClass: "classwallet",
       approval: { en: "Approved Vendor for Arizona ESA", es: "Proveedor aprobado para Arizona ESA" },
-      service: { en: "Full-Time Online School (K–12)", es: "Escuela Online Full-Time (K–12)" },
-      offering: { en: "$1,125–$1,350 / quarter ($4,500–$5,400/yr) + $295 reg.", es: "$1,125–$1,350 / trimestre ($4,500–$5,400/año) + $295 mat." },
-      payment: { en: "Quarterly via Pay Vendor (Tuition & Fees)", es: "Trimestral vía Pay Vendor (Tuition & Fees)" },
-      landingUrl: "/arizona/#tuition",
+      service: { en: "K–12 Academic Support & Educational Services", es: "Apoyo Académico K–12 y Servicios Educativos" },
+      offering: { en: "$825–$1,095 / quarter ($275–$365/mo · $3,045–$3,945/yr) + $295 setup", es: "$825–$1,095 / trimestre ($275–$365/mes · $3,045–$3,945/año) + $295 inicial" },
+      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
+      landingUrl: "/arizona/",
       featured: true
     },
     {
@@ -843,10 +843,10 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       programUrl: "https://classwallet.com/alchoose/",
       wallet: "ClassWallet",
       walletClass: "classwallet",
-      approval: { en: "Approved Education Service Provider (CHOOSE Act)", es: "Proveedor educativo aprobado (CHOOSE Act)" },
+      approval: { en: "Approved Education Service Provider (ESP)", es: "Proveedor de Servicios Educativos aprobado (ESP)" },
       service: { en: "Virtual Academic Support & Mentoring", es: "Acompañamiento Académico Virtual y Mentoría" },
-      offering: { en: "Grades 1–12 Support ($275–$365/mo or $825–$1,095/qtr)", es: "Grados 1–12 Apoyo ($275–$365/mes u $825–$1,095/trim)" },
-      payment: { en: "Monthly / Quarterly via Pay Vendor", es: "Mensual / Trimestral vía Pay Vendor" },
+      offering: { en: "Grades K–12 Support ($275–$365/mo · adjusted to $2,000/yr cap)", es: "Grados K–12 Apoyo ($275–$365/mes · ajustado al tope de $2,000/año)" },
+      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
       landingUrl: "/alabama/",
       featured: true
     },
@@ -859,8 +859,8 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       walletClass: "classwallet",
       approval: { en: "Approved Provider for South Carolina ESTF", es: "Proveedor aprobado para South Carolina ESTF" },
       service: { en: "Virtual Academic Support & Mentoring", es: "Acompañamiento Académico Virtual y Mentoría" },
-      offering: { en: "Grades 1–12 Support ($275–$365/mo or $825–$1,095/qtr)", es: "Grados 1–12 Apoyo ($275–$365/mes u $825–$1,095/trim)" },
-      payment: { en: "Monthly / Quarterly via Pay Vendor", es: "Mensual / Trimestral vía Pay Vendor" },
+      offering: { en: "Grades K–12 Support ($275–$365/mo or $825–$1,095/qtr) + $295 setup", es: "Grados K–12 Apoyo ($275–$365/mes u $825–$1,095/trim) + $295 inicial" },
+      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
       landingUrl: "/south-carolina/",
       featured: true
     },
@@ -873,8 +873,8 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       walletClass: "classwallet",
       approval: { en: "Approved Provider for New Hampshire EFA", es: "Proveedor aprobado para New Hampshire EFA" },
       service: { en: "Virtual Academic Support & Mentoring", es: "Acompañamiento Académico Virtual y Mentoría" },
-      offering: { en: "Grades 1–12 Support ($275–$365/mo or $825–$1,095/qtr)", es: "Grados 1–12 Apoyo ($275–$365/mes u $825–$1,095/trim)" },
-      payment: { en: "Monthly / Quarterly via Pay Vendor", es: "Mensual / Trimestral vía Pay Vendor" },
+      offering: { en: "Grades K–12 Support ($275–$365/mo or $825–$1,095/qtr) + $295 setup", es: "Grados K–12 Apoyo ($275–$365/mes u $825–$1,095/trim) + $295 inicial" },
+      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
       landingUrl: "/new-hampshire/",
       featured: true
     },
@@ -1088,7 +1088,13 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
 
       var titleText = vid.title[currentLang] || vid.title.en || vid.title.es;
       if (titleEl) titleEl.textContent = titleText;
+      // TODO: Verify/replace YouTube video IDs in VIDEO_DATABASE with final published tutorial URLs if any video is private/unavailable
       iframe.setAttribute("src", vid.videoUrl);
+      var directLink = document.getElementById("chanakModalDirectLink");
+      if (directLink) {
+        var match = vid.videoUrl.match(/\/embed\/([^?&]+)/);
+        directLink.href = match ? ("https://www.youtube.com/watch?v=" + match[1]) : "https://www.youtube.com/@ChanakAcademy";
+      }
       modal.classList.add("active");
       document.body.style.overflow = "hidden";
     }
