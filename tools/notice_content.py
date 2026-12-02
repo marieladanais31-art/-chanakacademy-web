@@ -4,7 +4,6 @@
 TITLE = 'International Education and Regulatory Notice'
 PARAS = [
     'Chanak International Academy is a U.S.-based private K–12 school registered with the Florida Department of Education (FLDOE School Code #134620), operated by Chanak TrainUp Education, Inc., a U.S. 501(c)(3) nonprofit organization.',
-    'Chanak International Academy is accredited by the Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS).',
     'Chanak provides educational programs, academic guidance, individualized learning plans, student assessments, academic records, and diploma pathways according to each student’s enrollment status and applicable institutional policies.',
     'Families residing outside the United States remain responsible for complying with compulsory education, homeschooling, registration, and other educational requirements in their country of residence.',
     'Enrollment in Chanak does not automatically guarantee recognition, validation, or equivalency of academic credentials in another country.',

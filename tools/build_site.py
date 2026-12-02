@@ -94,6 +94,7 @@ def head(lang, title, desc, canonical, alternates, extra_ld=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v={V}">
+<script src="/js/chanak-catalog.js?v={V}"></script>
 <script src="/assets/js/consent-tracking.js?v=20261008audit1"></script>
 {extra_ld}
 </head>

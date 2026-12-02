@@ -118,15 +118,37 @@ window.CHANAK_CONTACTS = {
  * si cambian aquí, hay que cambiarlas también en PRICING de ese script y volver a generar.
  * Las equivalencias en moneda local NO aprobadas no se publican. Única aprobada: US$80 = 70 € (Homeschool Guiado, España).
  */
-window.CHANAK_FULL_ENROLLMENT = {
-  cycle: '2026-2027', currency: 'USD', enrollmentFee: 295, installments: 10,
-  tiers: [
-    { key: 'k5',  grades: 'K–5',  monthly: 275, quarterly: 687.5, annualTuition: 2750, totalYear: 3045 },
-    { key: 'g68', grades: '6–8',  monthly: 320, quarterly: 800,   annualTuition: 3200, totalYear: 3495 },
-    { key: 'g912', grades: '9–12', monthly: 365, quarterly: 912.5, annualTuition: 3650, totalYear: 3945 }
-  ],
-  guidedHomeschoolSpain: { usdMonthly: 80, eurMonthly: 70, eurEnrollmentFee: 180 }
-};
+window.CHANAK_FULL_ENROLLMENT = (function () {
+  var cat = window.CHANAK_CATALOG && window.CHANAK_CATALOG.offCampus;
+  if (cat && cat.viaB && Array.isArray(cat.viaB.tiers)) {
+    return {
+      cycle: '2026-2027',
+      currency: 'USD',
+      enrollmentFee: cat.viaB.setupFeeUsd,
+      installments: cat.viaB.monthsPerYear,
+      tiers: cat.viaB.tiers.map(function (t) {
+        return {
+          key: t.band === 'K–5' ? 'k5' : (t.band === '6–8' ? 'g68' : 'g912'),
+          grades: t.band,
+          monthly: t.monthlyUsd,
+          quarterly: t.quarterlyUsd,
+          annualTuition: t.annualTuitionUsd,
+          totalYear: t.annualTotalUsd
+        };
+      }),
+      guidedHomeschoolSpain: { usdMonthly: 80, eurMonthly: 70, eurEnrollmentFee: 180 }
+    };
+  }
+  return {
+    cycle: '2026-2027', currency: 'USD', enrollmentFee: 295, installments: 10,
+    tiers: [
+      { key: 'k5',  grades: 'K–5',  monthly: 275, quarterly: 825,  annualTuition: 2750, totalYear: 3045 },
+      { key: 'g68', grades: '6–8',  monthly: 320, quarterly: 960,  annualTuition: 3200, totalYear: 3495 },
+      { key: 'g912', grades: '9–12', monthly: 365, quarterly: 1095, annualTuition: 3650, totalYear: 3945 }
+    ],
+    guidedHomeschoolSpain: { usdMonthly: 80, eurMonthly: 70, eurEnrollmentFee: 180 }
+  };
+})();
 window.CHANAK_ENROLLMENT_POLICY = {
   version: '2026-11-16',
   es: { label: 'Matrícula anual (incluye diagnóstico académico, PEI e inducción)', text: 'La matrícula anual incluye el diagnóstico académico inicial, la elaboración del Plan Educativo Individualizado (PEI) y la inducción de incorporación. Una vez abonada, no se devuelve, salvo los derechos de desistimiento, cancelación, reembolso u otros derechos irrenunciables que establezca la legislación aplicable.' },
