@@ -131,7 +131,7 @@ test('Services & Pricing section ($295 setup + $275/$320/$365 monthly + itemized
   assert(htmlContent.includes('$320'), 'Must contain $320 monthly rate');
   assert(htmlContent.includes('$365'), 'Must contain $365 monthly rate');
   assert(htmlContent.includes('We invoice each service with an itemized invoice') || jsContent.includes('Facturamos cada servicio con factura detallada'), 'Must include itemized invoice note');
-  assert(htmlContent.includes('[CONFIRMAR CON MARIELA ANTES DE PUBLICAR: los tres precios mensuales; si cambian, usar los nuevos.]'), 'Must include price confirmation note');
+  assert(!htmlContent.includes('CONFIRMAR CON MARIELA'), 'Internal confirmation note must not be published');
 });
 
 // 6. Interactive 7-state selector pre-rendered in HTML (crawlable)
