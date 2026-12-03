@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var state = { analytics: false, marketing: false };
-  var googleLoaded = false, metaLoaded = false, metricoolLoaded = false;
+  var googleLoaded = false, gtmLoaded = false, metaLoaded = false, metricoolLoaded = false;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
     if (arguments[0] === 'event' && !state.analytics && !state.marketing) return;
@@ -19,6 +19,12 @@
       ad_user_data: marketing ? 'granted' : 'denied',
       ad_personalization: marketing ? 'granted' : 'denied'
     });
+    // GTM is loaded only with the visitor's optional analytics/marketing consent.
+    if ((analytics || marketing) && !gtmLoaded) {
+      gtmLoaded = true;
+      window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+      script('https://www.googletagmanager.com/gtm.js?id=GTM-5Q759VMG');
+    }
     if ((analytics || marketing) && !googleLoaded) {
       googleLoaded = true;
       window.gtag('js', new Date());
@@ -67,7 +73,11 @@
     window.gtag('event', 'generate_lead', { event_category: 'form', event_label: program });
     if (state.marketing && window.fbq) window.fbq('track', 'Lead', { content_name: program });
   }
-  window.ChanakTracking = { setConsent: setConsent, lead: lead };
+  function trackEvent(name, program) {
+    if (!state.analytics && !state.marketing) return;
+    window.dataLayer.push({event: name, lead_program: program || 'general'});
+  }
+  window.ChanakTracking = { setConsent: setConsent, lead: lead, event: trackEvent };
   var saved = '';
   try {
     saved = localStorage.getItem('chanak_ck') || '';

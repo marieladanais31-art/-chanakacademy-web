@@ -1,0 +1,46 @@
+name: Safe lead capture checks
+on:
+  pull_request:
+    paths:
+      - 'assets/js/lead-capture.js'
+      - 'assets/js/consent-tracking.js'
+      - 'index.html'
+      - 'microschools/index.html'
+      - 'dual-diploma/index.html'
+      - 'off-campus/index.html'
+      - '.github/workflows/lead-capture-checks.yml'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate JavaScript syntax
+        run: |
+          node --check assets/js/lead-capture.js
+          node --check assets/js/consent-tracking.js
+      - name: Verify SIS enrollment links unchanged in edited commercial pages
+        if: github.event_name == 'pull_request'
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'), cp=require('child_process');
+          const pages=['index.html','microschools/index.html','dual-diploma/index.html','off-campus/index.html'];
+          let count=0;
+          function links(html){
+            return [...html.matchAll(/<a\\b[^>]*href="([^"]*)"[^>]*>/gi)].map(m=>m[1]).filter(x=>/matricula|sis\\.chanakacademy\\.org|enrollment/i.test(x));
+          }
+          for(const page of pages){
+            const baseline=cp.execFileSync('git',['show','origin/main:'+page],{encoding:'utf8'});
+            const current=fs.readFileSync(page,'utf8');
+            const a=links(baseline),b=links(current);
+            if(JSON.stringify(a)!==JSON.stringify(b)){console.error(page+' enrollment links changed');process.exitCode=1}
+            count+=a.length;
+            if(!current.includes('/assets/js/lead-capture.js')){console.error(page+' missing lead capture');process.exitCode=1}
+          }
+          console.log(count+' original enrollment links preserved');
+          NODE
