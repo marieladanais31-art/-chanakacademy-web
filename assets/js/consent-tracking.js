@@ -120,14 +120,12 @@
     }
   }
 
-  // Intercept form submissions for Lead measurement
-  document.addEventListener('submit', function(e) {
-    var form = e.target;
-    var prog = (form.elements.programa && form.elements.programa.value) ||
-               (form.elements.necesidad && form.elements.necesidad.value) ||
-               (form.id === 'dossierForm' ? 'orientacion_general' : 'formulario_contacto');
+  // Measure only confirmed successful lead submissions, never unvalidated attempts.
+  window.addEventListener('chanak:lead-success', function(e) {
+    var prog = e.detail && e.detail.program || 'consulta';
     lead(prog);
-  }, true);
+    trackEvent('lead_submit', prog);
+  });
 
   // Click tracking: Matrícula, WhatsApp, Social
   document.addEventListener('click', function (e) {

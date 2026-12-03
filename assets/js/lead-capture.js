@@ -3,6 +3,7 @@
 'use strict';
 if(window.ChanakLeadCapture)return;
 window.ChanakLeadCapture=true;
+window.addEventListener('chanak:lead-success',function(){dismissedSave();});
 var path=location.pathname;
 if(/^\/(matricula|enrollment)(\/|$)/i.test(path)||location.hostname.indexOf('sis.')===0)return;
 var en=(document.documentElement.lang||'es').indexOf('en')===0;
@@ -38,7 +39,7 @@ result.replaceChildren();
 var ok=document.createElement('p');ok.textContent=en?'Request received. Thank you!':'Solicitud recibida. ¡Gracias!';result.appendChild(ok);
 var a=document.createElement('a');a.href=target;a.target='_blank';a.rel='noopener';a.textContent=en?'Download dossier':'Descargar dossier';result.appendChild(a);
 if(clickedDossier&&clickedDossier!==target){var a2=document.createElement('a');a2.href=clickedDossier;a2.target='_blank';a2.rel='noopener';a2.textContent=en?'View requested guide':'Ver guía solicitada';result.appendChild(a2)}
-dismissedSave();form.querySelectorAll('input,select,button').forEach(function(input){input.disabled=true});event('lead_submit');
+window.dispatchEvent(new Event('chanak:lead-success'));form.querySelectorAll('input,select,button').forEach(function(input){input.disabled=true});event('lead_submit');
 }catch(err){result.textContent=en?'Could not send. Please retry.':'No se pudo enviar. Inténtalo nuevamente.';}finally{button.disabled=false}
 });
 }
