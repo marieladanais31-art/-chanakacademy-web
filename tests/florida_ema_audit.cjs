@@ -82,10 +82,14 @@ check('Legal disclaimers of non-diploma / non-enrollment remain fully preserved'
 const scholJsPath = path.join(ROOT, 'scholarships', 'scholarships.js');
 const scholJs = fs.readFileSync(scholJsPath, 'utf8');
 
-check('scholarships/scholarships.js defines Florida row with exact Category, Type, and IDs', () => {
-  assert(scholJs.includes('service: { en: "Home Education Instructional Program", es: "Programa de instrucción para educación en el hogar" }'), 'Exact bilingual Service Category in scholarships.js');
-  assert(scholJs.includes('Monthly Tuition · EMA Catalog Item IDs: 20172869 (K–5), 20169280 (6–8), 20172870 (9–12)'), 'Exact EN offering in scholarships.js');
-  assert(scholJs.includes('Cuota mensual del servicio · IDs del servicio en EMA: 20172869 (K–5), 20169280 (6–8), 20172870 (9–12)'), 'Exact ES offering in scholarships.js');
+check('scholarships/scholarships.js defines Florida panel with exact Category, Type, and IDs', () => {
+  assert(scholJs.includes('Home Education Instructional Program'), 'EN Service Category in scholarships.js');
+  assert(scholJs.includes('Programa de instrucción para educación en el hogar'), 'ES Service Category in scholarships.js');
+  assert(scholJs.includes('Monthly Tuition via EMA'), 'EN Service Type in scholarships.js');
+  assert(scholJs.includes('Cuota mensual del servicio vía EMA'), 'ES Service Type in scholarships.js');
+  for (const id of ['20172869', '20169280', '20172870', '20174498']) assert(scholJs.includes(id), `Item ID ${id} in scholarships.js`);
+  assert(scholJs.includes('currently under EMA review'), 'EN $295 review status in scholarships.js');
+  assert(scholJs.includes('actualmente en revisión en EMA'), 'ES $295 review status in scholarships.js');
 });
 
 // 3. matricula/index.html Audit

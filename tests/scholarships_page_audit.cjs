@@ -105,24 +105,22 @@ test('Accreditation editorial rules: fully accredited by MSA-CESS, zero candidat
 // 3. Registration and legal entity check
 test('FLDOE registration and 501(c)(3) legal entity format', () => {
   assert(htmlContent.includes('#134620'), 'FLDOE code #134620 must be present');
-  assert(htmlContent.includes('Chanak TrainUp Education Inc.'), 'Entity Chanak TrainUp Education Inc. must be present');
+  assert(htmlContent.includes('Chanak TrainUp Education, Inc.'), 'Entity Chanak TrainUp Education, Inc. must be present');
   assert(!htmlContent.includes('36-5154011'), 'EIN 36-5154011 must not appear on public page');
   assert(htmlContent.includes('501(c)(3)'), '501(c)(3) must be present');
 });
 
-// 4. Hero Subtitle & Model 60/20/20
-test('Hero Subtitle and Model 60/20/20 with 3 badges', () => {
-  assert(htmlContent.includes('Guided academic support, bilingual (English and Spanish), Christian education and Mastery Learning, for families using state education funds.'), 'English hero lead must match requirement');
-  assert(jsContent.includes('Acompañamiento académico guiado, bilingüe (inglés y español), con educación cristiana y Mastery Learning, para familias con fondos estatales.'), 'Spanish hero lead must match requirement');
-
-  assert(htmlContent.includes('id="modelo"'), 'Section #modelo must exist');
-  assert(htmlContent.includes('60'), 'Must contain 60% card');
-  assert(htmlContent.includes('20'), 'Must contain 20% cards');
-  assert(htmlContent.includes('Core U.S. Curriculum'), 'Must include Core U.S. Curriculum');
-  assert(htmlContent.includes('Heritage Language'), 'Must include Heritage Language');
-  assert(htmlContent.includes('Life Skills &amp; Biblical Worldview') || htmlContent.includes('Life Skills & Biblical Worldview'), 'Must include Life Skills & Biblical Worldview');
-  assert(htmlContent.includes('Christian Education') || jsContent.includes('Educación cristiana'), 'Must include Christian education badge');
-  assert(htmlContent.includes('Mastery Learning'), 'Must include Mastery Learning badge');
+// 4. Hero, trust strip and 60/20/20 Mastery Learning
+test('Hero headline, subheadline, trust strip and 60/20/20 Mastery Learning', () => {
+  assert(htmlContent.includes('Accredited K–12 Private Online School — Tuition Covered by Your State ESA Funds'), 'English H1 must match brief');
+  assert(htmlContent.includes('Bilingual (English &amp; Spanish), Christ-centered Mastery Learning education with 1:1 academic mentoring, official transcripts, and an accredited U.S. High School Diploma.'), 'English subheadline must match brief');
+  assert(jsContent.includes('Educación bilingüe (inglés y español), cristocéntrica y con Mastery Learning'), 'Spanish subheadline must exist');
+  for (const badge of ['MSA-CESS Accredited (FL175)', 'Florida DOE Registered (#134620)', '501(c)(3) Nonprofit Organization', '7 Approved States · Itemized Invoices']) {
+    assert(htmlContent.includes(badge), `Trust strip badge missing: ${badge}`);
+  }
+  assert(htmlContent.includes('60/20/20 Mastery Learning'), 'Must mention 60/20/20 Mastery Learning');
+  assert(htmlContent.includes('Dallas Baptist University (DBU) Global Community'), 'Must mention DBU Global Community');
+  assert(!/\bmicroschool/i.test(htmlContent) && !/dual diploma/i.test(htmlContent), 'Microschools / Dual Diploma must not appear on /scholarships/');
 });
 
 // 5. Services & Pricing Section
@@ -136,53 +134,45 @@ test('Services & Pricing section ($295 setup + $275/$320/$365 monthly + itemized
   assert(htmlContent.includes('[CONFIRMAR CON MARIELA ANTES DE PUBLICAR: los tres precios mensuales; si cambian, usar los nuevos.]'), 'Must include price confirmation note');
 });
 
-// 6. Pre-rendered 7 States in Table
-test('Approved States Table has 7 pre-rendered rows with correct internal page links', () => {
+// 6. Interactive 7-state selector pre-rendered in HTML (crawlable)
+test('State selector has 7 tabs and 7 pre-rendered panels with correct internal links', () => {
   assert(htmlContent.includes('id="estados"'), 'Section #estados must exist');
-  assert(htmlContent.includes('id="stateTableBody"'), 'Table body must exist');
-
-  const expectedStates = [
-    { state: 'Utah', link: '/utah/' },
-    { state: 'Wyoming', link: '/wyoming/' },
-    { state: 'Arizona', link: '/arizona/' },
-    { state: 'Alabama', link: '/alabama/' },
-    { state: 'South Carolina', link: '/south-carolina/' },
-    { state: 'New Hampshire', link: '/new-hampshire/' },
-    { state: 'Florida', link: '/florida-home-education/' }
+  const expected = [
+    { id: 'fl', link: '/florida-home-education/' }, { id: 'az', link: '/arizona/' }, { id: 'al', link: '/alabama/' },
+    { id: 'sc', link: '/south-carolina/' }, { id: 'nh', link: '/new-hampshire/' }, { id: 'ut', link: '/utah/' }, { id: 'wy', link: '/wyoming/' }
   ];
-
-  for (const { state, link } of expectedStates) {
-    assert(htmlContent.includes(state), `Table must contain state ${state}`);
-    assert(htmlContent.includes(link), `Table must link to internal page ${link}`);
+  for (const { id, link } of expected) {
+    assert(htmlContent.includes(`id="tab-${id}"`), `Tab ${id} missing`);
+    assert(htmlContent.includes(`id="panel-${id}"`), `Panel ${id} missing`);
+    assert(htmlContent.includes(`href="${link}"`), `Panel must link to ${link}`);
   }
-
-  // Count <tr> in <tbody id="stateTableBody">
-  const tbodyMatch = htmlContent.match(/<tbody id="stateTableBody">([\s\S]*?)<\/tbody>/);
-  assert(tbodyMatch, 'tbody must be present');
-  const trMatches = tbodyMatch[1].match(/<tr/g);
-  assert.strictEqual(trMatches ? trMatches.length : 0, 7, 'tbody must have exactly 7 pre-rendered <tr> rows');
-
-  // Check fixed coverage disclaimer
-  assert(htmlContent.includes('Approval depends on each state\'s program, the specific service, and the student. Chanak does not guarantee coverage or funding amounts.') ||
-         jsContent.includes('La aprobación depende del programa de cada estado, del servicio y del estudiante. Chanak no garantiza cobertura ni montos.'),
-         'Fixed coverage disclaimer must be present');
+  assert((htmlContent.match(/role="tab"/g) || []).length === 7, 'Exactly 7 tabs');
+  // Florida IDs and fee status
+  for (const id of ['20169280', '20172869', '20172870', '20174498']) assert(htmlContent.includes(id), `Florida ID ${id} missing`);
+  assert(htmlContent.includes('under EMA review'), 'Florida $295 EMA review status must be disclosed');
+  // Enrollment CTA URL preserved exactly
+  assert(htmlContent.includes('/matricula/?program=off_campus&amp;country=US&amp;currency=USD'), 'Enrollment URL must be unchanged');
+  // Unified pricing matrix
+  for (const v of ['$3,045', '$3,495', '$3,945', '$825', '$960', '$1,095']) assert(htmlContent.includes(v), `Pricing matrix missing ${v}`);
+  assert(htmlContent.includes('Each program administrator determines which expenses are eligible.'), 'Mandatory eligibility phrase');
+  assert(jsContent.includes('Cada administrador del programa determina qué gastos son elegibles.'), 'Spanish mandatory eligibility phrase');
 });
 
-// 7. Video cards have distinct headers (no repeated photo)
-test('Video cards do not reuse quienes-somos.webp', () => {
-  const videoSectionMatch = htmlContent.match(/<section[^>]*id="videos"[\s\S]*?<\/section>/);
-  assert(videoSectionMatch, 'Videos section must exist');
-  assert(!videoSectionMatch[0].includes('quienes-somos.webp'), 'quienes-somos.webp must NOT be used in video cards');
-  assert(videoSectionMatch[0].includes('theme-cw'), 'Video 1 must have custom theme');
-  assert(videoSectionMatch[0].includes('theme-az'), 'Video 2 must have custom theme');
-  assert(videoSectionMatch[0].includes('theme-fl'), 'Video 3 must have custom theme');
-  assert(videoSectionMatch[0].includes('theme-ody'), 'Video 4 must have custom theme');
-  assert(videoSectionMatch[0].includes('theme-nh'), 'Video 5 must have custom theme');
-  assert(videoSectionMatch[0].includes('theme-al'), 'Video 6 must have custom theme');
+// 7. Standalone live courses (no third-party curriculum brand names)
+test('Standalone courses grid and no third-party curriculum brand names', () => {
+  for (const v of ['$1,110', '$240', '$520/month', '$120/month']) assert(htmlContent.includes(v), `Course price missing ${v}`);
+  for (const brand of ['LIFEPAC', 'A.C.E.', 'Christian Light', 'aop.com', 'christianlight.org', 'aceschooloftomorrow']) {
+    assert(!htmlContent.includes(brand) && !jsContent.includes(brand), `Third-party curriculum brand must not appear: ${brand}`);
+  }
 });
 
 // 8. Advisory form & server validation
 test('Advisory Form fields, language preference, and server validation', () => {
+  for (const f of ['parent_name','email','phone','state','program_type','programa_estatal','student_grade','service_interest','preferred_language','preferred_schedule','consentimiento_consulta','newsletter_opt_in']) {
+    assert(htmlContent.includes(`name="${f}"`), `Form field name must be preserved: ${f}`);
+  }
+  assert(htmlContent.includes('id="advisoryForm" action="/enviar-formulario.php" method="POST"'), 'Form id/action must be preserved');
+  assert(jsContent.includes('fetch("/enviar-formulario.php"'), 'Submit handler must post to /enviar-formulario.php');
   assert(htmlContent.includes('name="preferred_language"'), 'Form must include preferred_language field');
   assert(htmlContent.includes('name="consentimiento_consulta"'), 'Form must include consent name');
   assert(htmlContent.includes('value="si"'), 'Consent value must be si');
@@ -194,39 +184,30 @@ test('Advisory Form fields, language preference, and server validation', () => {
   assert(phpContent.includes('IDIOMA_PREFERIDO'), 'PHP must save preferred language attribute in Brevo');
 });
 
-// 9. FAQ 8 questions
-test('FAQ has 8 questions including Christian values and Spanish support', () => {
-  assert(htmlContent.includes('Does Chanak teach with Christian values?') || jsContent.includes('¿Chanak enseña con valores cristianos?'), 'Q7 must be present');
-  assert(htmlContent.includes('Do you provide support in Spanish?') || jsContent.includes('¿Atienden en español?'), 'Q8 must be present');
+// 9. FAQ (5 questions, FAQPage schema)
+test('FAQ has 5 questions with FAQPage schema', () => {
+  assert((htmlContent.match(/<details class="faq-item"/g) || []).length === 5, 'Exactly 5 FAQ items');
+  assert(htmlContent.includes('"@type": "FAQPage"'), 'FAQPage JSON-LD must exist');
+  assert(htmlContent.includes('Do you support families in Spanish, and is the education Christian?'), 'Spanish/Christian FAQ present');
 });
 
-// 10. Curriculum costs relocated to end before footer
-test('Curriculum Costs relocated to end right before footer', () => {
-  const faqIndex = htmlContent.indexOf('id="faq"');
-  const curricIndex = htmlContent.indexOf('id="curriculo"');
-  const footerIndex = htmlContent.indexOf('<footer');
-
-  assert(faqIndex !== -1, 'FAQ section must exist');
-  assert(curricIndex !== -1, 'Curriculum section must exist');
-  assert(footerIndex !== -1, 'Footer must exist');
-
-  assert(curricIndex > faqIndex, 'Curriculum section must be AFTER FAQ');
-  assert(curricIndex < footerIndex, 'Curriculum section must be BEFORE footer');
-
-  assert(htmlContent.includes('Curriculum costs (not charged by Chanak)'), 'English curriculum title must match');
-  assert(jsContent.includes('Costos de currículo (no los cobra Chanak)'), 'Spanish curriculum title must match');
-  assert(htmlContent.includes('aop.com'), 'Must link to aop.com');
-  assert(htmlContent.includes('christianlight.org'), 'Must link to christianlight.org');
-  assert(htmlContent.includes('aceschooloftomorrow.com'), 'Must link to aceschooloftomorrow.com');
-  assert(htmlContent.includes('Chanak supports families with any of these options, without requiring you to choose a specific one.') ||
-         jsContent.includes('Chanak acompaña a la familia con cualquiera de estas opciones, sin obligar a elegir una.'),
-         'Must include neutral curriculum support statement');
+// 10. Page flow order: hero -> states -> programs -> pricing -> courses -> steps/form -> faq -> footer
+test('Page sections follow the single-flow order', () => {
+  const order = ['id="inicio"', 'id="estados"', 'id="private-school"', 'id="servicios-precios"', 'id="cursos"', 'id="asesoria"', 'id="faq"', '<footer'];
+  let last = -1;
+  for (const marker of order) {
+    const idx = htmlContent.indexOf(marker);
+    assert(idx !== -1, `${marker} missing`);
+    assert(idx > last, `${marker} out of order`);
+    last = idx;
+  }
 });
 
 // 11. SEO and conversion tracking
 test('SEO title, description, schema and conversion tracking event', () => {
   assert(htmlContent.includes('application/ld+json'), 'JSON-LD schema must exist');
   assert(htmlContent.includes('EducationalOrganization'), 'Schema must be EducationalOrganization');
+  assert(htmlContent.includes('"identifier": "FL175"'), 'Schema must include MSA-CESS code FL175');
   assert(jsContent.includes('scholarship_inquiry_submitted'), 'Conversion tracking event must exist in JS');
   assert(htmlContent.includes('hreflang="en"'), 'hreflang en must exist');
   assert(htmlContent.includes('hreflang="es"'), 'hreflang es must exist');

@@ -1,319 +1,174 @@
 /**
- * Chanak International Academy · State Education Funds & Scholarships Hub
- * AOP-Style Hub: Jump Navigation, Master State Table Filter, Branded Video Modal,
- * Digital Wallets Guide, and 100% Zero-Reload Bilingual Switcher (EN / ES).
+ * Chanak International Academy · /scholarships/ landing
+ * Interactive 7-state selector, bilingual switcher (EN | ES, zero reload) and the
+ * advisory/itemized-invoice form (POST /enviar-formulario.php, unchanged payload).
  * English is the primary default language.
  */
 (function () {
   "use strict";
 
-  // BILINGUAL DICTIONARY (EN is primary, ES is complete - 100% key parity)
+  // BILINGUAL DICTIONARY (EN is primary, ES has 100% key parity)
   var I18N = {
     en: {
-      
-      badge_bilingual_support: "Bilingual Support: English &amp; Spanish",
-      pill_christian: "Christ-Centered Education · K–12",
-      prog_arch_badge: "TWO DISTINCT ACADEMIC FRAMEWORKS · 2026–2027",
-      prog_arch_title: "Chanak Educational Programs &amp; State Funding Pathways",
-      prog_arch_lead: "Chanak TrainUp Education Inc. operates two distinct regulatory frameworks. Choose between official private school enrollment with school-of-record credentials, or parent-directed guided homeschool support under Florida Step Up / EMA.",
-      c1_tag: "School of Record · Comprehensive Private Education",
-      c1_badge: "✦ Christ-Centered Curriculum &amp; Leadership",
-      c1_title: "Full Private School Enrollment (Off-Campus K–12)",
-      c1_desc: "Complete distance education where Chanak is the official School of Record. Ideal for families seeking a formal American private school education with official transcripts, graduation credits, and an American High School diploma.",
-      c1_features_title: "Key Program Features:",
-      c1_f1: "<strong>School of Record:</strong> Formal student enrollment under Florida Private School Code FLDOE #134620 (Accredited by MSA-CESS).",
-      c1_f2: "<strong>Official Credentials:</strong> Official School Transcripts, verifiable High School course credits, and American High School Diploma.",
-      c1_f3: "<strong>60/20/20 Learning Model:</strong> Core American Academics (60%) + Heritage &amp; Culture (20%) + Life Skills &amp; Leadership (20%).",
-      c1_f4: "<strong>Academic Mentoring &amp; Systems:</strong> Assigned 1:1 mentor, continuous level placement evaluation, and 24/7 access to Chanak SIS &amp; LMS platforms.",
-      c1_funding_title: "Eligible Funding &amp; Payment Options:",
-      c1_legal_note: "* Official transcripts and diplomas are issued exclusively to students formally enrolled in the Full Private School program. Acceptance and transfer of credits remain subject to the receiving institution's policies.",
-      c1_btn_apply: "Apply for Private School Enrollment →",
-      c1_btn_pricing: "View Tuition &amp; Payment Options ↓",
-      c2_tag: "Parent-Directed Guided Support · Florida Approved Provider",
-      c2_badge: "✦ Step Up For Students · Service ID: 20169280",
-      c2_title: "Home Education Support Program (Florida PEP / FES-UA)",
-      c2_desc: "Instructional support, pedagogical mentoring, and portfolio documentation designed for Florida homeschooling families operating under Florida Home Education statutes or receiving the PEP scholarship.",
-      c2_features_title: "Key Program Features:",
-      c2_f1: "<strong>Instructional Coaching:</strong> Supplemental academic coaching and weekly mentor sessions for homeschool students.",
-      c2_f2: "<strong>Individualized Roadmap:</strong> Individualized Learning Plan (ILP/PEI) and curriculum sequencing guidance.",
-      c2_f3: "<strong>Progress Documentation:</strong> Monthly Academic Progress Reports and curated evidence for the student's annual portfolio.",
-      c2_f4: "<strong>Enrichment &amp; Character:</strong> Life Skills &amp; Leadership weekly small-group cohort activities included.",
-      c2_f5: "<strong>Strict Legal Boundary:</strong> Parent directs home education. Does not include school-of-record services, official school transcripts, academic credits, or a high school diploma.",
-      c2_funding_title: "Eligible Funding &amp; Payment Options:",
-      c2_legal_note: "* Service ID 20169280 in EMA / Step Up. Designed for families under Florida Home Education (s. 1002.41, F.S.) or PEP scholarship.",
-      c2_btn_enroll: "Enroll with Step Up / EMA →",
-      c2_btn_pricing: "View Tuition &amp; Payment Options ↓",
-      pricing_section_title: "Tuition, Fees &amp; State Funding Details",
-      pricing_section_lead: "Two distinct pricing frameworks: Step Up For Students (Florida EMA Approved) for home education support, and Comprehensive Private School Tuition (Off-Campus K–12) for formal school-of-record enrollment.",
-      tuition_pep_header: "Florida Home Education Support (Step Up / EMA)",
-      tuition_pep_badge: "Approved Service ID: 20169280 · Cycle 2026–2027",
-      tuition_pep_k5: "Elementary School (Grades K–5): <strong>$275 / month</strong> (10 payments · $2,750 / year) · Item ID: 20172869",
-      tuition_pep_68: "Middle School (Grades 6–8): <strong>$320 / month</strong> (10 payments · $3,200 / year) · Item ID: 20169280",
-      tuition_pep_912: "High School (Grades 9–12): <strong>$365 / month</strong> (10 payments · $3,650 / year) · Item ID: 20172870",
-      tuition_pep_setup: "Initial Academic Assessment &amp; Setup Fee: <strong>$295 one-time fee</strong> (Item ID: 20174498 · Status: In Review · subject to specific scholarship line authorization)",
-      tuition_pep_footnote: "Curriculum materials are parent-selected and purchased separately. This program provides instructional support and progress monitoring; it does not constitute full private school enrollment or school-of-record transcript services.",
-      tuition_private_header: "Full Enrollment / U.S. Program (Off-Campus K–12)",
-      tuition_private_badge: "Pathway B · Full Enrollment K–12",
-      tuition_private_annual: "Annual Total: <strong>$3,045 – $3,945 USD / academic year</strong>",
-      tuition_private_installments: "ClassWallet (AZ, AL, SC, NH): <strong>quarterly in advance</strong> ($825–$1,095/qtr + $295 setup). Odyssey (UT, WY) &amp; EMA (FL): <strong>monthly</strong>.",
-      tuition_private_k5: "Elementary (Grades K–5): $275/mo ($825/quarter · $3,045/year incl. $295 setup)",
-      tuition_private_68: "Middle School (Grades 6–8): $320/mo ($960/quarter · $3,495/year incl. $295 setup)",
-      tuition_private_912: "High School (Grades 9–12): $365/mo ($1,095/quarter · $3,945/year incl. $295 setup)",
-      tuition_private_inclusions: "Includes School of Record administration under FLDOE #134620, official transcript issuance, graduation credit audit, and American High School Diploma.",
-      tuition_private_funding: "Fully eligible for state programs covering out-of-state/online private school tuition (Arizona ESA via ClassWallet, Utah Fits All via Odyssey, New Hampshire EFA, etc.).",
-      tuition_private_footnote: "Textbooks and curriculum materials (A.C.E. PACEs, LIFEPAC, or CLE) are purchased separately by parents according to the student's individualized plan.",
-      matrix_badge: "STATE-BY-STATE REGULATORY MATRIX",
-      matrix_title: "Compliance, Transcripts &amp; Assessment Framework by State",
-      matrix_lead: "Clear breakdown of Chanak provider status, transcript issuance, and state assessment rules across active scholarship states.",
-      mat_th_state: "State",
-      mat_th_prog: "Scholarship Program",
-      mat_th_status: "Chanak Status",
-      mat_th_transcript: "Official Transcript?",
-      mat_th_tests: "State Assessments &amp; Evaluations",
-      disclaimer_private_school: "<strong>Official Private School Enrollment Notice:</strong> Chanak International Academy is a private K–12 school registered with the Florida Department of Education (FLDOE #134620) and fully accredited by the Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS). Chanak TrainUp Education, Inc. is a recognized 501(c)(3) tax-exempt nonprofit organization. Official school transcripts, course credits, and high school diplomas are awarded exclusively to students formally enrolled in the Full Private School (Off-Campus) Program. Acceptance and transfer of credits remain subject to the receiving school district or university policies.",
-      disclaimer_stepup: "<strong>Florida Step Up (EMA) Notice:</strong> The Chanak Home Education Instructional Program (Step Up EMA Service ID 20169280) provides academic mentoring and parent-directed support. It is not a school-of-record program and does not issue official school transcripts, credits, or a high school diploma.",
-      disclaimer_public_funds: "<strong>Public Funds Disclaimer:</strong> Provider registration on ClassWallet, EMA, or Odyssey facilitates direct processing of assigned state funds, but does not exempt the family from complying with compulsory attendance laws or state/scholarship evaluation requirements.",
-page_title: "Chanak Academy & State Education Funding | ClassWallet, Odyssey & EMA",
-      page_desc: "Chanak Academy digital units, downloadable lessons in development, optional topic-based live classes, and state education funding.",
-
-      flex_badge: "PRIMARY LEARNING PATHWAY",
-      flex_title: "Independent & Guided Learning",
-      flex_lead: "Our digital learning pathway is being expanded with organized learning units in the student platform and downloadable lessons. Students progress through academic activities and assessments with follow-up according to their program.",
-      flex_card1_title: "Digital Learning Units",
-      flex_card1_desc: "Access learning units in the Chanak student platform; downloadable lesson materials are being added progressively.",
-      flex_card2_title: "Learning & Academic Records",
-      flex_card2_desc: "Progress tracking, assessments and reports. School records and official transcripts apply to formally enrolled school students, not standalone support services.",
-      flex_card3_title: "Optional Topic-Based Live Classes",
-      flex_card3_desc: "Live classes may be scheduled by topic as optional sessions. A sequential video-lesson library is planned, not yet available.",
-      flex_seal1: "Family support in English & Spanish",
-      flex_seal2: "Alternative curriculum options: A.C.E., LIFEPAC & CLE",
-      flex_seal3: "Optional Life Skills, Character & Leadership access",
-      flex_note: "A.C.E., LIFEPAC and CLE are optional third-party curriculum choices; their materials and licenses are not automatically included. Chanak Academy is Chanak's developing digital learning pathway. Specific services and scholarship eligibility vary by state; optional enrichment is not represented as a scholarship-funded expense.",
-
-      benefits_badge: "WHAT IS INCLUDED",
-      benefits_title: "Tuition & Academic Benefits",
-      benefits_intro: "Compare full school enrollment and academic support before selecting your state. Prices and eligible expense categories remain as shown for each state.",
-      benefits_full_title: "Full-Time Private Online School",
-      benefits_full_text: "Formal school enrollment, student and family platform, academic follow-up, grades and school records. Official transcripts may be issued for verified courses and credits; a high school diploma is awarded only after graduation requirements are met. Live topic-based classes are optional.",
-      benefits_support_title: "Guided Academic Support",
-      benefits_support_text: "Mentoring and progress monitoring under the contracted plan, with a monthly academic progress report when included. This service alone does not provide full school enrollment, an official school transcript or a diploma.",
-      benefits_curr_title: "Curriculum & Downloadable Units",
-      benefits_curr_text: "Chanak Academy digital learning units are being added to the platform, with downloadable lessons introduced progressively. A.C.E., LIFEPAC and CLE are optional external curricula and their books, PACEs and licenses are purchased separately if chosen; they are not included in tuition unless explicitly contracted.",
-      benefits_video_note: "Sequential recorded lesson videos are planned for a future phase and are not currently included. Funding and service approval vary by state.",
-      benefits_pricing_note: "Existing state tuition and support prices remain unchanged. Optional Life Skills, Character & Leadership is not automatically a state-funded expense.",
-      school_primary_badge: "OUR PRIMARY OFFERING",
-      school_primary_title: "Full-Time Private Online School",
-      school_primary_intro: "Comprehensive private school education: formal private school enrollment with flexible learning units, academic oversight and official school records. Program eligibility and payment options depend on the state.",
-      school_card1_title: "Private School Enrollment",
-      school_card1_text: "Full-Time students are enrolled at Chanak International Academy, a Florida-registered private school. Grades, verified credits and official transcripts are issued for completed academic work; the diploma requires meeting graduation requirements.",
-      school_card2_title: "Digital Learning Platform",
-      school_card2_text: "Online units and downloadable lessons being added progressively, individualized learning plans and academic monitoring. Topic-based live classes are optional; sequential video lessons are planned for later.",
-      school_card3_title: "Curriculum & Other Services",
-      school_card3_text: "A.C.E., LIFEPAC and CLE are optional publisher curricula purchased separately if selected. Life Skills, Character & Leadership is an optional complement where permitted. Support-only students receive progress reports, not school transcripts or diplomas.",
-      school_prices_title: "Arizona ESA · Full-Time Tuition (existing prices)",
-      school_prices_note: "The existing $295 registration/setup charge is separate. Other states retain their approved offerings; vendor category School does not guarantee tuition reimbursement.",
-      school_prices_link: "View Arizona school tuition →",
-      // Topbar & Nav
-      topbar_text: "Approved provider in the programs listed in the states table",
-      topbar_fldoe: "Registered with the Florida DOE, code #134620 · Chanak TrainUp Education Inc.",
-      nav_sub: "Approved State ESA & Choice Programs",
-      nav_cta: "Request Guidance / Itemized Invoice",
-      state_select_default: "Select State / Program:",
-
-      // Jump Nav
-      jump_label: "Jump to section:",
-      jump_model: "Private Online School",
-      jump_pricing: "Services & Pricing",
-      jump_states: "Approved States",
-      jump_matrix: "State Matrix",
-      jump_wallets: "Digital Platforms",
-      jump_videos: "Video Tutorials",
-      jump_guides: "Step-by-Step Guides",
-      jump_faq: "Frequently Asked Questions",
-      jump_curric: "Curriculum Costs",
-      jump_advisory: "Request Guidance",
-
-      // Hero
-      hero_badge: "✦ STATE EDUCATION FUNDS & SCHOOL CHOICE · 2026–2027 CYCLE ✦",
-      hero_h1: "Full-Time Private Online School & State Scholarships",
-      hero_lead: "Guided academic support, bilingual (English and Spanish), Christian education and Mastery Learning, for families using state education funds.",
-      hero_disclaimer: "* Full-Time Online School (Arizona) provides formal enrollment and diploma; Virtual Academic Support packages provide mentoring without conferring diploma or transcript. Each program administrator determines which expenses are eligible.",
-      pill_entity: "Entity: Chanak TrainUp Education Inc. d/b/a Chanak International Academy",
-      pill_wallets: "Platforms: ClassWallet, Odyssey & Step Up / EMA",
-      pill_msa: "Accredited by MSA-CESS",
-      pill_fldoe: "Registered with the Florida DOE, code #134620",
-      btn_explore_states: "Explore States & Platforms ↓",
-      btn_request_guidance: "Request Guidance →",
-
-      // Trust bar
-      trust_fldoe: "Registered with the Florida DOE, code #134620",
-      trust_msa: "Accredited by MSA-CESS",
-      trust_nonprofit: "Chanak TrainUp Education Inc. · FLDOE #134620",
-      trust_directpay: "Official State Platform Payment Processing",
-
-      // Model 60/20/20 Section
-      model_badge: "OUR PEDAGOGICAL MODEL",
-      model_title: "How We Teach: The 60/20/20 Model",
-      model_lead: "A balanced, mastery-based approach combining American academic rigor, heritage language identity, and character-building leadership.",
-      model_card1_title: "Core U.S. Curriculum",
-      model_card1_desc: "Mastery Learning: students advance upon demonstrating solid mastery of each learning unit.",
-      model_card2_title: "Heritage Language & Culture",
-      model_card2_desc: "Spanish and cultural identity: preserving family roots alongside academic English fluency.",
-      model_card3_title: "Life Skills & Biblical Worldview",
-      model_card3_desc: "Weekly small group cohort class integrating practical life competencies and a biblical Christian worldview.",
-      model_seal1: "Bilingual Support English–Spanish",
-      model_seal2: "Christian Education",
-      model_seal3: "Mastery Learning",
-
-      // Services & Pricing Section
-      pricing_badge: "AUTHORIZED SERVICES & PRICING",
-      pricing_title: "Services & Pricing",
-      pricing_lead: "Identical transparent pricing for scholarship families and direct-pay families. Itemized billing aligned with state guidelines.",
-      serv_setup_tag: "Initial Setup & Academic Plan",
-      serv_setup_title: "Enrollment, Initial Assessment and ILP Setup",
-      serv_setup_desc: "Annual Registration, Educational Assessment & ILP Setup: $295, billed separately. (Florida EMA: separately billed; verify funding eligibility).",
-      serv_setup_amount: "$295",
-      serv_setup_period: "one-time fee / initial payment",
-      serv_monthly_badge: "Monthly Guided Academic Support",
-      serv_monthly_lead: "Continuous pedagogical guidance and weekly accountability tailored to each academic stage:",
-      grade_k5_title: "Elementary School (Grades K–5)",
-      grade_k5_rate: "$275",
-      grade_68_title: "Middle School (Grades 6–8)",
-      grade_68_rate: "$320",
-      grade_912_title: "High School (Grades 9–12)",
-      grade_912_rate: "$365",
-      rate_month_unit: "/ month",
-      feat_mentor: "Assigned academic mentor with weekly progress tracking",
-      feat_lifeskills: "One weekly Life Skills class in small cohorts (60 min)",
-      feat_coordination: "Academic coordination aligned with the family's chosen curriculum",
-      feat_bilingual: "Bilingual support and mentoring in English and Spanish",
-      pricing_invoice_note: "We invoice each service with an itemized invoice. Pricing is identical for scholarship and private-pay families. Families do not pay any additional processing surcharges on ClassWallet. Each program administrator determines which expenses are eligible.",
-      standalone_hub_title: "Standalone Educational Courses & Intensive Workshops",
-      standalone_hub_desc: "Individual specialized courses that do not require full-time enrollment. Eligibility and approval status depend on each state's program guidelines.",
-      course_tag_literacy: "Early Literacy Intensive",
-      abc_title: "ABC Early Reading & Literacy Intensive Course",
-      abc_hub_desc: "20 live sessions of 60 minutes per month in groups of up to 3 students. Intensive phonics, phonemic awareness, and early reading fluency.",
-      course_tag_lang: "Academic & Heritage Language",
-      spanish_title: "Spanish Language & Literacy Live Classes",
-      spanish_hub_desc: "8 live 60-minute sessions per month. Conversational fluency, reading comprehension, and heritage cultural roots for homeschoolers.",
-      english_title: "Academic English & Literacy Live Classes",
-      english_hub_desc: "8 live 60-minute sessions per month. Writing mechanics, academic reading, literature analysis, and composition.",
-      course_tag_character: "Character & Leadership",
-      ls_standalone_title: "Academic Leadership & Financial Literacy Course",
-      ls_hub_desc: "4 live 60-minute group sessions per month in cohorts of up to 7 students. Practical leadership, financial literacy, and character development.",
-      offered_in_prefix: "Offered in:",
-      btn_consult_eligibility: "Check State Eligibility →",
-      standalone_approval_note_bold: "Important Notice on Fund Approval:",
-      standalone_approval_note_text: "Offering availability does not guarantee approval under each state's program guidelines. Each program administrator determines which expenses and course offerings are eligible. Please check the specific state guide or consult with our advisory team to confirm eligibility before purchasing.",
-
-
-      // Table Section
-      table_badge: "STATE FUNDING DIRECTORY",
-      table_title: "Approved States, Platforms & Service Status",
-      table_lead: "Explore approved programs, management platforms, provider status, and authorized Chanak support services. Use the instant search bar to find your state.",
-      table_disclaimer: "Approval depends on each state's program, the specific service, and the student. Chanak does not guarantee coverage or funding amounts.",
-      search_placeholder: "Search state (e.g. Arizona, Utah, Wyoming, Florida, Alabama, South Carolina, New Hampshire...)",
-      table_count_prefix: "Showing",
-      table_count_suffix: "programs and states",
-      th_state: "State",
-      th_program: "State Program",
-      th_wallet: "Platform",
-      th_approval: "Provider Status",
-      th_service: "Authorized Service",
-      th_offering: "Published Offering",
-      th_payment: "Payment Modality",
-      th_action: "State Guide",
-      badge_approved: "Approved Vendor",
-      badge_directory: "State Directory Listed",
-      badge_registered: "Registered Vendor",
-      badge_ema: "Authorized Provider (HEIP)",
-      btn_view_state: "View State Guide →",
-
-      // Digital Wallets Section
-      wallets_badge: "DIGITAL PLATFORMS & INVOICING",
-      wallets_title: "How Payment is Managed in Each Platform",
-      wallets_lead: "Chanak is formally registered under its legal non-profit entity: CHANAK TRAINUP EDUCATION INC. Follow the workflow of your state platform to request payment authorizations smoothly.",
-      wallets_security_note: "Important security notice: Chanak never asks families for their digital wallet passwords or login credentials (ClassWallet, Odyssey, Step Up / EMA).",
-      wallet_cw_title: "ClassWallet (Pay Vendor)",
-      wallet_cw_states: "AZ · AL · SC · NH",
-      wallet_cw_desc: "Used by Arizona ESA, Alabama CHOOSE, South Carolina ESTF, and New Hampshire EFA.",
-      wallet_cw_s1: "Chanak issues an itemized official PDF quote or invoice per student for the authorized service.",
-      wallet_cw_s2: "Log in to your parent portal at app.classwallet.com and select 'Pay Vendor'.",
-      wallet_cw_s3: "Search for our approved legal entity: CHANAK TRAINUP EDUCATION INC.",
-      wallet_cw_s4: "Upload the invoice and submit for payment authorization using your available state funds.",
-
-      wallet_ody_title: "Odyssey Marketplace",
-      wallet_ody_states: "Wyoming · Utah",
-      wallet_ody_desc: "Official platform for Wyoming ESA and Utah Fits All Scholarship (UFA).",
-      wallet_ody_s1: "Log in with your family credentials to withodyssey.com on your awarded account.",
-      wallet_ody_s2: "Locate Chanak TrainUp Education Inc. in the official state provider directory.",
-      wallet_ody_s3: "Select the authorized academic support package for your student's grade level.",
-      wallet_ody_s4: "Disbursement is authorized and released following monthly educational service delivery.",
-
-      wallet_ema_title: "Step Up for Students (EMA)",
-      wallet_ema_states: "Florida (PEP & FES-UA)",
-      wallet_ema_desc: "Florida's official portal for personalized education savings accounts.",
-      wallet_ema_s1: "Log in to the EMA portal at Step Up for Students.",
-      wallet_ema_s2: "Search for Chanak International Academy under authorized instructional service providers.",
-      wallet_ema_s3: "Select authorized Florida Home Education Instructional Program (HEIP) services.",
-      wallet_ema_s4: "Authorize payment using your PEP or FES-UA account balance in accordance with EMA rules.",
-
-      // Video Gallery Section
-      videos_badge: "OFFICIAL CHANAK TUTORIALS",
-      videos_title: "Video Tutorials: How to Use Your Funds Step-by-Step",
-      videos_lead: "Visual walkthroughs explaining how to log in, locate CHANAK TRAINUP EDUCATION INC, and submit invoices for state payment authorization.",
-      video_btn_watch: "Watch Video Tutorial ▶",
-      video_modal_close: "Close",
-      video_modal_hint: "Press ESC or click outside the video player to close.",
-
-      v1_badge: "ClassWallet Guide",
-      v1_title: "ClassWallet: How to search CHANAK TRAINUP EDUCATION INC and pay via Pay Vendor",
-      v1_desc: "Step-by-step tutorial for ClassWallet families: finding our legal entity, uploading your official PDF invoice, and submitting for payment authorization.",
-      v1_time: "3:30 min",
-
-      v2_badge: "Arizona ESA",
-      v2_title: "Arizona ESA: Using ClassWallet funds for Chanak Full-Time Online School",
-      v2_desc: "Complete walkthrough for Arizona ESA parents: formal school enrollment, quarterly tuition billing, and diploma pathway in ClassWallet.",
-      v2_time: "4:15 min",
-
-      v3_badge: "Florida Step Up",
-      v3_title: "Florida Step Up / EMA: How to select Chanak services on the Marketplace",
-      v3_desc: "Step-by-step guide for Florida PEP and FES-UA families navigating the EMA portal and booking authorized HEIP educational services.",
-      v3_time: "3:50 min",
-
-      v4_badge: "Wyoming & Utah",
-      v4_title: "Wyoming & Utah Odyssey: Enrollment and fund disbursement guide",
-      v4_desc: "Understand the Odyssey workflow for Wyoming ESA and Utah Fits All: linking service listings and post-service disbursement.",
-      v4_time: "4:00 min",
-
-      v5_badge: "New Hampshire EFA",
-      v5_title: "New Hampshire EFA: Academic mentorship and direct invoicing in ClassWallet",
-      v5_desc: "Guidance for New Hampshire families with CSF NH accounts: approved mentoring classifications and monthly reporting.",
-      v5_time: "3:20 min",
-
-      v6_badge: "Alabama CHOOSE",
-      v6_title: "Alabama CHOOSE Act: Monthly invoicing per student with Pay Vendor",
-      v6_desc: "How Alabama parents use CHOOSE Act funds via Pay Vendor with itemized monthly invoices and initial assessment.",
-      v6_time: "3:45 min",
-
-      // Guides Section
-      guides_badge: "ARTICLES & OFFICIAL DOCUMENTATION",
-      guides_title: "Practical Guides for Scholarship Families",
-      guides_lead: "In-depth resources compiled by our admissions and compliance team to maximize your state scholarship benefits.",
-      g1_cat: "BILLING & DIRECT PAY",
-      g1_title: "Requirements for an Approved Invoice in ClassWallet and Odyssey",
-      g1_desc: "Key elements required on Chanak's itemized invoices (student legal name, vendor details, line-item service coding) to ensure compliant state processing.",
-      g2_cat: "STATE COMPLIANCE",
-      g2_title: "K–12 State Accountability: Standardized Testing & ILP",
-      g2_desc: "How Chanak structures annual standardized testing options and Individualized Learning Plans (ILP) aligned with school choice accountability requirements.",
-      g3_cat: "ACADEMIC PROGRESS",
-      g3_title: "Academic Progress Records & Monthly Service Reports",
-      g3_desc: "How Chanak documents student milestones, reviews learning mastery, and issues monthly progress reports for the contracted support services.",
-
-      // Advisory Form Section
-      form_badge: "INITIAL INQUIRY & GUIDANCE",
-      form_title: "Request Information on State Scholarship Services",
-      form_lead: "Submit your details below and our bilingual academic advisory team will follow up to assist you with state-specific guidelines and invoice requirements.",
+      page_title: "Accredited K–12 Online Private School Using State ESA Funds | Chanak International Academy",
+      page_desc: "MSA-CESS accredited K–12 private online school (FLDOE #134620). Use Florida, Arizona, Alabama, South Carolina, New Hampshire, Utah or Wyoming ESA funds. Bilingual, Christ-centered Mastery Learning with itemized invoices.",
+      topbar_text: "Approved provider in 7 state school-choice programs · Itemized invoices",
+      topbar_fldoe: "Florida DOE Private School Code #134620 · Chanak TrainUp Education, Inc.",
+      nav_sub: "State ESA &amp; School Choice Programs",
+      nav_cta: "Request Itemized Invoice",
+      hero_badge: "2026–2027 SCHOOL CHOICE &amp; STATE ESA FUNDS · K–12",
+      hero_h1: "Accredited K–12 Private Online School — Tuition Covered by Your State ESA Funds",
+      hero_lead: "Bilingual (English &amp; Spanish), Christ-centered Mastery Learning education with 1:1 academic mentoring, official transcripts, and an accredited U.S. High School Diploma.",
+      trust1: "MSA-CESS Accredited (FL175)",
+      trust2: "Florida DOE Registered (#134620)",
+      trust3: "501(c)(3) Nonprofit Organization",
+      trust4: "7 Approved States · Itemized Invoices",
+      hero_cta1: "Check Your State &amp; Apply →",
+      hero_cta2: "Request Itemized Invoice",
+      hero_cred: "Operated by Chanak TrainUp Education, Inc. · Accredited by MSA-CESS (Institution Code FL175, Nov 6, 2026 – Jan 1, 2034) · Member of the Dallas Baptist University (DBU) Global Community.",
+      sel_badge: "STEP 1 · CHOOSE YOUR STATE",
+      sel_title: "Find Your State Program in One Click",
+      sel_lead: "Select your state to see the approved program, the platform where you pay, and exactly how billing works.",
+      sel_tablist: "Select your state",
+      st_fl_name: "Florida",
+      st_az_name: "Arizona",
+      st_al_name: "Alabama",
+      st_sc_name: "South Carolina",
+      st_nh_name: "New Hampshire",
+      st_ut_name: "Utah",
+      st_wy_name: "Wyoming",
+      lbl_platform: "Platform &amp; program",
+      lbl_approved: "Approved program",
+      lbl_billing: "Billing",
+      lbl_note: "Good to know",
+      st_fl_plat: "Step Up For Students / EMA · PEP &amp; FES-UA",
+      st_fl_prog: "<strong>Home Education Support Program</strong> (Service ID: 20169280). EMA service category: Home Education Instructional Program.",
+      st_fl_bill: "Monthly Tuition via EMA · Catalog Item IDs: <strong>$275/mo (K–5 · ID 20172869)</strong> | <strong>$320/mo (6–8 · ID 20169280)</strong> | <strong>$365/mo (9–12 · ID 20172870)</strong>. One-time $295 setup (Item ID: 20174498) is currently under EMA review and can be paid through EMA only if approved.",
+      st_fl_note: "Parent-directed homeschool support under s. 1002.41, F.S. Does not include school-of-record enrollment, transcripts, or a diploma.",
+      st_az_plat: "ClassWallet · Arizona ESA",
+      st_az_prog: "<strong>Full-Time Accredited Private Online School (Full Enrollment K–12)</strong> + standalone academic courses.",
+      st_az_bill: "Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.",
+      st_az_note: "Identical tuition for scholarship and private-pay families.",
+      st_al_plat: "ClassWallet · CHOOSE Act",
+      st_al_prog: "<strong>Full Enrollment K–12</strong> (Participating School track) + standalone academic courses.",
+      st_al_bill: "Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.",
+      st_al_note: "Identical tuition for scholarship and private-pay families.",
+      st_sc_plat: "ClassWallet · ESTF",
+      st_sc_prog: "<strong>Full Enrollment K–12</strong> + standalone core academic courses (English, Spanish, Early Reading).",
+      st_sc_bill: "Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.",
+      st_sc_note: "Standalone Life Skills / Leadership workshops are not available in South Carolina.",
+      st_nh_plat: "ClassWallet · Education Freedom Accounts (EFA)",
+      st_nh_prog: "<strong>Full Enrollment K–12</strong> + standalone core academic courses.",
+      st_nh_bill: "Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.",
+      st_nh_note: "Identical tuition for scholarship and private-pay families.",
+      st_ut_plat: "Odyssey · Utah Fits All (UFA)",
+      st_ut_prog: "<strong>Full Enrollment K–12</strong> + all approved Odyssey offerings: standalone academic courses, Live Interactive Bundle ($520/mo) and Life Skills Workshops ($120/mo).",
+      st_ut_bill: "Monthly direct payment inside Odyssey: <strong>$275 (K–5) · $320 (6–8) · $365 (9–12)</strong> per month + $295 one-time setup.",
+      st_ut_note: "Life Skills Workshops and the Live Interactive Bundle are available through Odyssey.",
+      st_wy_plat: "Odyssey · Wyoming ESA",
+      st_wy_prog: "<strong>Full Enrollment K–12</strong> + all approved Odyssey offerings: standalone academic courses and Life Skills Workshops ($120/mo).",
+      st_wy_bill: "Monthly direct payment inside Odyssey: <strong>$275 (K–5) · $320 (6–8) · $365 (9–12)</strong> per month + $295 one-time setup.",
+      st_wy_note: "Life Skills Workshops are available through Odyssey.",
+      btn_invoice: "Request Itemized Invoice →",
+      btn_apply: "Apply for Private School Enrollment →",
+      btn_ema: "Enroll with Step Up / EMA →",
+      btn_guide: "View state guide →",
+      prog_badge: "STEP 2 · TWO CLEAR PATHWAYS",
+      prog_title: "Choose the Program That Fits Your Family",
+      prog_lead: "Full Enrollment is our primary offer. Florida families using Step Up / EMA have a dedicated home education support program.",
+      p1_tag: "Featured · Primary Offer",
+      p1_title: "Accredited Private Online School (Full Enrollment K–12)",
+      p1_states: "<strong>States:</strong> Utah, Wyoming, Arizona, Alabama, South Carolina, New Hampshire.",
+      p1_f1: "<strong>Official School of Record</strong> (FLDOE #134620 &amp; MSA-CESS FL175)",
+      p1_f2: "Official report cards, transcripts and an <strong>accredited U.S. High School Diploma</strong>",
+      p1_f3: "<strong>60/20/20 Mastery Learning</strong> curriculum: 60% core U.S. academics, 20% heritage language &amp; culture, 20% life skills &amp; biblical worldview",
+      p1_f4: "Live weekly English (ELA) classes",
+      p1_f5: "1:1 academic mentor",
+      p1_f6: "24/7 access to Chanak SIS &amp; LMS",
+      p1_price: "<strong>$275/mo (K–5)</strong> · <strong>$320/mo (6–8)</strong> · <strong>$365/mo (9–12)</strong> (10 months) + <strong>$295 one-time setup &amp; initial assessment</strong>",
+      p2_tag: "Florida Exclusive",
+      p2_title: "Home Education Support Program (Step Up / EMA)",
+      p2_states: "<strong>States:</strong> Florida only (PEP &amp; FES-UA · Service ID 20169280).",
+      p2_f1: "Placement assessment",
+      p2_f2: "Individualized Learning Plan (ILP)",
+      p2_f3: "Assigned weekly academic mentor",
+      p2_f4: "Weekly 60-minute small-group cohort session",
+      p2_f5: "Monthly progress reports",
+      p2_f6: "Portfolio documentation",
+      p2_price: "<strong>$275/mo (K–5)</strong> · <strong>$320/mo (6–8)</strong> · <strong>$365/mo (9–12)</strong> + <strong>$295 one-time setup</strong> (Item ID 20174498, under EMA review)",
+      p2_boundary: "<strong>Clear boundary:</strong> the parent directs home education. This program does not issue transcripts or diplomas.",
+      price_badge: "TUITION &amp; PAYMENT SCHEDULE",
+      price_title: "Full Enrollment K–12: Simple, Transparent Pricing",
+      price_lead: "One scale for every family and every payment platform.",
+      price_th_band: "Grade band",
+      price_th_month: "Monthly (10 months)",
+      price_th_quarter: "Quarterly (ClassWallet)",
+      price_th_year: "Annual total (incl. $295 setup)",
+      price_setup_lbl: "One-time Initial Assessment &amp; Academic Setup Fee",
+      price_setup_val: "$295",
+      price_setup_note: "Applies once at enrollment across all payment plans.",
+      price_k5: "Elementary (Grades K–5)",
+      price_68: "Middle School (Grades 6–8)",
+      price_912: "High School (Grades 9–12)",
+      price_per_month: "/ month",
+      price_per_quarter: "/ quarter",
+      price_per_year: "/ year",
+      price_note: "We invoice each service with an itemized invoice. Identical tuition for scholarship and private-pay families; zero platform surcharges. Curriculum books and materials are selected per the student's ILP and purchased separately.",
+      crs_badge: "OPTIONAL · LIVE CLASSES &amp; BUNDLES",
+      crs_title: "Standalone Live Courses for Homeschool Families",
+      crs_lead: "Individual live classes that do not require full enrollment. Availability varies by state.",
+      crs_abc_tag: "Grades K–1",
+      crs_abc_title: "ABC Early Reading &amp; Literacy Intensive",
+      crs_abc_desc: "20 live 60-minute sessions per month (max. 3 students).",
+      crs_abc_price: "$1,110",
+      crs_eng_tag: "Grades K–12",
+      crs_eng_title: "Academic English &amp; Literacy Live Classes",
+      crs_eng_desc: "8 live 60-minute sessions per month.",
+      crs_eng_price: "$240",
+      crs_spa_tag: "Grades K–12",
+      crs_spa_title: "Spanish Language &amp; Literacy Live Classes",
+      crs_spa_desc: "8 live 60-minute sessions per month.",
+      crs_spa_price: "$240",
+      crs_per_month: "/ month",
+      crs_avail: "<strong>Available in:</strong> UT, WY, AZ, AL, SC, NH.",
+      crs_ody_tag: "Odyssey exclusive",
+      crs_ody_title: "Live Interactive Bundle &amp; Life Skills Workshops",
+      crs_ody_b: "<strong>Live Interactive Bundle</strong> (Spanish, English &amp; Life Skills, K–12): <strong>$520/month</strong> (Utah Odyssey).",
+      crs_ody_w: "<strong>Leadership, Ethics &amp; Practical Life Skills Workshop</strong> (K–5, 6–8, 9–12): <strong>$120/month</strong>, 4 live 60-minute group sessions per month.",
+      crs_ody_avail: "Available exclusively via Odyssey in Utah (UFA) and Wyoming (ESA). Not offered as a standalone item in ClassWallet states.",
+      flow_badge: "STEP 3 · ENROLL",
+      flow_title: "Three Simple Steps to Get Started",
+      flow_s1_t: "Choose Your State &amp; Program",
+      flow_s1_d: "Pick your state above and the pathway that fits your student.",
+      flow_s2_t: "Receive Your Itemized Invoice (Within 1 Business Day)",
+      flow_s2_d: "Send the form below and our bilingual admissions team prepares your itemized invoice.",
+      flow_s3_t: "Submit in ClassWallet / Odyssey / EMA &amp; Start Classes",
+      flow_s3_d: "Search for CHANAK TRAINUP EDUCATION INC. in your platform, submit the invoice and begin.",
+      form_badge: "INITIAL INQUIRY &amp; ITEMIZED INVOICE",
+      form_title: "Request Your Itemized Invoice or Guidance",
+      form_lead: "Submit your details and our bilingual academic advisory team will follow up with your state-specific guidance and invoice.",
+      comp_title: "Important Compliance Information",
+      comp_1: "Final expense eligibility is determined by each state's scholarship program administrator. Each program administrator determines which expenses are eligible. Approval depends on each state's program, the specific service, and the student. Chanak does not guarantee coverage or funding amounts.",
+      comp_2: "Official transcripts and diplomas are issued exclusively under Full Enrollment. The Florida Home Education Support Program does not provide school-of-record services, transcripts, credits or a diploma.",
+      comp_3: "Membership in the Dallas Baptist University (DBU) Global Community does not imply automatic admission or scholarships, and DBU does not accredit Chanak.",
+      comp_4: "Chanak never asks families for their ClassWallet, Odyssey or Step Up / EMA passwords.",
+      faq_badge: "FREQUENTLY ASKED QUESTIONS",
+      faq_title: "Common Questions About State ESA Funds",
+      faq1_q: "How do I pay Chanak with state scholarship funds?",
+      faq1_a: "Chanak issues an itemized invoice for each service. In ClassWallet states (AZ, AL, SC, NH) you upload it under Pay Vendor; in Odyssey states (UT, WY) you select Chanak inside Odyssey; in Florida you select the Home Education Support Program in the EMA marketplace.",
+      faq2_q: "How do I find Chanak in my platform?",
+      faq2_a: "Search for our legal entity: CHANAK TRAINUP EDUCATION INC. (Chanak International Academy). Florida EMA Service ID: 20169280.",
+      faq3_q: "Is Chanak accredited, and are the transcripts and diploma official?",
+      faq3_a: "Yes. Chanak International Academy is accredited by MSA-CESS (Institution Code FL175) and registered with the Florida Department of Education (#134620). Official transcripts and the U.S. High School Diploma are issued under Full Enrollment only.",
+      faq4_q: "Is tuition different if I use a scholarship?",
+      faq4_a: "No. Tuition is identical for scholarship and private-pay families, with no platform surcharges. Each program administrator determines which expenses are eligible.",
+      faq5_q: "Do you support families in Spanish, and is the education Christian?",
+      faq5_a: "Yes. Mentoring, classes and family communication are offered in English and Spanish, within a Christ-centered Mastery Learning model.",
+      footer_desc: "Private K–12 school registered with the Florida Department of Education (#134620) and accredited by MSA-CESS. Operated by Chanak TrainUp Education, Inc., a 501(c)(3) nonprofit.",
+      footer_msa: "Accredited by MSA-CESS",
+      footer_states: "States &amp; Platforms",
+      footer_contact: "Headquarters &amp; Contact",
+      footer_legal: "Chanak TrainUp Education, Inc. (d/b/a Chanak International Academy), 501(c)(3) nonprofit, FLDOE #134620, Accredited by MSA-CESS (FL175). State scholarship usage is subject to student eligibility and each state's program guidelines. All rights reserved &copy; 2026–2027.",
       lbl_parent: "Parent / Guardian Name *",
       ph_parent: "e.g. Maria Perez",
       lbl_email: "Email Address *",
@@ -357,353 +212,167 @@ page_title: "Chanak Academy & State Education Funding | ClassWallet, Odyssey & E
       btn_submitting: "Sending Inquiry…",
       form_success: "✓ Thank you! Your inquiry has been received. Our admissions team will review your state details and reach out within 24 business hours.",
       form_error: "Please enter your name, a valid email address, state, and accept the response consent to proceed.",
-
-      // FAQ Section
-      faq_badge: "FREQUENTLY ASKED QUESTIONS",
-      faq_title: "Common Questions About State Education Funds",
-      faq_lead: "Clear answers to the most common questions from families using public school choice funds at Chanak International Academy.",
-      faq1_q: "1. How does payment work with state scholarship funds?",
-      faq1_a: "Eligible families may request payment for authorized services using available program funds. Approval depends on each state's program, the specific service, and the student. Chanak does not guarantee coverage or funding amounts. In direct-pay states (such as Arizona, Alabama, South Carolina, or New Hampshire on ClassWallet, and Utah and Wyoming on Odyssey), Chanak provides the itemized quote or invoice for the family to submit directly through their platform.",
-      faq2_q: "2. How does my family locate Chanak in our portal?",
-      faq2_a: "Search for our exact approved legal entity: CHANAK TRAINUP EDUCATION INC. In ClassWallet, look under 'Pay Vendor'; in Odyssey, locate our profile in the official state provider directory; in Florida EMA, select Chanak International Academy under Home Education Instructional Program.",
-      faq3_q: "3. What if my child's scholarship is approved mid-year?",
-      faq3_a: "Chanak maintains rolling admissions throughout the academic year. If your state funds are awarded midway through the year, we establish an individualized service plan and payment schedule aligned with your remaining available balance.",
-      faq4_q: "4. Do unused funds roll over or transfer to another sibling?",
-      faq4_a: "Policies vary by state. Generally, funds awarded to one student cannot be transferred to a sibling, but many state programs allow unused balances to roll over into subsequent academic years. Our team provides state-specific rules.",
-      faq5_q: "5. Does this support package include official cumulative transcripts and diploma?",
-      faq5_a: "In states where Virtual Academic Support is offered, packages provide academic progress records, monthly progress reports, and pedagogical tracking without conferring a graduation diploma. In states where Full-Time Online School is offered (such as Arizona), students are formally enrolled under FLDOE #134620 and high school graduates earn official transcripts and an American High School diploma.",
-      faq6_q: "6. How are state scholarship services distinguished from private academic programs?",
-      faq6_a: "State scholarship funds are applied to contract specific authorized educational services (such as Full-Time Online School in Arizona under Tuition and Fees, or virtual guided academic support packages in other states). Programs operate under their respective authorized state guidelines.",
-      faq7_q: "7. Does Chanak teach with Christian values?",
-      faq7_a: "Yes: a biblical Christian worldview is integrated into the 20% Life Skills component and mentorship sessions, using materials from Christian publishers chosen by the family (such as LIFEPAC, Christian Light, or A.C.E.).",
-      faq8_q: "8. Do you provide support in Spanish?",
-      faq8_a: "Yes: all guided academic support, mentoring sessions, parent communications, and advisement are fully offered in both English and Spanish.",
-
-      // Curriculum Costs Section (at end of page)
-      curric_cost_title: "Curriculum costs (not charged by Chanak)",
-      curric_cost_lead: "These costs belong to the publishers, are paid directly to them, and are independent of Chanak's enrollment and academic support. They are approximate; please verify current prices in each publisher's catalog.",
-      curric_cost_disclaimer: "Chanak supports families with any of these options, without requiring you to choose a specific one.",
-      curric_cost_footer: "* Chanak Life Skills materials are included in the monthly support package at no extra charge.",
-      curric_aop_title: "📘 AOP LIFEPAC",
-      curric_aop_catalog: "Catalog ↗",
-      curric_aop_desc: "Approx. <strong>~$45 – $50 USD</strong> per subject (10 worktexts + teacher guide).<br>5-subject annual set: approx. <strong>$440 – $485 USD</strong>.<br>Grade 1 Learning to Read: approx. $108 USD.",
-      curric_cle_title: "📖 Christian Light (CLE)",
-      curric_cle_catalog: "Catalog ↗",
-      curric_cle_desc: "Approx. <strong>~$55 USD</strong> per subject (10 LightUnits; $277/yr student worktexts).<br>Complete set with teacher guides: approx. <strong>$390 – $430 USD</strong>.<br>Learning to Read kit: approx. $177 USD.",
-      curric_ace_title: "✝️ A.C.E. School of Tomorrow",
-      curric_ace_catalog: "Catalog ↗",
-      curric_ace_desc: "Middle & High School (5–12): approx. <strong>$320 – $390 USD / year</strong>.<br>Elementary (1–4): approx. <strong>$460 – $530 USD / year</strong>.<br>ABCs with Ace and Christi reading kit: $380 – $440 USD.",
-
-      // Footer
-      footer_msa_disclaimer: "Chanak International Academy is fully accredited by the Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS).",
-      footer_desc: "Chanak International Academy is a private K–12 school registered with the Florida Department of Education (FLDOE #134620) and fully accredited by the Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS). Chanak TrainUp Education, Inc. is a recognized 501(c)(3) tax-exempt nonprofit organization. Official school transcripts, course credits, and high school diplomas are awarded exclusively to students formally enrolled in the Full Private School (Off-Campus) Program.",
-      footer_legal: "Chanak TrainUp Education Inc. (d/b/a Chanak International Academy), Florida nonprofit 501(c)(3), FLDOE #134620, fully accredited by MSA-CESS. State education scholarship usage is subject to student eligibility and individual state program guidelines. All rights reserved © 2026–2027."
     },
-
     es: {
-      
-      badge_bilingual_support: "Atención Bilingüe en Inglés y Español",
-      pill_christian: "Educación Cristocéntrica · K–12",
-      prog_arch_badge: "DOS MODALIDADES EDUCATIVAS DISTINTAS · 2026–2027",
-      prog_arch_title: "Programas Educativos Chanak y Vías de Financiación Estatal",
-      prog_arch_lead: "Chanak TrainUp Education Inc. opera bajo dos modalidades normativas completamente separadas. Elige entre la matrícula oficial en escuela privada con expediente escolar de registro, o el apoyo pedagógico para educación en el hogar con Step Up / EMA en Florida.",
-      c1_tag: "Escuela de Registro · Matrícula Escolar Privada Oficial",
-      c1_badge: "✦ Currículo Cristocéntrico y Liderazgo",
-      c1_title: "Matrícula Privada Oficial (Off-Campus K–12)",
-      c1_desc: "Educación escolar formal a distancia donde Chanak es la Escuela de Registro oficial. Diseñada para familias que buscan matrícula privada estadounidense con transcripts oficiales, créditos de High School y diploma oficial de graduación.",
-      c1_features_title: "Aspectos Clave del Programa:",
-      c1_f1: "<strong>Escuela de Registro:</strong> Matrícula formal del estudiante bajo código escolar de Florida FLDOE #134620 (Acreditada por MSA-CESS).",
-      c1_f2: "<strong>Expediente Oficial:</strong> Transcripts oficiales de Florida, certificaciones de créditos de High School y diploma escolar de graduación.",
-      c1_f3: "<strong>Modelo Educativo 60/20/20:</strong> Core Académico Estadounidense (60%) + Lengua y Cultura Local (20%) + Habilidades para la Vida y Liderazgo (20%).",
-      c1_f4: "<strong>Mentoría y Sistemas:</strong> Mentor académico 1:1 asignado, evaluación continua de nivel por dominio y acceso 24/7 a las plataformas SIS y LMS.",
-      c1_funding_title: "Financiación y Métodos de Pago:",
-      c1_legal_note: "* Los transcripts oficiales y diplomas se emiten exclusivamente a los estudiantes formalmente matriculados en el Programa de Escuela Privada Oficial. La convalidación y transferencia de créditos queda sujeta a las normativas de la institución receptora.",
-      c1_btn_apply: "Iniciar Matrícula Privada Oficial →",
-      c1_btn_pricing: "Ver Tarifas y Opciones de Pago ↓",
-      c2_tag: "Acompañamiento Homeschool Dirigido por Padres · Proveedor Florida",
-      c2_badge: "✦ Step Up For Students · ID de Servicio: 20169280",
-      c2_title: "Programa de Acompañamiento Homeschool (Florida PEP / FES-UA)",
-      c2_desc: "Instrucción de apoyo pedagógico, mentoría y documentación de portafolio para familias de Florida bajo el estatuto de educación en el hogar o beneficiarias de la beca PEP.",
-      c2_features_title: "Aspectos Clave del Programa:",
-      c2_f1: "<strong>Acompañamiento Pedagógico:</strong> Apoyo docente suplementario y sesiones semanales de mentoría para alumnos en educación en el hogar.",
-      c2_f2: "<strong>Plan Personalizado:</strong> Plan de Aprendizaje Individualizado (ILP/PEI) y secuenciación curricular adaptada.",
-      c2_f3: "<strong>Informes de Progreso:</strong> Reportes mensuales de avance pedagógico y portafolio de evidencias para la evaluación anual distrital.",
-      c2_f4: "<strong>Enriquecimiento y Carácter:</strong> Clases semanales en grupos reducidos de Life Skills, Liderazgo y Carácter incluidas.",
-      c2_f5: "<strong>Límite Normativo Estricto:</strong> Custodia legal y dirección a cargo de los padres. NO incluye servicios de escuela de registro, NO emite transcripts oficiales de colegio, créditos escolares ni diploma de High School.",
-      c2_funding_title: "Financiación y Métodos de Pago:",
-      c2_legal_note: "* Servicio ID 20169280 en EMA / Step Up. Diseñado para familias bajo Florida Home Education (s. 1002.41, F.S.) o beca PEP.",
-      c2_btn_enroll: "Inscribirse con Step Up / EMA →",
-      c2_btn_pricing: "Ver Tarifas y Opciones de Pago ↓",
-      pricing_section_title: "Tarifas, Precios y Financiación Estatal",
-      pricing_section_lead: "Dos estructuras de precios transparentes: Step Up For Students (Aprobado en Florida EMA) para acompañamiento homeschool, y Colegiatura Privada Oficial (Off-Campus K–12) para matrícula escolar completa.",
-      tuition_pep_header: "Acompañamiento Homeschool Florida (Step Up / EMA)",
-      tuition_pep_badge: "Servicio Aprobado ID: 20169280 · Ciclo 2026–2027",
-      tuition_pep_k5: "Primaria (Grados K–5): <strong>$275 / mes</strong> (10 cuotas · $2,750 / año) · Item ID: 20172869",
-      tuition_pep_68: "Secundaria (Grados 6–8): <strong>$320 / mes</strong> (10 cuotas · $3,200 / año) · Item ID: 20169280",
-      tuition_pep_912: "Bachillerato (Grados 9–12): <strong>$365 / mes</strong> (10 cuotas · $3,650 / año) · Item ID: 20172870",
-      tuition_pep_setup: "Cuota Inicial de Evaluación Académica y Apertura: <strong>$295 pago único</strong> (Item ID: 20174498 · En revisión · sujeta a autorización de línea de beca)",
-      tuition_pep_footnote: "Los materiales curriculares son elegidos y adquiridos por separado por la familia. Este servicio proporciona apoyo pedagógico y seguimiento; no constituye matrícula escolar completa ni emite transcripts o diplomas escolares.",
-      tuition_private_header: "Full Enrollment / Programa EE. UU. (Off-Campus K–12)",
-      tuition_private_badge: "Vía B · Full Enrollment K–12",
-      tuition_private_annual: "Total Anual Oficial: <strong>$3,045 – $3,945 USD / año académico</strong>",
-      tuition_private_installments: "ClassWallet (AZ, AL, SC, NH): <strong>trimestral por adelantado</strong> ($825–$1,095/trim + $295 inicial). Odyssey (UT, WY) y EMA (FL): <strong>mensual</strong>.",
-      tuition_private_k5: "Primaria (Grados K–5): $275/mes ($825/trimestre · $3,045/año incl. $295 inicial)",
-      tuition_private_68: "Secundaria (Grados 6–8): $320/mes ($960/trimestre · $3,495/año incl. $295 inicial)",
-      tuition_private_912: "Bachillerato (Grados 9–12): $365/mes ($1,095/trimestre · $3,945/año incl. $295 inicial)",
-      tuition_private_inclusions: "Incluye administración de Escuela de Registro (FLDOE #134620), emisión de transcripts oficiales, auditoría de créditos y diploma de High School.",
-      tuition_private_funding: "Elegible para fondos estatales que financian colegiatura privada a distancia (Arizona ESA vía ClassWallet, Utah Fits All vía Odyssey, New Hampshire EFA, etc.).",
-      tuition_private_footnote: "Los libros y materiales curriculares se adquieren de forma independiente según el Plan Educativo Individualizado.",
-      matrix_badge: "MATRIZ NORMATIVA POR ESTADO",
-      matrix_title: "Marco de Cumplimiento, Transcripts y Evaluaciones por Estado",
-      matrix_lead: "Desglose claro del estatus de Chanak, emisión de transcripts y normativas de evaluación en cada estado participante.",
-      mat_th_state: "Estado",
-      mat_th_prog: "Programa de Beca",
-      mat_th_status: "Estatus de Chanak",
-      mat_th_transcript: "¿Emite Transcript Chanak?",
-      mat_th_tests: "Exámenes y Evaluaciones Estatales",
-      disclaimer_private_school: "<strong>Aviso de Matrícula en Escuela Privada Oficial:</strong> Chanak International Academy es una escuela privada K–12 registrada ante el Departamento de Educación de Florida (FLDOE #134620) y plenamente acreditada por la Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS). Chanak TrainUp Education, Inc. es una organización sin fines de lucro exenta de impuestos bajo la Sección 501(c)(3). Los expedientes oficiales (official transcripts), créditos académicos y diplomas de secundaria se otorgan exclusivamente a los estudiantes formalmente matriculados en el Programa Oficial de Escuela Privada.",
-      disclaimer_stepup: "<strong>Aviso sobre Beca Step Up (EMA - Florida):</strong> El programa Chanak Home Education Instructional Program (Service ID 20169280 en EMA / Step Up For Students) proporciona acompañamiento y mentoría complementaria para familias bajo el estatuto de educación en el hogar o beca PEP. Estos servicios son dirigidos por los padres y no constituyen matrícula escolar formal de registro (School of Record), por lo que no incluyen la emisión de transcripts oficiales de escuela privada, créditos escolares transferibles ni diploma de High School. Las familias reciben reportes de progreso y evidencias de aprendizaje para su portafolio anual.",
-      disclaimer_public_funds: "<strong>Descargo General sobre Fondos Públicos:</strong> El registro como proveedor en ClassWallet, EMA u Odyssey facilita la tramitación directa de pagos con fondos asignados, pero no exime a la familia del cumplimiento de las leyes de asistencia escolar ni de los requisitos de evaluación propios de su estado o beca.",
-page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Odyssey y EMA",
-      page_desc: "Unidades digitales Chanak Academy, lecciones descargables en desarrollo, clases opcionales por temas y financiación educativa estatal.",
-
-      flex_badge: "RUTA PRINCIPAL DE APRENDIZAJE",
-      flex_title: "Aprende a tu propio ritmo",
-      flex_lead: "Estamos ampliando nuestra ruta digital con unidades de aprendizaje organizadas en la plataforma estudiantil y lecciones descargables. Cada estudiante avanza con actividades, evaluaciones y seguimiento según su programa.",
-      flex_card1_title: "Unidades de aprendizaje digitales",
-      flex_card1_desc: "Acceso a unidades en la plataforma de Chanak; incorporamos progresivamente las lecciones descargables.",
-      flex_card2_title: "Aprendizaje y registros académicos",
-      flex_card2_desc: "Seguimiento, evaluaciones e informes. Los expedientes escolares y transcripts oficiales corresponden a estudiantes formalmente matriculados, no a servicios de apoyo independientes.",
-      flex_card3_title: "Clases opcionales en vivo por temas",
-      flex_card3_desc: "Se podrán programar sesiones en vivo por temas como actividad opcional. La biblioteca de vídeos secuenciales está prevista, pero aún no disponible.",
-      flex_seal1: "Atención familiar en inglés y español",
-      flex_seal2: "Currículos alternativos: A.C.E., LIFEPAC y CLE",
-      flex_seal3: "Acceso opcional a Life Skills, Character & Leadership",
-      flex_note: "A.C.E., LIFEPAC y CLE son alternativas curriculares de terceros; sus materiales y licencias no están incluidos automáticamente. Chanak Academy es nuestra ruta digital en desarrollo. Los servicios y la elegibilidad de becas varían por estado; los complementos opcionales no se presentan como gastos financiados.",
-
-      benefits_badge: "QUÉ INCLUYE CADA MODALIDAD",
-      benefits_title: "Cuotas y beneficios académicos",
-      benefits_intro: "Compara matrícula escolar completa con acompañamiento académico antes de seleccionar tu estado. Se mantienen las tarifas y categorías vigentes por estado.",
-      benefits_full_title: "Escuela privada online · Full-Time",
-      benefits_full_text: "Matrícula escolar formal, plataforma para estudiantes y familias, seguimiento académico, calificaciones y expediente escolar. Se pueden emitir transcripts oficiales de asignaturas y créditos verificados; el diploma se obtiene al cumplir los requisitos de graduación. Las clases en vivo por temas son opcionales.",
-      benefits_support_title: "Apoyo académico guiado",
-      benefits_support_text: "Mentoría y seguimiento conforme al paquete contratado, con informe académico mensual cuando esté incluido. Este servicio por sí solo no constituye matrícula escolar completa ni concede transcript escolar oficial o diploma.",
-      benefits_curr_title: "Currículos y unidades descargables",
-      benefits_curr_text: "Las unidades digitales de Chanak Academy se están incorporando a la plataforma y sus lecciones descargables estarán disponibles progresivamente. A.C.E., LIFEPAC y CLE son currículos externos opcionales: si la familia los elige, paga sus libros, PACEs y licencias aparte; no forman parte de la cuota salvo contratación expresa.",
-      benefits_video_note: "Los vídeos secuenciales de lecciones están previstos para una fase posterior y todavía no están incluidos. La financiación depende del estado y del servicio autorizado.",
-      benefits_pricing_note: "Los precios actuales por estado no se modifican. Life Skills, Character & Leadership es opcional y no se presume financiable con fondos estatales.",
-      school_primary_badge: "NUESTRA OFERTA PRINCIPAL",
-      school_primary_title: "Escuela privada online Full-Time",
-      school_primary_intro: "Educación escolar privada completa: matrícula escolar formal, unidades flexibles, seguimiento académico y expediente escolar. La elegibilidad de las ayudas y la forma de pago dependen del estado.",
-      school_card1_title: "Matrícula escolar privada",
-      school_card1_text: "Los estudiantes Full-Time están formalmente matriculados en Chanak International Academy, escuela privada registrada en Florida. Se emiten notas, créditos verificados y transcripts de estudios cursados; el diploma requiere completar los requisitos de graduación.",
-      school_card2_title: "Plataforma de aprendizaje digital",
-      school_card2_text: "Unidades online y lecciones descargables que se incorporan progresivamente, plan individualizado y seguimiento académico. Las clases en vivo por temas son opcionales; los vídeos secuenciales llegarán más adelante.",
-      school_card3_title: "Currículos y otros servicios",
-      school_card3_text: "A.C.E., LIFEPAC y CLE son currículos editoriales opcionales que se compran aparte si se eligen. Life Skills, Character & Leadership es complemento opcional cuando se permite. Los estudiantes de apoyo reciben informes de progreso, no transcripts escolares ni diploma.",
-      school_prices_title: "Arizona ESA · Matrícula Full-Time (precios actuales)",
-      school_prices_note: "La cuota actual de matrícula/configuración de $295 se factura aparte. Los demás estados conservan sus servicios autorizados; aparecer como School no garantiza financiación Full-Time.",
-      school_prices_link: "Ver colegiatura escolar de Arizona →",
-      // Topbar & Nav
-      topbar_text: "Proveedor aprobado en los programas indicados en la tabla de estados",
-      topbar_fldoe: "Registrada ante el FLDOE, código #134620 · Chanak TrainUp Education Inc.",
-      nav_sub: "Programas y Servicios Aprobados con Fondos ESA",
-      nav_cta: "Solicitar Orientación / Factura Proforma",
-      state_select_default: "Seleccionar Estado / Programa:",
-
-      // Jump Nav
-      jump_label: "Ir a sección:",
-      jump_model: "Escuela privada online",
-      jump_pricing: "Servicios y Precios",
-      jump_states: "Estados Aprobados",
-      jump_matrix: "Matriz Estatal",
-      jump_wallets: "Plataformas Digitales",
-      jump_videos: "Video-Tutoriales",
-      jump_guides: "Guías Paso a Paso",
-      jump_faq: "Preguntas Frecuentes",
-      jump_curric: "Costos de Currículo",
-      jump_advisory: "Consulta Gratuita",
-
-      // Hero
-      hero_badge: "✦ FONDOS EDUCATIVOS Y ELECCIÓN ESCOLAR · CICLO 2026–2027 ✦",
-      hero_h1: "Chanak Academy · Escuela privada online y fondos estatales",
-      hero_lead: "Acompañamiento académico guiado, bilingüe (inglés y español), con educación cristiana y Mastery Learning, para familias con fondos estatales.",
-      hero_disclaimer: "* La Escuela Online Full-Time (Arizona) confiere matrícula escolar formal y diploma; los paquetes de apoyo virtual ofrecen mentoría sin otorgar diploma escolar. Cada administrador del programa determina qué gastos son elegibles.",
-      pill_entity: "Entidad: Chanak TrainUp Education Inc. d/b/a Chanak International Academy",
-      pill_wallets: "Plataformas: ClassWallet, Odyssey y Step Up / EMA",
-      pill_msa: "Acreditada por MSA-CESS",
-      pill_fldoe: "Registrada ante el FLDOE, código #134620",
-      btn_explore_states: "Explorar Estados y Plataformas ↓",
-      btn_request_guidance: "Solicitar Orientación Gratuita →",
-
-      // Trust bar
-      trust_fldoe: "Registrada ante el FLDOE, código #134620",
-      trust_msa: "Acreditada por MSA-CESS",
-      trust_nonprofit: "Chanak TrainUp Education Inc. · FLDOE #134620",
-      trust_directpay: "Gestión de Pago en Plataformas Estatales",
-
-      // Model 60/20/20 Section
-      model_badge: "NUESTRO MODELO PEDAGÓGICO",
-      model_title: "Cómo educamos: modelo 60/20/20",
-      model_lead: "Un enfoque equilibrado basado en el dominio progresivo, que une el rigor académico estadounidense, la cultura de herencia y la formación del carácter.",
-      model_card1_title: "Currículo central de EE. UU.",
-      model_card1_desc: "Mastery Learning: el estudiante avanza al dominar cada unidad formativa con solvencia y comprensión profunda.",
-      model_card2_title: "Idioma y cultura de herencia",
-      model_card2_desc: "Español e identidad cultural: fortaleciendo las raíces familiares junto con el dominio académico en inglés.",
-      model_card3_title: "Life Skills y cosmovisión bíblica",
-      model_card3_desc: "Clase semanal en grupo reducido que integra habilidades prácticas para la vida y una sólida cosmovisión bíblica.",
-      model_seal1: "Atención bilingüe inglés–español",
-      model_seal2: "Educación cristiana",
-      model_seal3: "Mastery Learning",
-
-      // Services & Pricing Section
-      pricing_badge: "SERVICIOS OFICIALES Y TARIFAS",
-      pricing_title: "Servicios y Precios",
-      pricing_lead: "Precios idénticos para familias con fondos y familias de pago directo. Facturación desglosada y transparente conforme a las normativas de cada programa.",
-      serv_setup_tag: "Matrícula Inicial y Plan Pedagógico",
-      serv_setup_title: "Matrícula, evaluación inicial y Plan de Aprendizaje Individual (ILP)",
-      serv_setup_desc: "Inscripción anual, evaluación educativa inicial y plan ILP: $295, facturado por separado. (Florida EMA: facturación separada; confirmar elegibilidad de fondos).",
-      serv_setup_amount: "$295",
-      serv_setup_period: "pago único",
-      serv_monthly_badge: "Acompañamiento académico guiado mensual",
-      serv_monthly_lead: "Acompañamiento pedagógico continuo y seguimiento semanal por etapas escolares:",
-      grade_k5_title: "Primaria / Elementary (Grados 1–5)",
-      grade_k5_rate: "$275",
-      grade_68_title: "Secundaria / Middle School (Grados 6–8)",
-      grade_68_rate: "$320",
-      grade_912_title: "Bachillerato / High School (Grados 9–12)",
-      grade_912_rate: "$365",
-      rate_month_unit: "/ mes",
-      feat_mentor: "Mentora asignada con seguimiento pedagógico semanal",
-      feat_lifeskills: "Una clase semanal de Life Skills en grupo reducido (60 min)",
-      feat_coordination: "Coordinación académica con el currículo de la familia",
-      feat_bilingual: "Atención y acompañamiento bilingüe en inglés y español",
-      pricing_invoice_note: "Facturamos cada servicio con factura detallada. El precio es idéntico para familias con beca y de pago privado. Las familias no pagan recargos adicionales de procesamiento en ClassWallet. Cada administrador del programa determina qué gastos son elegibles.",
-      standalone_hub_title: "Cursos Educativos Independientes y Talleres Intensivos",
-      standalone_hub_desc: "Cursos individuales especializados que no requieren matrícula escolar completa. La elegibilidad y el estado de aprobación dependen de la normativa de cada estado.",
-      course_tag_literacy: "Lectoescritura Temprana Intensiva",
-      abc_title: "Curso Intensivo de Lectoescritura ABC",
-      abc_hub_desc: "20 sesiones en vivo de 60 minutos al mes en grupos de hasta 3 alumnos. Fonética intensiva, conciencia fonémica y fluidez lectora inicial.",
-      course_tag_lang: "Lengua Académica y de Herencia",
-      spanish_title: "Clases en Vivo de Español y Lectoescritura",
-      spanish_hub_desc: "8 sesiones en vivo de 60 minutos al mes. Fluidez conversacional, comprensión lectora y raíces culturales de herencia.",
-      english_title: "Clases en Vivo de Inglés Académico y Redacción",
-      english_hub_desc: "8 sesiones en vivo de 60 minutos al mes. Mecánica de redacción, lectura académica, análisis literario y composición.",
-      course_tag_character: "Carácter y Liderazgo",
-      ls_standalone_title: "Curso de Liderazgo y Educación Financiera",
-      ls_hub_desc: "4 sesiones grupales en vivo de 60 minutos al mes en grupos de hasta 7 alumnos. Liderazgo práctico, finanzas y desarrollo del carácter.",
-      offered_in_prefix: "Disponible en:",
-      btn_consult_eligibility: "Consultar Elegibilidad Estatal →",
-      standalone_approval_note_bold: "Aviso Importante sobre Aprobación de Fondos:",
-      standalone_approval_note_text: "La disponibilidad de la oferta no garantiza su aprobación automática bajo la normativa de cada programa. Cada administrador del programa determina qué gastos y cursos son elegibles. Consulte la guía de su estado o con nuestro equipo de asesoría para verificar la elegibilidad antes de contratar.",
-
-      // Table Section
-      table_badge: "DIRECTORIO MAESTRO DE FONDOS",
-      table_title: "Estados Aprobados, Plataformas y Estatus del Servicio",
-      table_lead: "Consulta los programas aprobados, la plataforma de gestión que utiliza cada estado, el estatus del proveedor y los servicios autorizados de Chanak. Usa el buscador para filtrar al instante.",
-      table_disclaimer: "La aprobación depende del programa de cada estado, del servicio y del estudiante. Chanak no garantiza cobertura ni montos.",
-      search_placeholder: "Buscar estado (ej. Arizona, Utah, Wyoming, Florida, Alabama, South Carolina, New Hampshire...)",
-      table_count_prefix: "Mostrando",
-      table_count_suffix: "programas y estados",
-      th_state: "Estado",
-      th_program: "Programa Estatal",
-      th_wallet: "Plataforma",
-      th_approval: "Estatus Proveedor",
-      th_service: "Servicio Autorizado",
-      th_offering: "Oferta Publicada",
-      th_payment: "Modalidad de Pago",
-      th_action: "Guía del Estado",
-      badge_approved: "Proveedor Aprobado",
-      badge_directory: "Listado en Directorio Estatal",
-      badge_registered: "Proveedor Registrado",
-      badge_ema: "Proveedor Autorizado (HEIP)",
-      btn_view_state: "Ver Guía Estatal →",
-
-      // Digital Wallets Section
-      wallets_badge: "PLATAFORMAS DIGITALES Y FACTURACIÓN",
-      wallets_title: "Cómo Gestionar el Pago a Chanak en Cada Plataforma",
-      wallets_lead: "Chanak está registrada formalmente bajo su entidad legal sin fines de lucro: CHANAK TRAINUP EDUCATION INC. Sigue el flujo específico de tu plataforma para autorizar tus pagos con orden.",
-      wallets_security_note: "Aviso de seguridad importante: Chanak jamás solicita a las familias sus contraseñas ni credenciales de acceso a las plataformas digitales (ClassWallet, Odyssey, Step Up / EMA).",
-      wallet_cw_title: "ClassWallet (Pay Vendor)",
-      wallet_cw_states: "AZ · AL · SC · NH",
-      wallet_cw_desc: "Utilizado por Arizona ESA, Alabama CHOOSE, Carolina del Sur ESTF y New Hampshire EFA.",
-      wallet_cw_s1: "Chanak emite mensualmente la cotización o factura oficial en PDF por cada alumno para el servicio autorizado.",
-      wallet_cw_s2: "Ingresas a tu portal familiar en app.classwallet.com y seleccionas 'Pay Vendor'.",
-      wallet_cw_s3: "Buscas la entidad legal aprobada: CHANAK TRAINUP EDUCATION INC.",
-      wallet_cw_s4: "Subes la factura y solicitas la autorización del pago con el saldo disponible de tus fondos ESA.",
-
-      wallet_ody_title: "Odyssey Marketplace",
-      wallet_ody_states: "Wyoming · Utah",
-      wallet_ody_desc: "Plataforma oficial para Wyoming ESA y Utah Fits All Scholarship (UFA).",
-      wallet_ody_s1: "Accedes con tus credenciales a withodyssey.com en la cuenta asignada a tu familia.",
-      wallet_ody_s2: "Localizas a Chanak TrainUp Education Inc. en el catálogo o directorio oficial de proveedores.",
-      wallet_ody_s3: "Seleccionas el paquete de apoyo educativo autorizado correspondiente al nivel de tu hijo.",
-      wallet_ody_s4: "El desembolso se autoriza y libera tras la prestación efectiva del servicio académico mensual.",
-
-      wallet_ema_title: "Step Up for Students (EMA)",
-      wallet_ema_states: "Florida (PEP & FES-UA)",
-      wallet_ema_desc: "Portal oficial del estado de Florida para cuentas de educación personalizada.",
-      wallet_ema_s1: "Ingresas al portal EMA (Education Market Assistant) de Step Up for Students.",
-      wallet_ema_s2: "Buscas a Chanak International Academy dentro de los servicios autorizados de instrucción en el hogar.",
-      wallet_ema_s3: "Seleccionas los módulos autorizados del programa Florida Home Education Instructional Program (HEIP).",
-      wallet_ema_s4: "Autorizas el pago con el saldo de tus fondos PEP o FES-UA conforme a las reglas de EMA.",
-
-      // Video Gallery Section
-      videos_badge: "TUTORIALES OFICIALES CHANAK",
-      videos_title: "Video-Tutoriales: Cómo Usar tus Fondos Paso a Paso",
-      videos_lead: "Aprende de forma visual y guiada cómo ingresar a tu plataforma, buscar a CHANAK TRAINUP EDUCATION INC y enviar tu orden de servicio.",
-      video_btn_watch: "Ver Video Tutorial ▶",
-      video_modal_close: "Cerrar",
-      video_modal_hint: "Presiona la tecla ESC o haz clic fuera del reproductor para cerrar.",
-
-      v1_badge: "Guía ClassWallet",
-      v1_title: "ClassWallet: Cómo buscar a CHANAK TRAINUP EDUCATION INC y pagar mediante Pay Vendor",
-      v1_desc: "Tutorial paso a paso para familias con ClassWallet: localización de la entidad legal, carga de factura proforma y solicitud de pago.",
-      v1_time: "3:30 min",
-
-      v2_badge: "Arizona ESA",
-      v2_title: "Arizona ESA: Uso de fondos ClassWallet para Escuela Online Full-Time",
-      v2_desc: "Guía completa para familias con Arizona ESA: matrícula escolar formal, facturación trimestral y ruta de graduación en ClassWallet.",
-      v2_time: "4:15 min",
-
-      v3_badge: "Florida Step Up",
-      v3_title: "Florida Step Up / EMA: Cómo seleccionar servicios de Chanak en el Marketplace",
-      v3_desc: "Paso a paso para familias de Florida con fondos PEP o FES-UA: navegación en el portal EMA y solicitud de servicios educativos autorizados.",
-      v3_time: "3:50 min",
-
-      v4_badge: "Wyoming y Utah",
-      v4_title: "Wyoming & Utah Odyssey: Guía de inscripción y liberación de fondos",
-      v4_desc: "Aprende cómo funciona el flujo de Odyssey para Wyoming ESA y Utah Fits All: vinculación de oferta y desembolso post-servicio.",
-      v4_time: "4:00 min",
-
-      v5_badge: "New Hampshire EFA",
-      v5_title: "New Hampshire EFA: Mentoría académica y facturación directa en ClassWallet",
-      v5_desc: "Instrucciones para familias de New Hampshire gestionadas por CSF NH: clasificación como servicio de mentoría y reporte mensual.",
-      v5_time: "3:20 min",
-
-      v6_badge: "Alabama CHOOSE",
-      v6_title: "Alabama CHOOSE Act: Facturación mensual por alumno con Pay Vendor",
-      v6_desc: "Cómo aplicar los fondos de la ley CHOOSE en Alabama mediante Pay Vendor con factura desglosada y evaluación inicial.",
-      v6_time: "3:45 min",
-
-      // Guides Section
-      guides_badge: "ARTÍCULOS Y DOCUMENTACIÓN OFICIAL",
-      guides_title: "Guías Prácticas para Familias con Fondos",
-      guides_lead: "Recursos informativos redactados por nuestro equipo legal y académico para orientar la gestión de servicios educativos estatales.",
-      g1_cat: "FACTURACIÓN Y PAGOS",
-      g1_title: "Requisitos de una Factura Aprobada en ClassWallet y Odyssey",
-      g1_desc: "Descubre qué datos obligatorios incluye la factura de Chanak (nombre legal del alumno, datos del proveedor, facturación desglosada) para evitar observaciones.",
-      g2_cat: "LEGALIDAD Y CUMPLIMIENTO",
-      g2_title: "Cumplimiento Estatal K–12: Evaluaciones Anuales y Plan ILP",
-      g2_desc: "Cómo Chanak estructura las opciones de evaluación periódica y los Planes de Aprendizaje Individualizados (ILP) alineados con los requisitos de elección escolar.",
-      g3_cat: "REGISTROS ACADÉMICOS",
-      g3_title: "Registro de Progreso Académico e Informes Mensuales del Servicio",
-      g3_desc: "Cómo Chanak documenta los logros del estudiante, revisa el dominio de conceptos y emite los informes mensuales de avance del servicio contratado.",
-
-      // Advisory Form Section
-      form_badge: "CONSULTA INICIAL Y ORIENTACIÓN",
-      form_title: "Solicita Información sobre Servicios con Fondos Estatales",
-      form_lead: "Completa el siguiente formulario para que nuestro equipo de admisiones y orientación te contacte y te asesore sobre los requisitos y procedimientos de tu estado.",
+      page_title: "Escuela Privada Online K–12 Acreditada con Fondos ESA Estatales | Chanak International Academy",
+      page_desc: "Escuela privada online K–12 acreditada por MSA-CESS (FLDOE #134620). Usa fondos ESA de Florida, Arizona, Alabama, Carolina del Sur, New Hampshire, Utah o Wyoming. Mastery Learning bilingüe y cristocéntrico con facturas detalladas.",
+      topbar_text: "Proveedor aprobado en 7 programas estatales de elección escolar · Facturas detalladas",
+      topbar_fldoe: "Código FLDOE de escuela privada #134620 · Chanak TrainUp Education, Inc.",
+      nav_sub: "Fondos ESA y Elección Escolar",
+      nav_cta: "Solicitar Factura Detallada",
+      hero_badge: "FONDOS ESA ESTATALES Y ELECCIÓN ESCOLAR 2026–2027 · K–12",
+      hero_h1: "Escuela Privada Online K–12 Acreditada — Matrícula Cubierta con tus Fondos ESA Estatales",
+      hero_lead: "Educación bilingüe (inglés y español), cristocéntrica y con Mastery Learning, con mentoría académica 1:1, transcripts oficiales y un High School Diploma estadounidense acreditado.",
+      trust1: "Acreditada por MSA-CESS (FL175)",
+      trust2: "Registrada en el FLDOE (#134620)",
+      trust3: "Organización sin fines de lucro 501(c)(3)",
+      trust4: "7 Estados Aprobados · Facturas Detalladas",
+      hero_cta1: "Revisa tu Estado y Aplica →",
+      hero_cta2: "Solicitar Factura Detallada",
+      hero_cred: "Operada por Chanak TrainUp Education, Inc. · Acreditada por MSA-CESS (código FL175, 6 nov 2026 – 1 ene 2034) · Miembro de la Global Community de Dallas Baptist University (DBU).",
+      sel_badge: "PASO 1 · ELIGE TU ESTADO",
+      sel_title: "Encuentra el Programa de tu Estado en un Clic",
+      sel_lead: "Selecciona tu estado para ver el programa aprobado, la plataforma donde pagas y cómo funciona la facturación.",
+      sel_tablist: "Selecciona tu estado",
+      st_fl_name: "Florida",
+      st_az_name: "Arizona",
+      st_al_name: "Alabama",
+      st_sc_name: "Carolina del Sur",
+      st_nh_name: "New Hampshire",
+      st_ut_name: "Utah",
+      st_wy_name: "Wyoming",
+      lbl_platform: "Plataforma y programa",
+      lbl_approved: "Programa aprobado",
+      lbl_billing: "Facturación",
+      lbl_note: "Conviene saber",
+      st_fl_plat: "Step Up For Students / EMA · PEP y FES-UA",
+      st_fl_prog: "<strong>Home Education Support Program</strong> (Service ID: 20169280). Categoría de servicio en EMA: Programa de instrucción para educación en el hogar.",
+      st_fl_bill: "Cuota mensual del servicio vía EMA · IDs del catálogo: <strong>$275/mes (K–5 · ID 20172869)</strong> | <strong>$320/mes (6–8 · ID 20169280)</strong> | <strong>$365/mes (9–12 · ID 20172870)</strong>. La cuota única de $295 (Item ID: 20174498) está actualmente en revisión en EMA y solo podrá pagarse mediante EMA si se aprueba.",
+      st_fl_note: "Apoyo para educación en el hogar dirigida por los padres según s. 1002.41, F.S. No incluye matrícula con escuela de registro, transcripts ni diploma.",
+      st_az_plat: "ClassWallet · Arizona ESA",
+      st_az_prog: "<strong>Escuela Privada Online Acreditada a Tiempo Completo (Full Enrollment K–12)</strong> + cursos académicos independientes.",
+      st_az_bill: "Trimestral por adelantado vía ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> por trimestre + $295 de configuración única.",
+      st_az_note: "Matrícula idéntica para familias con beca y con pago privado.",
+      st_al_plat: "ClassWallet · CHOOSE Act",
+      st_al_prog: "<strong>Full Enrollment K–12</strong> (vía de escuela participante) + cursos académicos independientes.",
+      st_al_bill: "Trimestral por adelantado vía ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> por trimestre + $295 de configuración única.",
+      st_al_note: "Matrícula idéntica para familias con beca y con pago privado.",
+      st_sc_plat: "ClassWallet · ESTF",
+      st_sc_prog: "<strong>Full Enrollment K–12</strong> + cursos académicos básicos independientes (inglés, español, lectura inicial).",
+      st_sc_bill: "Trimestral por adelantado vía ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> por trimestre + $295 de configuración única.",
+      st_sc_note: "Los talleres independientes de Life Skills / Liderazgo no están disponibles en Carolina del Sur.",
+      st_nh_plat: "ClassWallet · Education Freedom Accounts (EFA)",
+      st_nh_prog: "<strong>Full Enrollment K–12</strong> + cursos académicos básicos independientes.",
+      st_nh_bill: "Trimestral por adelantado vía ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> por trimestre + $295 de configuración única.",
+      st_nh_note: "Matrícula idéntica para familias con beca y con pago privado.",
+      st_ut_plat: "Odyssey · Utah Fits All (UFA)",
+      st_ut_prog: "<strong>Full Enrollment K–12</strong> + todas las ofertas aprobadas en Odyssey: cursos académicos independientes, Paquete de Clases en Vivo ($520/mes) y Talleres de Life Skills ($120/mes).",
+      st_ut_bill: "Pago mensual directo dentro de Odyssey: <strong>$275 (K–5) · $320 (6–8) · $365 (9–12)</strong> por mes + $295 de configuración única.",
+      st_ut_note: "Los Talleres de Life Skills y el Paquete de Clases en Vivo están disponibles a través de Odyssey.",
+      st_wy_plat: "Odyssey · Wyoming ESA",
+      st_wy_prog: "<strong>Full Enrollment K–12</strong> + todas las ofertas aprobadas en Odyssey: cursos académicos independientes y Talleres de Life Skills ($120/mes).",
+      st_wy_bill: "Pago mensual directo dentro de Odyssey: <strong>$275 (K–5) · $320 (6–8) · $365 (9–12)</strong> por mes + $295 de configuración única.",
+      st_wy_note: "Los Talleres de Life Skills están disponibles a través de Odyssey.",
+      btn_invoice: "Solicitar Factura Detallada →",
+      btn_apply: "Aplicar a la Matrícula en Escuela Privada →",
+      btn_ema: "Inscribirse con Step Up / EMA →",
+      btn_guide: "Ver guía del estado →",
+      prog_badge: "PASO 2 · DOS VÍAS CLARAS",
+      prog_title: "Elige el Programa que Mejor se Ajusta a tu Familia",
+      prog_lead: "Full Enrollment es nuestra oferta principal. Las familias de Florida con Step Up / EMA cuentan con un programa específico de apoyo a la educación en el hogar.",
+      p1_tag: "Destacado · Oferta principal",
+      p1_title: "Escuela Privada Online Acreditada (Full Enrollment K–12)",
+      p1_states: "<strong>Estados:</strong> Utah, Wyoming, Arizona, Alabama, Carolina del Sur, New Hampshire.",
+      p1_f1: "<strong>Escuela de registro oficial</strong> (FLDOE #134620 y MSA-CESS FL175)",
+      p1_f2: "Boletines, transcripts oficiales y <strong>High School Diploma estadounidense acreditado</strong>",
+      p1_f3: "Currículo <strong>Mastery Learning 60/20/20</strong>: 60% académico estadounidense, 20% lengua y cultura de origen, 20% life skills y cosmovisión bíblica",
+      p1_f4: "Clases semanales en vivo de inglés (ELA)",
+      p1_f5: "Mentor académico 1:1",
+      p1_f6: "Acceso 24/7 a Chanak SIS y LMS",
+      p1_price: "<strong>$275/mes (K–5)</strong> · <strong>$320/mes (6–8)</strong> · <strong>$365/mes (9–12)</strong> (10 meses) + <strong>$295 de configuración única y evaluación inicial</strong>",
+      p2_tag: "Exclusivo de Florida",
+      p2_title: "Home Education Support Program (Step Up / EMA)",
+      p2_states: "<strong>Estados:</strong> solo Florida (PEP y FES-UA · Service ID 20169280).",
+      p2_f1: "Evaluación de nivel inicial",
+      p2_f2: "Plan de Aprendizaje Individualizado (ILP)",
+      p2_f3: "Mentor académico semanal asignado",
+      p2_f4: "Sesión semanal de 60 minutos en cohorte de grupo pequeño",
+      p2_f5: "Informes mensuales de progreso",
+      p2_f6: "Documentación de portafolio",
+      p2_price: "<strong>$275/mes (K–5)</strong> · <strong>$320/mes (6–8)</strong> · <strong>$365/mes (9–12)</strong> + <strong>$295 de configuración única</strong> (Item ID 20174498, en revisión en EMA)",
+      p2_boundary: "<strong>Límite claro:</strong> los padres dirigen la educación en el hogar. Este programa no emite transcripts ni diplomas.",
+      price_badge: "MATRÍCULA Y CALENDARIO DE PAGOS",
+      price_title: "Full Enrollment K–12: Precios Simples y Transparentes",
+      price_lead: "Una sola escala para todas las familias y todas las plataformas de pago.",
+      price_th_band: "Etapa",
+      price_th_month: "Mensual (10 meses)",
+      price_th_quarter: "Trimestral (ClassWallet)",
+      price_th_year: "Total anual (incl. $295 de configuración)",
+      price_setup_lbl: "Cuota única de Evaluación Inicial y Configuración Académica",
+      price_setup_val: "$295",
+      price_setup_note: "Se aplica una sola vez al matricularse, en todos los planes de pago.",
+      price_k5: "Primaria (Grados K–5)",
+      price_68: "Secundaria (Grados 6–8)",
+      price_912: "Bachillerato (Grados 9–12)",
+      price_per_month: "/ mes",
+      price_per_quarter: "/ trimestre",
+      price_per_year: "/ año",
+      price_note: "Facturamos cada servicio con factura detallada. Matrícula idéntica para familias con beca y con pago privado; sin recargos de plataforma. Los libros y materiales se eligen según el ILP del estudiante y se compran por separado.",
+      crs_badge: "OPCIONAL · CLASES EN VIVO Y PAQUETES",
+      crs_title: "Cursos en Vivo Independientes para Familias Homeschool",
+      crs_lead: "Clases en vivo individuales que no requieren matrícula completa. La disponibilidad varía según el estado.",
+      crs_abc_tag: "Grados K–1",
+      crs_abc_title: "ABC Early Reading y Literacy Intensive",
+      crs_abc_desc: "20 sesiones en vivo de 60 minutos al mes (máx. 3 estudiantes).",
+      crs_abc_price: "$1,110",
+      crs_eng_tag: "Grados K–12",
+      crs_eng_title: "Clases en Vivo de Inglés Académico y Literacy",
+      crs_eng_desc: "8 sesiones en vivo de 60 minutos al mes.",
+      crs_eng_price: "$240",
+      crs_spa_tag: "Grados K–12",
+      crs_spa_title: "Clases en Vivo de Lengua Española y Literacy",
+      crs_spa_desc: "8 sesiones en vivo de 60 minutos al mes.",
+      crs_spa_price: "$240",
+      crs_per_month: "/ mes",
+      crs_avail: "<strong>Disponible en:</strong> UT, WY, AZ, AL, SC, NH.",
+      crs_ody_tag: "Exclusivo de Odyssey",
+      crs_ody_title: "Paquete de Clases en Vivo y Talleres de Life Skills",
+      crs_ody_b: "<strong>Paquete de Clases Interactivas en Vivo</strong> (español, inglés y Life Skills, K–12): <strong>$520/mes</strong> (Odyssey Utah).",
+      crs_ody_w: "<strong>Taller de Liderazgo, Ética y Life Skills Prácticas</strong> (K–5, 6–8, 9–12): <strong>$120/mes</strong>, 4 sesiones grupales en vivo de 60 minutos al mes.",
+      crs_ody_avail: "Disponible exclusivamente a través de Odyssey en Utah (UFA) y Wyoming (ESA). No se ofrece como ítem independiente en los estados de ClassWallet.",
+      flow_badge: "PASO 3 · MATRICÚLATE",
+      flow_title: "Tres Pasos Simples para Comenzar",
+      flow_s1_t: "Elige tu Estado y Programa",
+      flow_s1_d: "Selecciona tu estado arriba y la vía que se ajusta a tu estudiante.",
+      flow_s2_t: "Recibe tu Factura Detallada (en 1 Día Hábil)",
+      flow_s2_d: "Envía el formulario y nuestro equipo bilingüe de admisiones prepara tu factura detallada.",
+      flow_s3_t: "Envíala en ClassWallet / Odyssey / EMA y Comienza las Clases",
+      flow_s3_d: "Busca CHANAK TRAINUP EDUCATION INC. en tu plataforma, envía la factura y empieza.",
+      form_badge: "CONSULTA INICIAL Y FACTURA DETALLADA",
+      form_title: "Solicita tu Factura Detallada u Orientación",
+      form_lead: "Envía tus datos y nuestro equipo bilingüe de asesoría académica te responderá con la orientación de tu estado y tu factura.",
+      comp_title: "Información Importante de Cumplimiento",
+      comp_1: "La elegibilidad final de los gastos la determina el administrador del programa de becas de cada estado. Cada administrador del programa determina qué gastos son elegibles. La aprobación depende del programa de cada estado, del servicio y del estudiante. Chanak no garantiza cobertura ni montos.",
+      comp_2: "Los transcripts y diplomas oficiales se emiten exclusivamente bajo Full Enrollment. El Home Education Support Program de Florida no ofrece servicios de escuela de registro, transcripts, créditos ni diploma.",
+      comp_3: "Ser miembro de la Global Community de Dallas Baptist University (DBU) no implica admisión ni becas automáticas, y DBU no acredita a Chanak.",
+      comp_4: "Chanak nunca solicita a las familias sus contraseñas de ClassWallet, Odyssey ni Step Up / EMA.",
+      faq_badge: "PREGUNTAS FRECUENTES",
+      faq_title: "Preguntas Comunes sobre los Fondos ESA Estatales",
+      faq1_q: "¿Cómo pago a Chanak con fondos de beca estatal?",
+      faq1_a: "Chanak emite una factura detallada por cada servicio. En los estados de ClassWallet (AZ, AL, SC, NH) la subes en Pay Vendor; en los estados de Odyssey (UT, WY) seleccionas a Chanak dentro de Odyssey; en Florida eliges el Home Education Support Program en el marketplace de EMA.",
+      faq2_q: "¿Cómo encuentro a Chanak en mi plataforma?",
+      faq2_a: "Busca nuestra entidad legal: CHANAK TRAINUP EDUCATION INC. (Chanak International Academy). Service ID en EMA de Florida: 20169280.",
+      faq3_q: "¿Chanak está acreditada y son oficiales los transcripts y el diploma?",
+      faq3_a: "Sí. Chanak International Academy está acreditada por MSA-CESS (código FL175) y registrada ante el Departamento de Educación de Florida (#134620). Los transcripts oficiales y el High School Diploma estadounidense se emiten solo bajo Full Enrollment.",
+      faq4_q: "¿La matrícula cambia si uso una beca?",
+      faq4_a: "No. La matrícula es idéntica para familias con beca y con pago privado, sin recargos de plataforma. Cada administrador del programa determina qué gastos son elegibles.",
+      faq5_q: "¿Atienden en español y la educación es cristiana?",
+      faq5_a: "Sí. La mentoría, las clases y la comunicación con la familia se ofrecen en inglés y español, dentro de un modelo Mastery Learning cristocéntrico.",
+      footer_desc: "Escuela privada K–12 registrada ante el Departamento de Educación de Florida (#134620) y acreditada por MSA-CESS. Operada por Chanak TrainUp Education, Inc., organización sin fines de lucro 501(c)(3).",
+      footer_msa: "Acreditada por MSA-CESS",
+      footer_states: "Estados y Plataformas",
+      footer_contact: "Sede y Contacto",
+      footer_legal: "Chanak TrainUp Education, Inc. (d/b/a Chanak International Academy), organización sin fines de lucro 501(c)(3), FLDOE #134620, Acreditada por MSA-CESS (FL175). El uso de becas estatales está sujeto a la elegibilidad del estudiante y a las normas de cada programa estatal. Todos los derechos reservados &copy; 2026–2027.",
       lbl_parent: "Nombre completo del padre, madre o tutor *",
       ph_parent: "Ej. María Pérez",
       lbl_email: "Correo electrónico *",
@@ -747,204 +416,20 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       btn_submitting: "Enviando Consulta…",
       form_success: "✓ ¡Gracias! Tu consulta ha sido recibida con éxito. Nuestro equipo revisará la información de tu estado y te contactará en un plazo máximo de 24 horas laborables.",
       form_error: "Por favor, indica tu nombre, un correo válido, tu estado de residencia y acepta la casilla de respuesta a la consulta para continuar.",
-
-      // FAQ Section
-      faq_badge: "PREGUNTAS FRECUENTES",
-      faq_title: "Dudas Habituales sobre Fondos Educativos Estatales",
-      faq_lead: "Respuestas claras a las dudas más comunes de familias que utilizan fondos públicos en Chanak International Academy.",
-      faq1_q: "1. ¿Cómo funciona el pago con fondos estatales de beca?",
-      faq1_a: "Las familias elegibles pueden solicitar el pago de servicios autorizados con los fondos disponibles de su programa. La aprobación depende del programa de cada estado, del servicio y del estudiante. Chanak no garantiza cobertura ni montos. En estados con pago directo activo (como Arizona, Alabama, Carolina del Sur o New Hampshire en ClassWallet, y Wyoming y Utah en Odyssey), Chanak emite la cotización o factura oficial para que la familia la tramite directamente a través de su plataforma.",
-      faq2_q: "2. ¿Cómo busca mi familia a Chanak en la plataforma?",
-      faq2_a: "Debes buscar exactamente nuestra entidad legal: CHANAK TRAINUP EDUCATION INC. En ClassWallet nos encuentras en 'Pay Vendor', en Odyssey en el directorio oficial de proveedores del estado, y en Florida EMA como Chanak International Academy dentro del Home Education Instructional Program.",
-      faq3_q: "3. ¿Qué ocurre si me conceden los fondos a mitad de curso?",
-      faq3_a: "Chanak cuenta con admisiones continuas a lo largo de todo el ciclo escolar. Si recibes la aprobación de tus fondos en cualquier momento del año, establecemos un plan de servicio individualizado y un calendario de pagos adaptado al saldo restante asignado por tu estado.",
-      faq4_q: "4. ¿Los fondos no utilizados se acumulan o se pueden transferir a otro hermano?",
-      faq4_a: "Cada estado tiene su propia normativa. En general, los fondos asignados a un alumno no pueden transferirse a otro hermano, pero muchas cuentas estatales permiten que el saldo remanente se acumule para el siguiente ciclo escolar. Te asesoramos según la ley de tu estado.",
-      faq5_q: "5. ¿Este paquete de apoyo incluye expediente oficial y diploma de High School?",
-      faq5_a: "En los estados donde se ofrece Acompañamiento Académico Virtual, los paquetes proporcionan registro pedagógico e informes mensuales sin conferir diploma de graduación. En los estados donde se ofrece Escuela Online Full-Time (como Arizona), los estudiantes se matriculan formalmente bajo el código FLDOE #134620 y los graduados de High School obtienen expedientes oficiales y diploma escolar estadounidense.",
-      faq6_q: "6. ¿Qué diferencia hay entre los servicios con fondos estatales y los programas académicos privados?",
-      faq6_a: "Con los fondos estatales de elección escolar, las familias contratan servicios educativos autorizados específicos (como la Escuela Online Full-Time en Arizona bajo Tuition and Fees, o paquetes de apoyo académico virtual en otros estados). Los programas operan conforme a las normativas autorizadas de cada estado.",
-      faq7_q: "7. ¿Chanak enseña con valores cristianos?",
-      faq7_a: "Sí: cosmovisión bíblica integrada en el 20% de Life Skills y en la mentoría, con materiales de editoriales cristianas que la familia elige (como LIFEPAC, Christian Light o A.C.E.).",
-      faq8_q: "8. ¿Atienden en español?",
-      faq8_a: "Sí: todo el acompañamiento académico guiado, las sesiones de mentoría, la atención a las familias y la orientación se ofrecen de forma completa tanto en inglés como en español.",
-
-      // Curriculum Costs Section (at end of page)
-      curric_cost_title: "Costos de currículo (no los cobra Chanak)",
-      curric_cost_lead: "Estos costos son de las editoriales, se pagan directamente a ellas y son independientes de la matrícula y del acompañamiento de Chanak. Son aproximados; verifica el precio vigente en el catálogo de cada editorial.",
-      curric_cost_disclaimer: "Chanak acompaña a la familia con cualquiera de estas opciones, sin obligar a elegir una.",
-      curric_cost_footer: "* Los materiales de Life Skills de Chanak están incluidos dentro del paquete mensual sin costo adicional.",
-      curric_aop_title: "📘 AOP LIFEPAC",
-      curric_aop_catalog: "Catálogo ↗",
-      curric_aop_desc: "Aprox. <strong>~$45 – $50 USD</strong> por materia (10 cuadernillos + guía docente).<br>Set de 5 materias anuales: aprox. <strong>$440 – $485 USD</strong>.<br>Learning to Read grado 1: aprox. $108 USD.",
-      curric_cle_title: "📖 Christian Light (CLE)",
-      curric_cle_catalog: "Catálogo ↗",
-      curric_cle_desc: "Aprox. <strong>~$55 USD</strong> por materia (10 LightUnits; $277/año cuadernillos del alumno).<br>Set completo con guías docentes: aprox. <strong>$390 – $430 USD</strong>.<br>Kit Learning to Read: aprox. $177 USD.",
-      curric_ace_title: "✝️ A.C.E. School of Tomorrow",
-      curric_ace_catalog: "Catálogo ↗",
-      curric_ace_desc: "Secundaria y Bachillerato (grados 5–12): aprox. <strong>$320 – $390 USD / año</strong>.<br>Primaria (grados 1–4): aprox. <strong>$460 – $530 USD / año</strong>.<br>Kit de lectura ABCs with Ace and Christi: $380 – $440 USD.",
-
-      // Footer
-      footer_msa_disclaimer: "Chanak International Academy está plenamente acreditada por la Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS).",
-      footer_desc: "Chanak International Academy es una escuela privada K–12 registrada ante el Departamento de Educación de Florida (FLDOE #134620) y plenamente acreditada por la Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS). Chanak TrainUp Education, Inc. es una organización sin fines de lucro exenta de impuestos bajo la Sección 501(c)(3). Los expedientes oficiales (official transcripts), créditos académicos y diplomas de secundaria se otorgan exclusivamente a los estudiantes formalmente matriculados en el Programa Oficial de Escuela Privada.",
-      footer_legal: "Chanak TrainUp Education Inc. (d/b/a Chanak International Academy), entidad sin fines de lucro de Florida 501(c)(3), FLDOE #134620, plenamente acreditada por la Middle States Association (MSA-CESS). El uso de fondos estatales de elección escolar está sujeto a la elegibilidad del estudiante y a las normativas de cada programa. Todos los derechos reservados © 2026–2027."
     }
   };
 
-  // VERIFIED STATE DIRECTORY DATA FOR MASTER TABLE
-  // Strictly matched to the state landings' confirmed provider statuses
-  var STATE_ROWS = [
-    {
-      stateName: { en: "Utah", es: "Utah" },
-      flag: "🏔️",
-      programName: { en: "Utah Fits All Scholarship (UFA)", es: "Utah Fits All Scholarship (UFA)" },
-      programUrl: "https://www.utaheducationfitsall.org/",
-      wallet: "Odyssey",
-      walletClass: "odyssey",
-      approval: { en: "Qualified Vendor on Odyssey (Offerings Pending Approval)", es: "Proveedor calificado en Odyssey (Ofertas pendientes de aprobación)" },
-      service: { en: "Virtual Academic Support & Educational Classes", es: "Apoyo Académico Virtual y Clases Educativas" },
-      offering: { en: "Grades K–12 Support ($275–$365/mo) + Standalone Courses", es: "Grados K–12 Apoyo ($275–$365/mes) + Cursos Individuales" },
-      payment: { en: "Monthly in Arrears via Odyssey", es: "Mensual a mes vencido vía Odyssey" },
-      landingUrl: "/utah/",
-      featured: true
-    },
-    {
-      stateName: { en: "Wyoming", es: "Wyoming" },
-      flag: "🦬",
-      programName: { en: "Wyoming Education Savings Account (ESA)", es: "Wyoming Education Savings Account (ESA)" },
-      programUrl: "https://edu.wyoming.gov/parents/education-savings-accounts/",
-      wallet: "Odyssey",
-      walletClass: "odyssey",
-      approval: { en: "Approved Vendor on Odyssey (Offerings Pending Approval)", es: "Proveedor aprobado en Odyssey (Ofertas pendientes de aprobación)" },
-      service: { en: "Virtual Academic Support & Educational Classes", es: "Apoyo Académico Virtual y Clases Educativas" },
-      offering: { en: "Grades K–12 Support ($275–$365/mo) + Standalone Courses", es: "Grados K–12 Apoyo ($275–$365/mes) + Cursos Individuales" },
-      payment: { en: "Monthly in Arrears via Odyssey", es: "Mensual a mes vencido vía Odyssey" },
-      landingUrl: "/wyoming/",
-      featured: true
-    },
-    {
-      stateName: { en: "Arizona", es: "Arizona" },
-      flag: "🌵",
-      programName: { en: "Empowerment Scholarship Account (ESA)", es: "Empowerment Scholarship Account (ESA)" },
-      programUrl: "https://www.azed.gov/esa/",
-      wallet: "ClassWallet",
-      walletClass: "classwallet",
-      approval: { en: "Approved Vendor for Arizona ESA", es: "Proveedor aprobado para Arizona ESA" },
-      service: { en: "K–12 Academic Support & Educational Services", es: "Apoyo Académico K–12 y Servicios Educativos" },
-      offering: { en: "$825–$1,095 / quarter ($275–$365/mo · $3,045–$3,945/yr) + $295 setup", es: "$825–$1,095 / trimestre ($275–$365/mes · $3,045–$3,945/año) + $295 inicial" },
-      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
-      landingUrl: "/arizona/",
-      featured: true
-    },
-    {
-      stateName: { en: "Alabama", es: "Alabama" },
-      flag: "🌲",
-      programName: { en: "The CHOOSE Act of 2024", es: "The CHOOSE Act of 2024" },
-      programUrl: "https://classwallet.com/alchoose/",
-      wallet: "ClassWallet",
-      walletClass: "classwallet",
-      approval: { en: "Approved Education Service Provider (ESP)", es: "Proveedor de Servicios Educativos aprobado (ESP)" },
-      service: { en: "Virtual Academic Support & Mentoring", es: "Acompañamiento Académico Virtual y Mentoría" },
-      offering: { en: "Grades K–12 Support ($275–$365/mo · adjusted to $2,000/yr cap)", es: "Grados K–12 Apoyo ($275–$365/mes · ajustado al tope de $2,000/año)" },
-      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
-      landingUrl: "/alabama/",
-      featured: true
-    },
-    {
-      stateName: { en: "South Carolina", es: "Carolina del Sur" },
-      flag: "🌴",
-      programName: { en: "Education Scholarship Trust Fund (ESTF)", es: "Education Scholarship Trust Fund (ESTF)" },
-      programUrl: "https://sc-estf-program.com/en/",
-      wallet: "ClassWallet",
-      walletClass: "classwallet",
-      approval: { en: "Approved Provider for South Carolina ESTF", es: "Proveedor aprobado para South Carolina ESTF" },
-      service: { en: "Virtual Academic Support & Mentoring", es: "Acompañamiento Académico Virtual y Mentoría" },
-      offering: { en: "Grades K–12 Support ($275–$365/mo or $825–$1,095/qtr) + $295 setup", es: "Grados K–12 Apoyo ($275–$365/mes u $825–$1,095/trim) + $295 inicial" },
-      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
-      landingUrl: "/south-carolina/",
-      featured: true
-    },
-    {
-      stateName: { en: "New Hampshire", es: "New Hampshire" },
-      flag: "🍁",
-      programName: { en: "Education Freedom Account (EFA)", es: "Education Freedom Account (EFA)" },
-      programUrl: "https://nh.scholarshipfund.org/apply/nh-education-freedom-accounts/",
-      wallet: "ClassWallet",
-      walletClass: "classwallet",
-      approval: { en: "Approved Provider for New Hampshire EFA", es: "Proveedor aprobado para New Hampshire EFA" },
-      service: { en: "Virtual Academic Support & Mentoring", es: "Acompañamiento Académico Virtual y Mentoría" },
-      offering: { en: "Grades K–12 Support ($275–$365/mo or $825–$1,095/qtr) + $295 setup", es: "Grados K–12 Apoyo ($275–$365/mes u $825–$1,095/trim) + $295 inicial" },
-      payment: { en: "Quarterly in Advance via Pay Vendor", es: "Trimestral por adelantado vía Pay Vendor" },
-      landingUrl: "/new-hampshire/",
-      featured: true
-    },
-    {
-      stateName: { en: "Florida", es: "Florida" },
-      flag: "☀️",
-      programName: { en: "Step Up for Students (PEP & FES-UA)", es: "Step Up for Students (PEP & FES-UA)" },
-      programUrl: "https://www.stepupforstudents.org/",
-      wallet: "EMA Marketplace",
-      walletClass: "ema",
-      approval: { en: "Authorized Provider (HEIP)", es: "Proveedor autorizado (HEIP)" },
-      service: { en: "Home Education Instructional Program", es: "Programa de instrucción para educación en el hogar" },
-      offering: { en: "Monthly Tuition · EMA Catalog Item IDs: 20172869 (K–5), 20169280 (6–8), 20172870 (9–12)", es: "Cuota mensual del servicio · IDs del servicio en EMA: 20172869 (K–5), 20169280 (6–8), 20172870 (9–12)" },
-      payment: { en: "Direct Payment via EMA", es: "Pago Directo vía EMA" },
-      landingUrl: "/florida-home-education/",
-      featured: true
-    }
-  ];
-
-  // VIDEO REPOSITORY & OFFICIAL TUTORIAL EMBEDS
-  var VIDEO_DATABASE = {
-    v1: {
-      title: {
-        en: "ClassWallet: How to search CHANAK TRAINUP EDUCATION INC and pay via Pay Vendor",
-        es: "ClassWallet: Cómo buscar a CHANAK TRAINUP EDUCATION INC y pagar mediante Pay Vendor"
-      },
-      videoUrl: "https://www.youtube-nocookie.com/embed/vt0oLysesB4?rel=0&autoplay=1&modestbranding=1",
-      provider: "ClassWallet DirectPay Guide"
-    },
-    v2: {
-      title: {
-        en: "Arizona ESA: Using ClassWallet funds for Chanak K–12 Academic Support",
-        es: "Arizona ESA: Uso de fondos en ClassWallet para Servicios de Apoyo K–12"
-      },
-      videoUrl: "https://www.youtube-nocookie.com/embed/fYr6kyaQ5V8?rel=0&autoplay=1&modestbranding=1",
-      provider: "Arizona ESA · ClassWallet Guide"
-    },
-    v3: {
-      title: {
-        en: "Florida Step Up / EMA: How to select Chanak services on the Marketplace",
-        es: "Florida Step Up / EMA: Cómo seleccionar servicios de Chanak en el Marketplace"
-      },
-      videoUrl: "https://www.youtube-nocookie.com/embed/TLh5h9nJ_Sk?rel=0&autoplay=1&modestbranding=1",
-      provider: "Step Up for Students · EMA Marketplace"
-    },
-    v4: {
-      title: {
-        en: "Wyoming & Utah Odyssey: Enrollment and fund disbursement guide",
-        es: "Wyoming & Utah Odyssey: Guía de inscripción y liberación de fondos"
-      },
-      videoUrl: "https://www.youtube-nocookie.com/embed/-SmCEaC3uUY?rel=0&autoplay=1&modestbranding=1",
-      provider: "WithOdyssey Parent Portal"
-    },
-    v5: {
-      title: {
-        en: "New Hampshire EFA: Academic mentorship and direct invoicing in ClassWallet",
-        es: "New Hampshire EFA: Mentoría académica y facturación directa en ClassWallet"
-      },
-      videoUrl: "https://www.youtube-nocookie.com/embed/KOIGl69V5ck?rel=0&autoplay=1&modestbranding=1",
-      provider: "New Hampshire EFA · ClassWallet Guide"
-    },
-    v6: {
-      title: {
-        en: "Alabama CHOOSE Act: Monthly invoicing per student with Pay Vendor",
-        es: "Alabama CHOOSE Act: Facturación mensual por alumno con Pay Vendor"
-      },
-      videoUrl: "https://www.youtube-nocookie.com/embed/GOfSXG4xwm0?rel=0&autoplay=1&modestbranding=1",
-      provider: "Alabama CHOOSE · ClassWallet Guide"
-    }
+  // State selector → form prefill (values map to the EXISTING form field options)
+  var STATE_FORM = {
+    fl: { code: "FL", progType: "us_homeschool_stepup_pep", progName: "Florida Step Up / EMA (PEP & FES-UA)" },
+    az: { code: "AZ", progType: "us_private_school_full", progName: "Arizona ESA" },
+    al: { code: "AL", progType: "us_private_school_full", progName: "Alabama CHOOSE Act" },
+    sc: { code: "SC", progType: "us_private_school_full", progName: "South Carolina ESTF" },
+    nh: { code: "NH", progType: "us_private_school_full", progName: "New Hampshire EFA" },
+    ut: { code: "UT", progType: "us_private_school_full", progName: "Utah Fits All (UFA)" },
+    wy: { code: "WY", progType: "us_private_school_full", progName: "Wyoming ESA" }
   };
+  var STATE_IDS = ["fl", "az", "al", "sc", "nh", "ut", "wy"];
 
   // CURRENT LANGUAGE STATE: English is primary by default
   var currentLang = "en";
@@ -959,75 +444,6 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
     }
   } catch (e) {}
 
-  // RENDER MASTER TABLE WITH SEPARATE FIELDS
-  function renderStateTable(filterQuery) {
-    var tbody = document.getElementById("stateTableBody");
-    var counterEl = document.getElementById("tableFilterCount");
-    if (!tbody) return;
-
-    var query = (filterQuery || "").toLowerCase().trim();
-    var dict = I18N[currentLang];
-    var filtered = STATE_ROWS.filter(function (row) {
-      if (!query) return true;
-      var sName = row.stateName[currentLang].toLowerCase();
-      var pName = row.programName[currentLang].toLowerCase();
-      var wName = row.wallet.toLowerCase();
-      var sService = row.service[currentLang].toLowerCase();
-      return sName.indexOf(query) !== -1 || pName.indexOf(query) !== -1 || wName.indexOf(query) !== -1 || sService.indexOf(query) !== -1;
-    });
-
-    tbody.innerHTML = "";
-    filtered.forEach(function (row) {
-      var tr = document.createElement("tr");
-      if (row.featured) tr.className = "featured-state-row";
-
-      // 1. State
-      var stateTd = document.createElement("td");
-      stateTd.className = "state-name-cell";
-      stateTd.innerHTML = "<span>" + row.flag + "</span> <strong>" + row.stateName[currentLang] + "</strong>";
-
-      // 2. Program
-      var progTd = document.createElement("td");
-      progTd.innerHTML = '<a href="' + row.programUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px">' + row.programName[currentLang] + ' ↗</a>';
-
-      // 3. Platform
-      var walletTd = document.createElement("td");
-      walletTd.innerHTML = '<span class="badge-wallet badge-' + row.walletClass + '">💳 ' + row.wallet + '</span>';
-
-      // 4. Provider Approval Status
-      var approvalTd = document.createElement("td");
-      approvalTd.innerHTML = '<span class="badge-check">' + row.approval[currentLang] + '</span>';
-
-      // 5. Authorized Service & Offering
-      var serviceTd = document.createElement("td");
-      serviceTd.innerHTML = '<div style="font-weight:600;color:var(--navy);font-size:13.5px">' + row.service[currentLang] + '</div>' +
-                            '<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">' + row.offering[currentLang] + '</div>';
-
-      // 6. Payment Modality
-      var paymentTd = document.createElement("td");
-      paymentTd.innerHTML = '<span style="font-size:12.5px;color:#047857;font-weight:600">✓ ' + row.payment[currentLang] + '</span>';
-
-      // 7. Action
-      var actionTd = document.createElement("td");
-      var isDirectLanding = row.landingUrl.startsWith("/");
-      var btnText = isDirectLanding ? dict.btn_view_state : (currentLang === "en" ? "Inquire →" : "Consultar →");
-      actionTd.innerHTML = '<a href="' + row.landingUrl + '" class="btn-table-action">' + btnText + '</a>';
-
-      tr.appendChild(stateTd);
-      tr.appendChild(progTd);
-      tr.appendChild(walletTd);
-      tr.appendChild(approvalTd);
-      tr.appendChild(serviceTd);
-      tr.appendChild(paymentTd);
-      tr.appendChild(actionTd);
-      tbody.appendChild(tr);
-    });
-
-    if (counterEl) {
-      counterEl.textContent = dict.table_count_prefix + " " + filtered.length + " " + dict.table_count_suffix;
-    }
-  }
-
   // APPLY LANGUAGE TO DOM (Zero reload, preserves form values)
   function applyLanguage(lang) {
     currentLang = lang;
@@ -1041,17 +457,16 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
     var dict = I18N[lang];
     if (!dict) return;
 
-    // Update document title and meta description
     if (dict.page_title) document.title = dict.page_title;
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && dict.page_desc) metaDesc.setAttribute("content", dict.page_desc);
 
-    // Toggle button active states
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      var on = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    // Replace data-i18n elements
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (dict[key]) {
@@ -1059,7 +474,6 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       }
     });
 
-    // Replace data-i18n-placeholder elements
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-placeholder");
       if (dict[key]) {
@@ -1067,68 +481,86 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       }
     });
 
-    // Re-render table with new language
-    var searchInput = document.getElementById("stateSearchInput");
-    var q = searchInput ? searchInput.value : "";
-    renderStateTable(q);
+    document.querySelectorAll("[data-label-key]").forEach(function (el) {
+      var key = el.getAttribute("data-label-key");
+      if (dict[key]) {
+        el.setAttribute("data-label", dict[key].replace(/&amp;/g, "&"));
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (dict[key]) {
+        el.setAttribute("aria-label", dict[key]);
+      }
+    });
   }
 
-  // VIDEO MODAL LOGIC
-  function initVideoModal() {
-    var modal = document.getElementById("chanakVideoModal");
-    var titleEl = document.getElementById("chanakModalTitle");
-    var iframe = document.getElementById("chanakModalIframe");
-    var closeBtn = document.getElementById("chanakModalClose");
-
-    if (!modal || !iframe) return;
-
-    function openModal(videoKey) {
-      var vid = VIDEO_DATABASE[videoKey];
-      if (!vid) return;
-
-      var titleText = vid.title[currentLang] || vid.title.en || vid.title.es;
-      if (titleEl) titleEl.textContent = titleText;
-      // TODO: Verify/replace YouTube video IDs in VIDEO_DATABASE with final published tutorial URLs if any video is private/unavailable
-      iframe.setAttribute("src", vid.videoUrl);
-      var directLink = document.getElementById("chanakModalDirectLink");
-      if (directLink) {
-        var match = vid.videoUrl.match(/\/embed\/([^?&]+)/);
-        directLink.href = match ? ("https://www.youtube.com/watch?v=" + match[1]) : "https://www.youtube.com/@ChanakAcademy";
+  // INTERACTIVE STATE SELECTOR (tabs, no reload)
+  function selectState(id, focusTab) {
+    if (STATE_IDS.indexOf(id) === -1) return;
+    STATE_IDS.forEach(function (sid) {
+      var tab = document.getElementById("tab-" + sid);
+      var panel = document.getElementById("panel-" + sid);
+      var on = sid === id;
+      if (tab) {
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.setAttribute("tabindex", on ? "0" : "-1");
+        tab.classList.toggle("active", on);
+        if (on && focusTab) tab.focus();
       }
-      modal.classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
+      if (panel) {
+        if (on) panel.removeAttribute("hidden");
+        else panel.setAttribute("hidden", "");
+      }
+    });
+  }
 
-    function closeModal() {
-      modal.classList.remove("active");
-      iframe.setAttribute("src", "");
-      document.body.style.overflow = "";
-    }
+  function prefillForm(id) {
+    var cfg = STATE_FORM[id];
+    if (!cfg) return;
+    var st = document.getElementById("fState");
+    var pt = document.getElementById("fProgType");
+    var pn = document.getElementById("fProgName");
+    if (st) st.value = cfg.code;
+    if (pt) pt.value = cfg.progType;
+    if (pn && !pn.value) pn.value = cfg.progName;
+  }
 
-    // Attach click to video cards
-    document.querySelectorAll("[data-video-key]").forEach(function (card) {
-      card.addEventListener("click", function (e) {
-        e.preventDefault();
-        var key = card.getAttribute("data-video-key");
-        openModal(key);
+  function initStateSelector() {
+    var tabs = document.querySelectorAll('[role="tab"][data-state]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        selectState(tab.getAttribute("data-state"), false);
+      });
+      tab.addEventListener("keydown", function (e) {
+        var idx = STATE_IDS.indexOf(tab.getAttribute("data-state"));
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = STATE_IDS[(idx + 1) % STATE_IDS.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = STATE_IDS[(idx - 1 + STATE_IDS.length) % STATE_IDS.length];
+        else if (e.key === "Home") next = STATE_IDS[0];
+        else if (e.key === "End") next = STATE_IDS[STATE_IDS.length - 1];
+        if (next) {
+          e.preventDefault();
+          selectState(next, true);
+        }
       });
     });
 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", closeModal);
-    }
-
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) {
-        closeModal();
-      }
+    // CTAs that carry the chosen state into the existing form (links keep their href)
+    document.querySelectorAll("[data-prefill-state]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        prefillForm(el.getAttribute("data-prefill-state"));
+      });
     });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && modal.classList.contains("active")) {
-        closeModal();
-      }
-    });
+    // Deep link: ?state=az
+    try {
+      var wanted = (new URLSearchParams(window.location.search).get("state") || "").toLowerCase();
+      var alias = { "south-carolina": "sc", "new-hampshire": "nh", "florida": "fl", "arizona": "az", "alabama": "al", "utah": "ut", "wyoming": "wy" };
+      wanted = alias[wanted] || wanted;
+      if (STATE_IDS.indexOf(wanted) !== -1) selectState(wanted, false);
+    } catch (e) {}
   }
 
   // INITIALIZATION ON DOM READY
@@ -1144,13 +576,8 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       });
     });
 
-    // 2. State Table Search Filter
-    var searchInput = document.getElementById("stateSearchInput");
-    if (searchInput) {
-      searchInput.addEventListener("input", function (e) {
-        renderStateTable(e.target.value);
-      });
-    }
+    // 2. State selector
+    initStateSelector();
 
     // 3. Real Backend Integration with /enviar-formulario.php
     var form = document.getElementById("advisoryForm");
@@ -1303,10 +730,7 @@ page_title: "Chanak Academy y financiación educativa estatal | ClassWallet, Ody
       });
     }
 
-    // 4. Video Lightbox Modal
-    initVideoModal();
-
-    // 5. Initial Language Apply (English by default)
+    // 4. Initial Language Apply (English by default)
     applyLanguage(currentLang);
   });
 })();
