@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Even if PHP returns plain text or JSON, consider 200 OK as success
         if (response.ok) {
+          window.dispatchEvent(new CustomEvent('chanak:lead-success',{detail:{program:'microschool'}}));
           form.style.display = 'none';
           if (successBox) {
             successBox.style.display = 'block';
