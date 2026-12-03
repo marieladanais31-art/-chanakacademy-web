@@ -291,32 +291,31 @@
         <p class="sec-lead" data-i18n="sel_lead">Select your state to see the approved program, the platform where you pay, and exactly how billing works.</p>
       </div>
       <div class="state-tabs" role="tablist" aria-label="Select your state" data-i18n-aria="sel_tablist">
-          <button type="button" role="tab" id="tab-fl" class="state-tab active" data-state="fl" aria-selected="true" aria-controls="panel-fl" tabindex="0" data-i18n="st_fl_name">Florida</button>
+<button type="button" role="tab" id="tab-al" class="state-tab active" data-state="al" aria-selected="true" aria-controls="panel-al" tabindex="0" data-i18n="st_al_name">Alabama</button>
           <button type="button" role="tab" id="tab-az" class="state-tab" data-state="az" aria-selected="false" aria-controls="panel-az" tabindex="-1" data-i18n="st_az_name">Arizona</button>
-          <button type="button" role="tab" id="tab-al" class="state-tab" data-state="al" aria-selected="false" aria-controls="panel-al" tabindex="-1" data-i18n="st_al_name">Alabama</button>
-          <button type="button" role="tab" id="tab-sc" class="state-tab" data-state="sc" aria-selected="false" aria-controls="panel-sc" tabindex="-1" data-i18n="st_sc_name">South Carolina</button>
+          <button type="button" role="tab" id="tab-fl" class="state-tab" data-state="fl" aria-selected="false" aria-controls="panel-fl" tabindex="-1" data-i18n="st_fl_name">Florida</button>
           <button type="button" role="tab" id="tab-nh" class="state-tab" data-state="nh" aria-selected="false" aria-controls="panel-nh" tabindex="-1" data-i18n="st_nh_name">New Hampshire</button>
+          <button type="button" role="tab" id="tab-sc" class="state-tab" data-state="sc" aria-selected="false" aria-controls="panel-sc" tabindex="-1" data-i18n="st_sc_name">South Carolina</button>
           <button type="button" role="tab" id="tab-ut" class="state-tab" data-state="ut" aria-selected="false" aria-controls="panel-ut" tabindex="-1" data-i18n="st_ut_name">Utah</button>
           <button type="button" role="tab" id="tab-wy" class="state-tab" data-state="wy" aria-selected="false" aria-controls="panel-wy" tabindex="-1" data-i18n="st_wy_name">Wyoming</button>
       </div>
       <div class="state-panels">
-        <article id="panel-fl" class="state-panel" role="tabpanel" aria-labelledby="tab-fl">
+        <article id="panel-al" class="state-panel" role="tabpanel" aria-labelledby="tab-al">
           <header class="state-panel-head">
-            <h3 data-i18n="st_fl_name">Florida</h3>
-            <span class="chip" data-i18n="st_fl_plat">Step Up For Students / EMA · PEP &amp; FES-UA</span>
+            <h3 data-i18n="st_al_name">Alabama</h3>
+            <span class="chip" data-i18n="st_al_plat">ClassWallet · CHOOSE Act</span>
           </header>
           <dl class="state-facts">
-            <div><dt data-i18n="lbl_approved">Approved program</dt><dd data-i18n="st_fl_prog"><strong>Home Education Support Program</strong> (Service ID: 20169280). EMA service category: Home Education Instructional Program.</dd></div>
-            <div><dt data-i18n="lbl_billing">Billing</dt><dd data-i18n="st_fl_bill">Monthly Tuition via EMA · Catalog Item IDs: <strong>$275/mo (K–5 · ID 20172869)</strong> | <strong>$320/mo (6–8 · ID 20169280)</strong> | <strong>$365/mo (9–12 · ID 20172870)</strong>. One-time $295 setup (Item ID: 20174498) is currently under EMA review and can be paid through EMA only if approved.</dd></div>
-            <div><dt data-i18n="lbl_note">Good to know</dt><dd data-i18n="st_fl_note">Parent-directed homeschool support under s. 1002.41, F.S. Does not include school-of-record enrollment, transcripts, or a diploma.</dd></div>
+            <div><dt data-i18n="lbl_approved">Approved program</dt><dd data-i18n="st_al_prog"><strong>Full Enrollment K–12</strong> (Participating School track) + standalone academic courses.</dd></div>
+            <div><dt data-i18n="lbl_billing">Billing</dt><dd data-i18n="st_al_bill">Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.</dd></div>
+            <div><dt data-i18n="lbl_note">Good to know</dt><dd data-i18n="st_al_note">Identical tuition for scholarship and private-pay families.</dd></div>
           </dl>
           <div class="state-actions">
-            <a href="/florida-home-education/" class="btn btn-green" data-i18n="btn_ema">Enroll with Step Up / EMA →</a>
-            <a href="#asesoria" class="btn btn-outline" data-prefill-state="fl" data-i18n="btn_invoice">Request Itemized Invoice →</a>
-            <a href="/florida-home-education/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
+            <a href="/matricula/?program=off_campus&amp;country=US&amp;currency=USD" class="btn btn-green" data-i18n="btn_apply">Apply for Private School Enrollment →</a>
+            <a href="#asesoria" class="btn btn-outline" data-prefill-state="al" data-i18n="btn_invoice">Request Itemized Invoice →</a>
+            <a href="/alabama/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
           </div>
         </article>
-
         <article id="panel-az" class="state-panel" role="tabpanel" aria-labelledby="tab-az" hidden>
           <header class="state-panel-head">
             <h3 data-i18n="st_az_name">Arizona</h3>
@@ -333,41 +332,22 @@
             <a href="/arizona/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
           </div>
         </article>
-
-        <article id="panel-al" class="state-panel" role="tabpanel" aria-labelledby="tab-al" hidden>
+        <article id="panel-fl" class="state-panel" role="tabpanel" aria-labelledby="tab-fl" hidden>
           <header class="state-panel-head">
-            <h3 data-i18n="st_al_name">Alabama</h3>
-            <span class="chip" data-i18n="st_al_plat">ClassWallet · CHOOSE Act</span>
+            <h3 data-i18n="st_fl_name">Florida</h3>
+            <span class="chip" data-i18n="st_fl_plat">Step Up For Students / EMA · PEP &amp; FES-UA</span>
           </header>
           <dl class="state-facts">
-            <div><dt data-i18n="lbl_approved">Approved program</dt><dd data-i18n="st_al_prog"><strong>Full Enrollment K–12</strong> (Participating School track) + standalone academic courses.</dd></div>
-            <div><dt data-i18n="lbl_billing">Billing</dt><dd data-i18n="st_al_bill">Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.</dd></div>
-            <div><dt data-i18n="lbl_note">Good to know</dt><dd data-i18n="st_al_note">Identical tuition for scholarship and private-pay families.</dd></div>
+            <div><dt data-i18n="lbl_approved">Approved program</dt><dd data-i18n="st_fl_prog"><strong>Home Education Support Program</strong> (Service ID: 20169280). EMA service category: Home Education Instructional Program.</dd></div>
+            <div><dt data-i18n="lbl_billing">Billing</dt><dd data-i18n="st_fl_bill">Monthly Tuition via EMA · Catalog Item IDs: <strong>$275/mo (K–5 · ID 20172869)</strong> | <strong>$320/mo (6–8 · ID 20169280)</strong> | <strong>$365/mo (9–12 · ID 20172870)</strong>. One-time $295 setup (Item ID: 20174498) is currently under EMA review and can be paid through EMA only if approved.</dd></div>
+            <div><dt data-i18n="lbl_note">Good to know</dt><dd data-i18n="st_fl_note">Parent-directed homeschool support under s. 1002.41, F.S. Does not include school-of-record enrollment, transcripts, or a diploma.</dd></div>
           </dl>
           <div class="state-actions">
-            <a href="/matricula/?program=off_campus&amp;country=US&amp;currency=USD" class="btn btn-green" data-i18n="btn_apply">Apply for Private School Enrollment →</a>
-            <a href="#asesoria" class="btn btn-outline" data-prefill-state="al" data-i18n="btn_invoice">Request Itemized Invoice →</a>
-            <a href="/alabama/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
+            <a href="/florida-home-education/" class="btn btn-green" data-i18n="btn_ema">Enroll with Step Up / EMA →</a>
+            <a href="#asesoria" class="btn btn-outline" data-prefill-state="fl" data-i18n="btn_invoice">Request Itemized Invoice →</a>
+            <a href="/florida-home-education/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
           </div>
         </article>
-
-        <article id="panel-sc" class="state-panel" role="tabpanel" aria-labelledby="tab-sc" hidden>
-          <header class="state-panel-head">
-            <h3 data-i18n="st_sc_name">South Carolina</h3>
-            <span class="chip" data-i18n="st_sc_plat">ClassWallet · ESTF</span>
-          </header>
-          <dl class="state-facts">
-            <div><dt data-i18n="lbl_approved">Approved program</dt><dd data-i18n="st_sc_prog"><strong>Full Enrollment K–12</strong> + standalone core academic courses (English, Spanish, Early Reading).</dd></div>
-            <div><dt data-i18n="lbl_billing">Billing</dt><dd data-i18n="st_sc_bill">Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.</dd></div>
-            <div><dt data-i18n="lbl_note">Good to know</dt><dd data-i18n="st_sc_note">Standalone Life Skills / Leadership workshops are not available in South Carolina.</dd></div>
-          </dl>
-          <div class="state-actions">
-            <a href="/matricula/?program=off_campus&amp;country=US&amp;currency=USD" class="btn btn-green" data-i18n="btn_apply">Apply for Private School Enrollment →</a>
-            <a href="#asesoria" class="btn btn-outline" data-prefill-state="sc" data-i18n="btn_invoice">Request Itemized Invoice →</a>
-            <a href="/south-carolina/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
-          </div>
-        </article>
-
         <article id="panel-nh" class="state-panel" role="tabpanel" aria-labelledby="tab-nh" hidden>
           <header class="state-panel-head">
             <h3 data-i18n="st_nh_name">New Hampshire</h3>
@@ -384,7 +364,22 @@
             <a href="/new-hampshire/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
           </div>
         </article>
-
+        <article id="panel-sc" class="state-panel" role="tabpanel" aria-labelledby="tab-sc" hidden>
+          <header class="state-panel-head">
+            <h3 data-i18n="st_sc_name">South Carolina</h3>
+            <span class="chip" data-i18n="st_sc_plat">ClassWallet · ESTF</span>
+          </header>
+          <dl class="state-facts">
+            <div><dt data-i18n="lbl_approved">Approved program</dt><dd data-i18n="st_sc_prog"><strong>Full Enrollment K–12</strong> + standalone core academic courses (English, Spanish, Early Reading).</dd></div>
+            <div><dt data-i18n="lbl_billing">Billing</dt><dd data-i18n="st_sc_bill">Quarterly in advance via ClassWallet: <strong>$825 (K–5) · $960 (6–8) · $1,095 (9–12)</strong> per quarter + $295 one-time setup.</dd></div>
+            <div><dt data-i18n="lbl_note">Good to know</dt><dd data-i18n="st_sc_note">Standalone Life Skills / Leadership workshops are not available in South Carolina.</dd></div>
+          </dl>
+          <div class="state-actions">
+            <a href="/matricula/?program=off_campus&amp;country=US&amp;currency=USD" class="btn btn-green" data-i18n="btn_apply">Apply for Private School Enrollment →</a>
+            <a href="#asesoria" class="btn btn-outline" data-prefill-state="sc" data-i18n="btn_invoice">Request Itemized Invoice →</a>
+            <a href="/south-carolina/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
+          </div>
+        </article>
         <article id="panel-ut" class="state-panel" role="tabpanel" aria-labelledby="tab-ut" hidden>
           <header class="state-panel-head">
             <h3 data-i18n="st_ut_name">Utah</h3>
@@ -401,7 +396,6 @@
             <a href="/utah/" class="link-arrow" data-i18n="btn_guide">View state guide →</a>
           </div>
         </article>
-
         <article id="panel-wy" class="state-panel" role="tabpanel" aria-labelledby="tab-wy" hidden>
           <header class="state-panel-head">
             <h3 data-i18n="st_wy_name">Wyoming</h3>

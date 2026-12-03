@@ -429,7 +429,7 @@
     ut: { code: "UT", progType: "us_private_school_full", progName: "Utah Fits All (UFA)" },
     wy: { code: "WY", progType: "us_private_school_full", progName: "Wyoming ESA" }
   };
-  var STATE_IDS = ["fl", "az", "al", "sc", "nh", "ut", "wy"];
+  var STATE_IDS = ["al", "az", "fl", "nh", "sc", "ut", "wy"];
 
   // CURRENT LANGUAGE STATE: English is primary by default
   var currentLang = "en";
