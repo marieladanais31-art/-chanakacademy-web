@@ -145,6 +145,7 @@
 <fieldset><legend>¿Qué te interesa?</legend><div class="cx-choice">
 <label><input type="radio" name="necesidad" value="offcampus" required><span>Off Campus K–12</span></label>
 <label><input type="radio" name="necesidad" value="dual"><span>Dual Diploma</span></label>
+<label><input type="radio" name="necesidad" value="microschool"><span>Microschools</span></label>
 <label><input type="radio" name="necesidad" value="esa"><span>Fondos ESA (EE. UU.)</span></label>
 <label><input type="radio" name="necesidad" value="info"><span>No lo sé todavía</span></label>
 </div></fieldset>
@@ -160,13 +161,13 @@
 <p class="cx-err" role="alert" hidden></p>
 </form>
 <script>
-(function(){var f=document.getElementById('cxForm');if(!f)return;var M={"fm_sending": "Enviando…", "fm_ok_h": "Gracias", "fm_ok_p": "Solicitud recibida. El equipo de tu programa te contactará en un día hábil.", "fm_err": "No se pudo enviar. Escríbenos a offcampus@chanakacademy.org."};var P={offcampus:'Off-Campus',dual:'Dual Diploma',esa:'Fondos ESA',info:'Informacion general'};
+(function(){var f=document.getElementById('cxForm');if(!f)return;var M={"fm_sending": "Enviando…", "fm_ok_h": "Gracias", "fm_ok_p": "Solicitud recibida. El equipo de tu programa te contactará en un día hábil.", "fm_err": "No se pudo enviar. Escríbenos a offcampus@chanakacademy.org."};var P={offcampus:'Off-Campus',dual:'Dual Diploma',microschool:'Microschools',esa:'Fondos ESA',info:'Informacion general'};
 f.addEventListener('submit',async function(ev){ev.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
 var d=new FormData(f),b=f.querySelector('button'),o=b.textContent,er=f.querySelector('.cx-err');b.disabled=true;b.textContent=M.fm_sending;er.hidden=true;
 var u={};try{['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){u[k]=sessionStorage.getItem('chanak_'+k)||''});u.utm_landing=sessionStorage.getItem('chanak_utm_landing')||''}catch(e){}
 try{var r=await fetch('/enviar-formulario.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({origen:'Home Chanak',programa:P[d.get('necesidad')]||'Solicitud general',necesidad:d.get('necesidad'),nombre:d.get('nombre'),email:d.get('email'),whatsapp:d.get('whatsapp'),pais:d.get('pais'),language:'es',edad_grado:d.get('edad'),mensaje:d.get('mensaje'),website:d.get('website'),privacidad:true,newsletter:d.get('newsletter')||''},u))});
 var j=await r.json().catch(function(){return{}});if(!r.ok||j.success!==true)throw 0;
-window.dispatchEvent(new CustomEvent('chanak:lead-success',{detail:{program:P[d.get('necesidad')]||'general'}}));
+window.dispatchEvent(new CustomEvent('chanak:lead-success',{detail:{program:d.get('necesidad')==='info'?'offcampus':d.get('necesidad')}}));
 var ok=document.createElement('div');ok.className='cx-ok';var h=document.createElement('h3');h.textContent=M.fm_ok_h+', '+d.get('nombre');var p=document.createElement('p');p.textContent=M.fm_ok_p;ok.append(h,p);f.replaceChildren(ok)}
 catch(e){b.disabled=false;b.textContent=o;er.textContent=M.fm_err;er.hidden=false}})})();
 </script></div>

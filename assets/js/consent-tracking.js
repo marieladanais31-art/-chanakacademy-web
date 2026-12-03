@@ -20,6 +20,7 @@
       ad_personalization: marketing ? 'granted' : 'denied'
     });
     // GTM is loaded only with the visitor's optional analytics/marketing consent.
+    window.dataLayer.push({event: 'chanak_consent_update', chanak_analytics_consent: state.analytics, chanak_marketing_consent: state.marketing});
     if ((analytics || marketing) && !gtmLoaded) {
       gtmLoaded = true;
       window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
@@ -127,7 +128,15 @@
     trackEvent('lead_submit', prog);
   });
 
-  // Click tracking: Matrícula, WhatsApp, Social
+  function commercialProgram(path) {
+    var slug = path.replace(/^\/en(?=\/)/, '');
+    if (/^\/microschools(?:\/|$)/.test(slug)) return 'microschool';
+    if (/^\/dual-diploma(?:\/|$)/.test(slug)) return 'dual';
+    if (/^\/off-campus(?:\/|$)/.test(slug)) return 'offcampus';
+    return '';
+  }
+
+  // Click tracking: commercial interactions and existing navigation.
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
     var href = a.getAttribute('href') || '';
@@ -158,4 +167,26 @@
       window.gtag('event', 'social_click', { event_category: 'social', event_label: 'tiktok' });
     }
   }, true);
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var url;
+    try { url = new URL(a.href, location.href); } catch (_) { return; }
+    if (url && !e.defaultPrevented) {
+      var interest = url.origin === location.origin ? commercialProgram(url.pathname) : '';
+      var sourceProgram = commercialProgram(location.pathname) || 'general';
+      if (interest) trackEvent('program_interest', interest);
+      if (/\.pdf$/i.test(url.pathname) || (a.hasAttribute('data-dossier') && !url.hash)
+          || /(?:descargar|download|ver|view).*(?:dossier|guía|guide)/i.test(a.textContent || '') && !href.startsWith('#')) {
+        trackEvent('dossier_click', sourceProgram);
+      }
+      if (/^(?:calendar\.app\.google|calendly\.com|meetings\.brevo\.com)$/i.test(url.hostname)
+          || url.hostname === 'calendar.google.com' && /^\/calendar\/(?:appointments|u\/\d+\/appointments)\//.test(url.pathname)) {
+        trackEvent('appointment_click', sourceProgram);
+      }
+    }
+
+  });
 })();
