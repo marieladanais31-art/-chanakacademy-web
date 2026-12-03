@@ -801,9 +801,6 @@ $lang        = strtolower(first_value($data, ['language', 'lang', 'idioma', 'idi
 require_once __DIR__ . '/_private/dossier-routing.php';
 $route = chanak_resolve_route($data, $_SERVER['HTTP_REFERER'] ?? '');
 
-$routeCfg = $CONFIG['routes'][$route];
-$routeCfg['to'] = chanak_route_recipients($route);
-$label    = $routeCfg['label'];
 /* Lead de MATRÍCULA (viene de /matricula/): alta intención — se marca en el
    asunto y usa autorespuesta propia. El enrutamiento y la lista Brevo siguen
    siendo los del programa. */
@@ -811,6 +808,15 @@ $esMatricula = contains_any(strtolower(implode(' ', [
     first_value($data, ['origen', 'origin']),
     $_SERVER['HTTP_REFERER'] ?? '',
 ])), ['matricula', 'matrícula']);
+// Only the information form on the home page defaults to Off-Campus.
+$submittedOrigin = first_value($data, ['origen', 'origin']);
+if (!$esMatricula && $route === 'general' && $submittedOrigin === 'Home Chanak') {
+    $route = 'offcampus';
+}
+
+$routeCfg = $CONFIG['routes'][$route];
+$routeCfg['to'] = chanak_route_recipients($route);
+$label = $routeCfg['label'];
 if ($esMatricula) {
     $label = 'MATRICULA · ' . $label;
 }
@@ -881,7 +887,12 @@ $brevoLists = [$routeCfg['brevo_list']];
 // File must return ['microschool'=>123, 'dual'=>124, 'offcampus'=>125].
 // Existing routing stays in force until valid IDs are installed.
 $leadListFile = __DIR__ . '/_private/brevo-lead-lists.php';
-$isWebsiteLead = !$esMatricula && in_array($route, ['microschool', 'dual', 'offcampus'], true);
+$refererPath = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '';
+$isWebsiteLead = !$esMatricula
+    && in_array($route, ['microschool', 'dual', 'offcampus'], true)
+    && ($submittedOrigin === 'Home Chanak'
+        || strpos($submittedOrigin, 'lead_capture:') === 0
+        || preg_match('~^/(?:en/)?(?:microschools|dual-diploma|off-campus)/?$~', $refererPath));
 if ($isWebsiteLead && is_file($leadListFile)) {
     $leadListConfig = @include $leadListFile;
     if (is_array($leadListConfig) && isset($leadListConfig[$route])
@@ -924,6 +935,9 @@ if ($utmContent !== '') {
 $preferredLang = first_value($data, ['preferred_language', 'idioma_atencion']);
 if ($preferredLang !== '') {
     $brevoExtraAttributes['IDIOMA_PREFERIDO'] = $preferredLang;
+}
+if ($isWebsiteLead) {
+    $brevoExtraAttributes['IDIOMA'] = strpos($lang, 'en') === 0 ? 'EN' : 'ES';
 }
 brevo_add_contact($email, $name, $phone, $brevoLists, $brevoExtraAttributes);
 
