@@ -156,7 +156,7 @@
 <label class="l" for="cx-m">Cuéntanos brevemente tu situación (opcional)</label><textarea class="cx-inp" id="cx-m" name="mensaje" rows="3"></textarea>
 <input class="cx-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="cx-check"><input type="checkbox" name="privacidad" required><span>Acepto la <a href="/privacidad/">política de privacidad</a> y que Chanak me contacte sobre esta solicitud.</span></label>
-<button class="cx-btn cx-btn-t" type="submit">Solicitar orientación →</button>
+<label class="cx-check"><input type="checkbox" name="newsletter" value="si"><span>Quiero recibir novedades educativas y comunicaciones comerciales de Chanak por email (opcional).</span></label><button class="cx-btn cx-btn-t" type="submit">Solicitar orientación →</button>
 <p class="cx-err" role="alert" hidden></p>
 </form>
 <script>
@@ -164,7 +164,7 @@
 f.addEventListener('submit',async function(ev){ev.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
 var d=new FormData(f),b=f.querySelector('button'),o=b.textContent,er=f.querySelector('.cx-err');b.disabled=true;b.textContent=M.fm_sending;er.hidden=true;
 var u={};try{['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){u[k]=sessionStorage.getItem('chanak_'+k)||''});u.utm_landing=sessionStorage.getItem('chanak_utm_landing')||''}catch(e){}
-try{var r=await fetch('/enviar-formulario.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({origen:'Home Chanak',programa:P[d.get('necesidad')]||'Solicitud general',necesidad:d.get('necesidad'),nombre:d.get('nombre'),email:d.get('email'),whatsapp:d.get('whatsapp'),pais:d.get('pais'),language:'es',edad_grado:d.get('edad'),mensaje:d.get('mensaje'),website:d.get('website'),privacidad:true},u))});
+try{var r=await fetch('/enviar-formulario.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({origen:'Home Chanak',programa:P[d.get('necesidad')]||'Solicitud general',necesidad:d.get('necesidad'),nombre:d.get('nombre'),email:d.get('email'),whatsapp:d.get('whatsapp'),pais:d.get('pais'),language:'es',edad_grado:d.get('edad'),mensaje:d.get('mensaje'),website:d.get('website'),privacidad:true,newsletter:d.get('newsletter')||''},u))});
 var j=await r.json().catch(function(){return{}});if(!r.ok||j.success!==true)throw 0;
 if(window.ChanakTracking)window.ChanakTracking.lead(P[d.get('necesidad')]||'general');
 var ok=document.createElement('div');ok.className='cx-ok';var h=document.createElement('h3');h.textContent=M.fm_ok_h+', '+d.get('nombre');var p=document.createElement('p');p.textContent=M.fm_ok_p;ok.append(h,p);f.replaceChildren(ok)}
