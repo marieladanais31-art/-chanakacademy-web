@@ -876,6 +876,19 @@ if (!$leadSaved) {
 
 /* ── 1b) CONTACTO EN BREVO (lista del producto + newsletter si hay opt-in) ── */
 $brevoLists = [$routeCfg['brevo_list']];
+// Optional PRIVATE list IDs from the actual Chanak Brevo account.
+// This affects only website information leads, NEVER /matricula/ or SIS flows.
+// File must return ['microschool'=>123, 'dual'=>124, 'offcampus'=>125].
+// Existing routing stays in force until valid IDs are installed.
+$leadListFile = __DIR__ . '/_private/brevo-lead-lists.php';
+$isWebsiteLead = !$esMatricula && in_array($route, ['microschool', 'dual', 'offcampus'], true);
+if ($isWebsiteLead && is_file($leadListFile)) {
+    $leadListConfig = @include $leadListFile;
+    if (is_array($leadListConfig) && isset($leadListConfig[$route])
+        && filter_var($leadListConfig[$route], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false) {
+        $brevoLists = [(int) $leadListConfig[$route]];
+    }
+}
 $newsletterOptIn = strtolower(first_value($data, ['newsletter', 'boletin', 'suscripcion', 'subscribe']));
 if (in_array($newsletterOptIn, ['si', 'sí', 'yes', 'on', 'true', '1'], true)) {
     $brevoLists[] = $CONFIG['brevo_newsletter_list'];
