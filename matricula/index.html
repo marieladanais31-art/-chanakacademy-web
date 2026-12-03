@@ -885,7 +885,7 @@
             <div class="form-group">
               <label for="studentGrade" class="form-label"><span data-i18n="lbl_student_grade">Grade Level</span> <span class="req">*</span></label>
               <select id="studentGrade" name="etapa_educativa" class="form-control" required onchange="handleGradeSync()">
-                <option value="1-5" selected>Elementary School (Grades 1–5)</option>
+                <option value="1-5" selected>Elementary School (Grades K–5)</option>
                 <option value="6-8">Middle School (Grades 6–8)</option>
                 <option value="9-12">High School (Grades 9–12)</option>
                 <option value="K-5">Elementary School (Grades K–5 · Florida EMA)</option>
@@ -1376,7 +1376,7 @@
       var grade = document.getElementById('studentGrade').value;
       var servSelect = document.getElementById('serviceSelect');
       var hubId = document.getElementById('stateHubSelect').value;
-      if (hubId === 'AZ-ESA-CW') {
+      if (hubId !== 'FL-STEPUP-EMA') {
         if (servSelect.value.indexOf('ft-') === 0) {
           if (grade === '1-5' || grade === 'K-5') servSelect.value = 'ft-15';
           else if (grade === '6-8') servSelect.value = 'ft-68';
@@ -1400,26 +1400,17 @@
       var curLang = select.getAttribute('data-loaded-lang');
       var targetLang = isEs ? 'es' : 'en';
 
-      // Configure frequency selector
+      // Configure frequency selector (ClassWallet = quarterly in advance; Odyssey/EMA = monthly, no selector)
       var isClassWallet = (hubId === 'AZ-ESA-CW' || hubId === 'AL-CHOOSE-CW' || hubId === 'SC-ESTF-CW' || hubId === 'NH-EFA-CW');
+      var isOdyssey = (hubId === 'UT-UFA-ODY' || hubId === 'WY-ESA-ODY');
       if (freqGroup) {
-        if (hubId === 'AZ-ESA-CW') {
+        if (isClassWallet) {
           freqGroup.style.display = 'block';
           var freqSelect = document.getElementById('billingFreqSelect');
-          if (freqSelect && freqSelect.getAttribute('data-mode') !== 'az') {
-            freqSelect.innerHTML = '' +
-              '<option value="quarterly" selected>' + (isEs ? 'Cuotas Trimestrales (4 cuotas · Pago principal)' : 'Quarterly Installments (4 Installments · Primary)') + '</option>' +
-              '<option value="annual">' + (isEs ? 'Pago Anual Completo' : 'Full Annual Payment') + '</option>';
-            freqSelect.setAttribute('data-mode', 'az');
-          }
-        } else if (isClassWallet) {
-          freqGroup.style.display = 'block';
-          var freqSelect = document.getElementById('billingFreqSelect');
-          if (freqSelect && freqSelect.getAttribute('data-mode') !== 'std') {
-            freqSelect.innerHTML = '' +
-              '<option value="monthly" selected>' + (isEs ? 'Facturación Mensual' : 'Monthly Billing') + '</option>' +
-              '<option value="quarterly">' + (isEs ? 'Facturación Trimestral (3 Meses)' : 'Quarterly Billing (3 Months)') + '</option>';
-            freqSelect.setAttribute('data-mode', 'std');
+          if (freqSelect && (freqSelect.getAttribute('data-mode') !== 'cw' || freqSelect.getAttribute('data-lang') !== targetLang)) {
+            freqSelect.innerHTML = '<option value="quarterly" selected>' + (isEs ? 'Trimestral por adelantado vía ClassWallet (3 meses)' : 'Quarterly in advance via ClassWallet (3 months)') + '</option>';
+            freqSelect.setAttribute('data-mode', 'cw');
+            freqSelect.setAttribute('data-lang', targetLang);
           }
         } else {
           freqGroup.style.display = 'none';
@@ -1429,20 +1420,36 @@
       if (curHub === hubId && curLang === targetLang) return;
 
       var curVal = select.value;
-      if (hubId === 'AZ-ESA-CW') {
-        select.innerHTML = '' +
-          '<option value="ft-15">' + (isEs ? 'Escuela Online Full-Time – Primaria (Grados 1–5 · $1,125/trim · Anual $4,500)' : 'Full-Time Online School – Elementary (Grades 1–5 · $1,125/qtr · Annual $4,500)') + '</option>' +
-          '<option value="ft-68">' + (isEs ? 'Escuela Online Full-Time – Secundaria (Grados 6–8 · $1,237.50/trim · Anual $4,950)' : 'Full-Time Online School – Middle School (Grades 6–8 · $1,237.50/qtr · Annual $4,950)') + '</option>' +
-          '<option value="ft-912">' + (isEs ? 'Escuela Online Full-Time – Preparatoria (Grados 9–12 · $1,350/trim · Anual $5,400)' : 'Full-Time Online School – High School (Grades 9–12 · $1,350/qtr · Annual $5,400)') + '</option>' +
-          '<option value="abc">' + (isEs ? 'Curso Intensivo de Lectoescritura ABC ($1,110/mes · máx 3 alumnos)' : 'ABC Early Reading & Literacy Intensive Course ($1,110/mo · max 3 students)') + '</option>' +
-          '<option value="spanish-live">' + (isEs ? 'Clases en Vivo de Español y Lectoescritura ($240/mes)' : 'Spanish Language & Literacy Live Classes ($240/mo)') + '</option>' +
-          '<option value="english-live">' + (isEs ? 'Clases en Vivo de Inglés Académico y Redacción ($240/mes)' : 'Academic English & Literacy Live Classes ($240/mo)') + '</option>' +
-          '<option value="lifeskills">' + (isEs ? 'Curso de Liderazgo y Educación Financiera ($120/mes · máx 7 alumnos)' : 'Academic Leadership & Financial Literacy Course ($120/mo · max 7 students)') + '</option>' +
-          '<option value="assessment">' + (isEs ? 'Matrícula Anual y Evaluación Inicial ($295)' : 'Annual Registration & Initial Assessment ($295)') + '</option>';
-        if (curVal !== 'ft-15' && curVal !== 'ft-68' && curVal !== 'ft-912' && curVal !== 'abc' && curVal !== 'spanish-live' && curVal !== 'english-live' && curVal !== 'lifeskills' && curVal !== 'assessment') {
-          var grade = document.getElementById('studentGrade').value;
-          if (grade === '6-8') curVal = 'ft-68';
-          else if (grade === '9-12') curVal = 'ft-912';
+      var optHtml = function (v, es, en) { return '<option value="' + v + '">' + (isEs ? es : en) + '</option>'; };
+      if (isClassWallet || isOdyssey) {
+        // Full Enrollment K–12 (all ESA hubs except Florida)
+        var ft15 = isClassWallet ? ['Primaria (Grados K–5 · $825/trimestre · $275/mes)', 'Elementary (Grades K–5 · $825/quarter · $275/mo)'] : ['Primaria (Grados K–5 · $275/mes)', 'Elementary (Grades K–5 · $275/month)'];
+        var ft68 = isClassWallet ? ['Secundaria (Grados 6–8 · $960/trimestre · $320/mes)', 'Middle School (Grades 6–8 · $960/quarter · $320/mo)'] : ['Secundaria (Grados 6–8 · $320/mes)', 'Middle School (Grades 6–8 · $320/month)'];
+        var ft912 = isClassWallet ? ['Preparatoria (Grados 9–12 · $1,095/trimestre · $365/mes)', 'High School (Grades 9–12 · $1,095/quarter · $365/mo)'] : ['Preparatoria (Grados 9–12 · $365/mes)', 'High School (Grades 9–12 · $365/month)'];
+        if (hubId === 'AZ-ESA-CW') {
+          // Arizona is presented with quarterly pricing only.
+          [ft15, ft68, ft912].forEach(function (arr) { arr[0] = arr[0].replace(/ · \$\d+\/mes/, ''); arr[1] = arr[1].replace(/ · \$\d+\/mo/, ''); });
+        }
+        var html = optHtml('ft-15', 'Full Enrollment K–12 – ' + ft15[0], 'Full Enrollment K–12 – ' + ft15[1]) +
+          optHtml('ft-68', 'Full Enrollment K–12 – ' + ft68[0], 'Full Enrollment K–12 – ' + ft68[1]) +
+          optHtml('ft-912', 'Full Enrollment K–12 – ' + ft912[0], 'Full Enrollment K–12 – ' + ft912[1]) +
+          optHtml('abc', 'Curso independiente: ABC Early Reading y Literacy Intensive, K–1 ($1,110/mes · máx. 3 alumnos)', 'Standalone course: ABC Early Reading & Literacy Intensive, K–1 ($1,110/mo · max 3 students)') +
+          optHtml('english-live', 'Curso independiente: Clases en vivo de Inglés Académico y Literacy ($240/mes)', 'Standalone course: Academic English & Literacy Live Classes ($240/mo)') +
+          optHtml('spanish-live', 'Curso independiente: Clases en vivo de Lengua Española y Literacy ($240/mes)', 'Standalone course: Spanish Language & Literacy Live Classes ($240/mo)');
+        if (isOdyssey) {
+          html += optHtml('lifeskills', 'Taller de Liderazgo, Ética y Life Skills Prácticas ($120/mes · 4 sesiones en vivo)', 'Leadership, Ethics & Practical Life Skills Workshop ($120/mo · 4 live sessions)');
+          if (hubId === 'UT-UFA-ODY') {
+            html += optHtml('bundle', 'Paquete de Clases Interactivas en Vivo: español, inglés y Life Skills ($520/mes)', 'Live Interactive Classes Bundle: Spanish, English & Life Skills ($520/mo)');
+          }
+        }
+        select.innerHTML = html;
+        var validCW = ['ft-15', 'ft-68', 'ft-912', 'abc', 'english-live', 'spanish-live', 'lifeskills', 'bundle'];
+        if (curVal === 'bundle' && hubId !== 'UT-UFA-ODY') curVal = '';
+        if (curVal === 'lifeskills' && !isOdyssey) curVal = '';
+        if (validCW.indexOf(curVal) === -1 || !curVal) {
+          var gradeSel = document.getElementById('studentGrade').value;
+          if (gradeSel === '6-8') curVal = 'ft-68';
+          else if (gradeSel === '9-12') curVal = 'ft-912';
           else curVal = 'ft-15';
         }
       } else if (hubId === 'FL-STEPUP-EMA') {
@@ -1453,16 +1460,7 @@
           '<option value="assessment">' + (isEs ? 'Cuota anual adicional: $295/año (En revisión en EMA · Item: 20174498)' : 'Additional Annual Fee: $295/yr (In Review in EMA · Item: 20174498)') + '</option>' +
           '<option value="lifeskills">' + (isEs ? 'Clases de Life Skills y Liderazgo ($120/mes · máx 7 alumnos)' : 'Standalone Life Skills & Leadership Classes ($120/mo · max 7 students)') + '</option>';
       } else {
-        select.innerHTML = '' +
-          '<option value="support-15">' + (isEs ? 'Apoyo Académico Virtual – Primaria (Grados 1–5 · $275/mes)' : 'Virtual Academic Support – Elementary (Grades 1–5 · $275/mo)') + '</option>' +
-          '<option value="support-68">' + (isEs ? 'Apoyo Académico Virtual – Secundaria (Grados 6–8 · $320/mes)' : 'Virtual Academic Support – Middle School (Grades 6–8 · $320/mo)') + '</option>' +
-          '<option value="support-912">' + (isEs ? 'Apoyo Académico Virtual – Preparatoria (Grados 9–12 · $365/mes)' : 'Virtual Academic Support – High School (Grades 9–12 · $365/mo)') + '</option>' +
-          '<option value="abc">' + (isEs ? 'Curso Intensivo de Lectoescritura ABC ($1,110/mes · máx 3 alumnos)' : 'ABC Early Reading & Literacy Intensive Course ($1,110/mo · max 3 students)') + '</option>' +
-          '<option value="spanish-live">' + (isEs ? 'Clases en Vivo de Español y Lectoescritura ($240/mes)' : 'Spanish Language & Literacy Live Classes ($240/mo)') + '</option>' +
-          '<option value="english-live">' + (isEs ? 'Clases en Vivo de Inglés Académico y Redacción ($240/mes)' : 'Academic English & Literacy Live Classes ($240/mo)') + '</option>' +
-          '<option value="lifeskills">' + (isEs ? 'Curso de Liderazgo y Educación Financiera ($120/mes · máx 7 alumnos)' : 'Academic Leadership & Financial Literacy Course ($120/mo · max 7 students)') + '</option>' +
-          '<option value="bundle">' + (isEs ? 'Paquete Intensivo de Idiomas y Liderazgo ($520/mes)' : 'Language & Leadership Classes Bundle ($520/mo)') + '</option>' +
-          '<option value="assessment">' + (isEs ? 'Inscripción Anual, Evaluación Educativa Inicial y Plan ILP ($295)' : 'Annual Registration, Educational Assessment & ILP Setup ($295)') + '</option>';
+        select.innerHTML = '<option value="ft-15">' + (isEs ? 'Full Enrollment K–12' : 'Full Enrollment K–12') + '</option>';
       }
       select.setAttribute('data-loaded-hub', hubId);
       select.setAttribute('data-loaded-lang', targetLang);
@@ -1483,14 +1481,13 @@
       var serv = document.getElementById('serviceSelect').value;
 
       var isClassWallet = (hubId === 'AZ-ESA-CW' || hubId === 'AL-CHOOSE-CW' || hubId === 'SC-ESTF-CW' || hubId === 'NH-EFA-CW');
-      var freqSelect = document.getElementById('billingFreqSelect');
-      var freq = freqSelect ? freqSelect.value : (hubId === 'AZ-ESA-CW' ? 'quarterly' : 'monthly');
-      var isQuarterly = (hubId === 'AZ-ESA-CW') ? (freq !== 'annual') : (isClassWallet && freq === 'quarterly');
+      // ClassWallet hubs bill quarterly in advance; Odyssey and EMA bill monthly.
+      var isQuarterly = isClassWallet;
 
       var titles = {
-        'ft-15': isEs ? "Escuela Online Full-Time – Primaria (Grados 1–5)" : "Full-Time Online School – Elementary (Grades 1–5)",
-        'ft-68': isEs ? "Escuela Online Full-Time – Secundaria (Grados 6–8)" : "Full-Time Online School – Middle School (Grades 6–8)",
-        'ft-912': isEs ? "Escuela Online Full-Time – Preparatoria (Grados 9–12)" : "Full-Time Online School – High School (Grades 9–12)",
+        'ft-15': isEs ? "Full Enrollment K–12 – Primaria (Grados K–5)" : "Full Enrollment K–12 – Elementary (Grades K–5)",
+        'ft-68': isEs ? "Full Enrollment K–12 – Secundaria (Grados 6–8)" : "Full Enrollment K–12 – Middle School (Grades 6–8)",
+        'ft-912': isEs ? "Full Enrollment K–12 – Preparatoria (Grados 9–12)" : "Full Enrollment K–12 – High School (Grades 9–12)",
         'support-15': isEs ? "Apoyo Académico Virtual – Primaria (Grados 1–5)" : "Virtual Academic Support – Elementary (Grades 1–5)",
         'support-68': isEs ? "Apoyo Académico Virtual – Secundaria (Grados 6–8)" : "Virtual Academic Support – Middle School (Grades 6–8)",
         'support-912': isEs ? "Apoyo Académico Virtual – Preparatoria (Grados 9–12)" : "Virtual Academic Support – High School (Grades 9–12)",
@@ -1498,18 +1495,18 @@
         'abc': isEs ? "Curso Intensivo de Lectoescritura ABC" : "ABC Early Reading & Literacy Intensive Course",
         'spanish-live': isEs ? "Clases en Vivo de Español y Lectoescritura" : "Spanish Language & Literacy Live Classes",
         'english-live': isEs ? "Clases en Vivo de Inglés Académico y Redacción" : "Academic English & Literacy Live Classes",
-        'lifeskills': isEs ? "Curso de Liderazgo y Educación Financiera" : "Academic Leadership & Financial Literacy Course",
+        'lifeskills': hubId === 'FL-STEPUP-EMA' ? (isEs ? "Clases de Life Skills y Liderazgo" : "Standalone Life Skills & Leadership Classes") : (isEs ? "Taller de Liderazgo, Ética y Life Skills Prácticas" : "Leadership, Ethics & Practical Life Skills Workshop"),
         'languages': isEs ? "Clases en Vivo de Español o Inglés Académico" : "Spanish or Academic English Live Classes",
-        'bundle': isEs ? "Paquete Intensivo de Idiomas y Liderazgo" : "Language & Leadership Classes Bundle",
+        'bundle': isEs ? "Paquete de Clases Interactivas en Vivo: español, inglés y Life Skills" : "Live Interactive Classes Bundle: Spanish, English & Life Skills",
         'assessment': hubId === 'FL-STEPUP-EMA'
           ? (isEs ? "Cuota Anual Adicional ($295 · En revisión en EMA · Item: 20174498)" : "Additional Annual Setup Fee ($295 · In Review in EMA · Item: 20174498)")
           : (isEs ? "Inscripción Anual, Evaluación Educativa Inicial y Plan ILP ($295)" : "Annual Registration, Educational Assessment & ILP Setup ($295)")
       };
 
       var prices = {
-        'ft-15': isQuarterly ? "$1,125" : "$4,500",
-        'ft-68': isQuarterly ? "$1,237.50" : "$4,950",
-        'ft-912': isQuarterly ? "$1,350" : "$5,400",
+        'ft-15': isQuarterly ? "$825" : "$275",
+        'ft-68': isQuarterly ? "$960" : "$320",
+        'ft-912': isQuarterly ? "$1,095" : "$365",
         'support-15': isQuarterly ? "$825" : "$275",
         'support-68': isQuarterly ? "$960" : "$320",
         'support-912': isQuarterly ? "$1,095" : "$365",
@@ -1524,9 +1521,9 @@
       };
 
       var periods = {
-        'ft-15': isQuarterly ? (isEs ? " / cuota trimestral" : " / quarterly installment") : (isEs ? " / año" : " / year"),
-        'ft-68': isQuarterly ? (isEs ? " / cuota trimestral" : " / quarterly installment") : (isEs ? " / año" : " / year"),
-        'ft-912': isQuarterly ? (isEs ? " / cuota trimestral" : " / quarterly installment") : (isEs ? " / año" : " / year"),
+        'ft-15': isQuarterly ? (isEs ? " / trimestre" : " / quarter") : (isEs ? " / mes" : " / month"),
+        'ft-68': isQuarterly ? (isEs ? " / trimestre" : " / quarter") : (isEs ? " / mes" : " / month"),
+        'ft-912': isQuarterly ? (isEs ? " / trimestre" : " / quarter") : (isEs ? " / mes" : " / month"),
         'support-15': isQuarterly ? (isEs ? " / trimestre" : " / quarter") : (isEs ? " / mes" : " / month"),
         'support-68': isQuarterly ? (isEs ? " / trimestre" : " / quarter") : (isEs ? " / mes" : " / month"),
         'support-912': isQuarterly ? (isEs ? " / trimestre" : " / quarter") : (isEs ? " / mes" : " / month"),
@@ -1543,7 +1540,7 @@
       var hubNames = {
         'FL-STEPUP-EMA': "Florida · Step Up for Students / PEP (EMA Marketplace)",
         'AL-CHOOSE-CW': "Alabama · Alabama CHOOSE Act (ClassWallet Pay Vendor)",
-        'AZ-ESA-CW': "Arizona · Arizona ESA (ClassWallet Pay Vendor · Tuition & Fees)",
+        'AZ-ESA-CW': "Arizona · Arizona ESA (ClassWallet Pay Vendor)",
         'UT-UFA-ODY': "Utah · Utah Fits All (Odyssey Marketplace)",
         'WY-ESA-ODY': "Wyoming · Wyoming ESA (Odyssey Marketplace)",
         'NH-EFA-CW': "New Hampshire · NH EFA (ClassWallet · CSF NH)",
@@ -1581,23 +1578,14 @@
             ? "<strong>Cuota anual adicional:</strong> $295 — actualmente en revisión en EMA y no disponible para pago mediante EMA hasta su aprobación."
             : "<strong>Additional annual fee:</strong> $295 — currently under EMA review and not available for EMA payment unless approved.";
         }
-      } else if (hubId === 'AZ-ESA-CW') {
-        if (serv === 'assessment') {
-          setupBox.style.display = 'none';
-        } else {
+      } else {
+        if (serv && serv.indexOf('ft-') === 0) {
           setupBox.style.display = 'block';
           setupBox.innerHTML = isEs
-            ? "<strong>Matrícula Anual y Evaluación Inicial:</strong> $295 anual, facturado por separado (abre expediente formal, registros y evaluación diagnóstica inicial)."
-            : "<strong>Annual Registration & Initial Assessment:</strong> $295/yr, billed separately (formal record opening, registration & initial educational assessment).";
-        }
-      } else {
-        if (serv === 'assessment') {
-          setupBox.style.display = 'none';
+            ? "<strong>Cuota única de evaluación inicial y configuración académica:</strong> $295. Se aplica una sola vez al matricularse, en todos los planes de pago."
+            : "<strong>One-time Initial Assessment &amp; Academic Setup Fee:</strong> $295. Applies once at enrollment across all payment plans.";
         } else {
-          setupBox.style.display = 'block';
-          setupBox.textContent = isEs
-            ? "Inscripción anual, evaluación educativa inicial y plan ILP: $295, facturado por separado."
-            : "Annual Registration, Educational Assessment & ILP Setup: $295, billed separately.";
+          setupBox.style.display = 'none';
         }
       }
 
@@ -1606,18 +1594,18 @@
       if (isFullTime) {
         if (featuresList) {
           featuresList.innerHTML = isEs
-            ? '<li>Matrícula escolar oficial y expediente acumulativo bajo código FLDOE #134620 (Acreditada por MSA-CESS)</li>' +
-              '<li>Planificación académica integral, supervisión continua, evaluaciones formativas y acceso 24/7 a LMS y SIS</li>' +
-              '<li>2 horas al mes de trabajo dedicado del mentor y revisión de avances</li>' +
-              '<li>4 horas al mes de clases en vivo de Life Skills y Liderazgo (máx. 7 alumnos) y 1 hora mensual de mentoría familiar</li>' +
-              '<li>Clases en vivo de Inglés o Español Académico incluidas sin costo adicional</li>' +
-              '<li>Expediente oficial y Diploma de High School americano al graduarse (Libros y licencias curriculares se adquieren por separado)</li>'
-            : '<li>Formal school enrollment & student records under FLDOE #134620 (Accredited by MSA-CESS)</li>' +
-              '<li>Comprehensive academic planning, oversight, formative assessments & 24/7 LMS and SIS access</li>' +
-              '<li>2 hours/month dedicated mentor work, progress reviews and ILP tracking</li>' +
-              '<li>4 hours/month live Life Skills & Leadership classes (max 7 students) + 1 hour/month family mentoring</li>' +
-              '<li>Live Academic English or Spanish language classes included at no extra cost</li>' +
-              '<li>Cumulative official academic records & American High School diploma upon graduation (Books purchased separately)</li>';
+            ? '<li>Escuela de registro oficial: FLDOE #134620 y acreditación MSA-CESS (FL175)</li>' +
+              '<li>Boletines oficiales, transcripts y High School Diploma estadounidense acreditado</li>' +
+              '<li>Currículo Mastery Learning 60/20/20</li>' +
+              '<li>Clases semanales en vivo de inglés (ELA)</li>' +
+              '<li>Mentor académico 1:1</li>' +
+              '<li>Acceso 24/7 a Chanak SIS y LMS</li>'
+            : '<li>Official school of record: FLDOE #134620 and MSA-CESS accreditation (FL175)</li>' +
+              '<li>Official report cards, transcripts and an accredited U.S. High School Diploma</li>' +
+              '<li>60/20/20 Mastery Learning curriculum</li>' +
+              '<li>Live weekly English (ELA) classes</li>' +
+              '<li>1:1 academic mentor</li>' +
+              '<li>24/7 access to Chanak SIS &amp; LMS</li>';
         }
         if (disclaimerBox) {
           disclaimerBox.innerHTML = isEs
@@ -1794,6 +1782,12 @@
       }
 
       if (servParam) {
+        // Make sure the option list matches the preselected hub before choosing a service.
+        updateServiceDropdownOptions(document.getElementById('stateHubSelect').value, currentLang === 'es');
+        // Legacy "support-*" links on non-Florida hubs now mean Full Enrollment.
+        if (document.getElementById('stateHubSelect').value !== 'FL-STEPUP-EMA' && /^support-(15|k5|68|912)$/.test(servParam)) {
+          servParam = servParam.replace('support-k5', 'support-15').replace('support-', 'ft-');
+        }
         if (servParam === 'lifeskills' || servParam.indexOf('lifeskills-') === 0) {
           document.getElementById('serviceSelect').value = 'lifeskills';
         } else if (servParam === 'assessment' || servParam === 'setup-295' || servParam === 'setup' || servParam.indexOf('diag') !== -1) {
@@ -1905,9 +1899,10 @@
         if (servSelect && servSelect.options[servSelect.selectedIndex]) {
           formData.set('service_name', servSelect.options[servSelect.selectedIndex].text);
         }
-        if (hubId === 'FL-PEP-EMA' || hubId === 'FL-UA-EMA') {
+        var svcVal = servSelect ? servSelect.value : '';
+        if (hubId === 'FL-STEPUP-EMA' || hubId === 'FL-PEP-EMA' || hubId === 'FL-UA-EMA') {
           formData.set('program_type', 'us_homeschool_stepup_pep');
-        } else if (hubId === 'AZ-ESA-CW') {
+        } else if (svcVal.indexOf('ft-') === 0) {
           formData.set('program_type', 'us_private_school_full');
         } else {
           formData.set('program_type', 'us_state_scholarship_other');

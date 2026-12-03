@@ -129,25 +129,26 @@ runTest('Exact state approval strings in state landing pages', () => {
 });
 
 // 5. ARIZONA FULL-TIME ONLINE SCHOOL EXCLUSIVELY
-runTest('Arizona Full-Time Online School presented exclusively with quarterly pricing', () => {
+runTest('Arizona Full Enrollment presented exclusively with quarterly pricing', () => {
   const az = fs.readFileSync(path.join(projectRoot, 'arizona/index.html'), 'utf8');
   assert(az.includes('Tuition and Fees'), 'Arizona must specify ClassWallet category "Tuition and Fees"');
-  assert(az.includes('Full-Time Online K–12 Tuition &amp; Academic Support') || az.includes('Full-Time Online K–12 Tuition & Academic Support'), 'Arizona missing Full-Time program title');
+  assert(az.includes('Full Enrollment K–12'), 'Arizona missing Full Enrollment K–12 title');
   // Quarterly prices as primary
-  assert(az.includes('$1,125'), 'Arizona missing $1,125 elementary quarterly installment');
-  assert(az.includes('$1,237.50'), 'Arizona missing $1,237.50 middle quarterly installment');
-  assert(az.includes('$1,350'), 'Arizona missing $1,350 high quarterly installment');
-  // Annual reference
-  assert(az.includes('$4,500'), 'Arizona missing $4,500 elementary annual fee reference');
-  assert(az.includes('$4,950'), 'Arizona missing $4,950 middle annual fee reference');
-  assert(az.includes('$5,400'), 'Arizona missing $5,400 high annual fee reference');
-  // Registration fee
-  assert(az.includes('$295'), 'Arizona missing $295 registration fee');
-  // Zero support packages of $275 / $320 / $365 in Arizona
-  assert(!az.includes('$275'), 'Arizona must NOT contain $275 support rate');
-  assert(!az.includes('$320'), 'Arizona must NOT contain $320 support rate');
-  assert(!az.includes('$365'), 'Arizona must NOT contain $365 support rate');
-  assert(!az.includes('from $275/mo'), 'Arizona must NOT contain "from $275/mo"');
+  assert(az.includes('$825'), 'Arizona missing $825 elementary quarterly installment');
+  assert(az.includes('$960'), 'Arizona missing $960 middle quarterly installment');
+  assert(az.includes('$1,095'), 'Arizona missing $1,095 high quarterly installment');
+  // Annual totals including setup
+  assert(az.includes('$3,045') && az.includes('$3,495') && az.includes('$3,945'), 'Arizona missing annual totals incl. $295 setup');
+  assert(az.includes('$295'), 'Arizona missing $295 setup fee');
+  // Stale prices must be gone
+  for (const stale of ['$1,125', '$1,237.50', '$1,350', '$4,500', '$4,950', '$5,400', '$4,750', '$4,200', '$5,650']) {
+    assert(!az.includes(stale), `Arizona must NOT contain stale price ${stale}`);
+  }
+  assert(!/<span class="price-num">\$1<\/span>/.test(az), 'Arizona price must not render as "$1"');
+  // Arizona shows quarterly pricing only (no monthly rates)
+  assert(!az.includes('$275'), 'Arizona must NOT contain $275 monthly rate');
+  assert(!az.includes('$320'), 'Arizona must NOT contain $320 monthly rate');
+  assert(!az.includes('$365'), 'Arizona must NOT contain $365 monthly rate');
   // Exact start policy
   assert(az.includes('Services begin after payment has been received and reconciled in Chanak’s bank account and the schedule has been confirmed with the family.'), 'Arizona missing exact English start policy');
   assert(az.includes('Los servicios comienzan una vez recibido y conciliado el pago en la cuenta bancaria de Chanak y confirmado el horario con la familia.'), 'Arizona missing exact Spanish start policy');
@@ -166,24 +167,15 @@ runTest('ClassWallet states have functional Monthly / Quarterly toggle', () => {
 });
 
 // 7. UTAH & WYOMING ODYSSEY 11 OFFERINGS & $295 SETUP
-runTest('Utah & Wyoming retain 11 Odyssey offerings and $295 setup fee', () => {
+runTest('Utah & Wyoming present Full Enrollment, standalone courses and the $295 setup fee', () => {
   for (const slug of ['utah', 'wyoming']) {
     const content = fs.readFileSync(path.join(projectRoot, slug, 'index.html'), 'utf8');
-    assert(
-      content.includes('Annual Registration, Educational Assessment &amp; ILP Setup: $295, billed separately.') ||
-      content.includes('Annual Registration, Educational Assessment & ILP Setup: $295, billed separately.') ||
-      content.includes('Initial Academic Assessment &amp; Learning Plan Setup: $295') ||
-      content.includes('Initial Academic Assessment & Learning Plan Setup: $295'),
-      `${slug} missing standardized $295 setup fee text`
-    );
-    assert(
-      /Inscripción anual, evaluación educativa inicial y plan ILP: \$295, facturado por separado\./i.test(content) ||
-      /Evaluación académica inicial y apertura de plan de aprendizaje: \$295/i.test(content),
-      `${slug} missing Spanish setup text`
-    );
+    assert(content.includes('One-time Initial Assessment &amp; Academic Setup Fee: $295') || content.includes('One-time Initial Assessment & Academic Setup Fee: $295'), `${slug} missing $295 setup fee text`);
+    assert(/Cuota única de evaluación inicial y configuración académica: \$295/i.test(content), `${slug} missing Spanish setup text`);
+    assert(content.includes('Full Enrollment K–12'), `${slug} missing Full Enrollment K–12`);
     assert(content.includes('ABC Reading'), `${slug} missing ABC Reading course`);
-    assert(content.includes('spanish-live') || content.includes('Clases en Vivo de Español'), `${slug} missing Spanish Live course`);
-    assert(content.includes('english-live') || content.includes('Clases en Vivo de Inglés') || content.includes('Academic English'), `${slug} missing English Live course`);
+    assert(content.includes('spanish-live'), `${slug} missing Spanish Live course`);
+    assert(content.includes('english-live'), `${slug} missing English Live course`);
   }
 });
 

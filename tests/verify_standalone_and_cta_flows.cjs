@@ -47,41 +47,28 @@ test('Utah & Wyoming ABC Reading is $1,110/mo (no $1,600) with 20 sessions x 60 
 });
 
 // 2. ARIZONA STANDALONE SECTION & PRESERVATION OF FULL-TIME
-test('Arizona contains Standalone Courses section ($1,110, $240, $240, $120) and NO support packages ($275, $320, $365)', () => {
+test('Arizona shows Full Enrollment (quarterly) and optional standalone academic courses only', () => {
   for (const prefix of ['', 'scholarships/']) {
     const filePath = path.join(ROOT, prefix + 'arizona', 'index.html');
     const content = fs.readFileSync(filePath, 'utf8');
 
-    // Section title
-    assert(content.includes('Standalone Courses — No Full-Time Enrollment Required'), `${filePath} missing Standalone section title`);
-    assert(content.includes('Cursos Independientes — No Requieren Matrícula Escolar Completa'), `${filePath} missing ES Standalone section title`);
+    assert(content.includes('Optional Standalone Live Courses'), `${filePath} missing Standalone section title`);
+    assert(content.includes('Cursos en Vivo Independientes Opcionales'), `${filePath} missing ES Standalone section title`);
 
-    // 4 standalone offerings
+    // Standalone academic courses (ClassWallet does not offer Life Skills as a standalone item)
     assert(content.includes('$1,110'), `${filePath} missing ABC Reading $1,110`);
     assert(content.includes('$240'), `${filePath} missing Spanish / English $240`);
-    assert(content.includes('$120'), `${filePath} missing Leadership $120`);
+    assert(!content.includes('$120'), `${filePath} must not list the $120 Life Skills workshop`);
+    assert(!content.includes('$520'), `${filePath} must not list the $520 bundle`);
 
-    // Indication of duplicate charges notice
-    assert(content.includes('Leadership workshops (4 hrs/mo) and Academic Language access are already included in Full-Time enrollment'), `${filePath} missing EN notice about Full-Time inclusions`);
-    assert(content.includes('Las sesiones de Liderazgo (4 hrs/mes) y el acceso a Lengua Académica ya están incluidos dentro de la colegiatura Full-Time') ||
-           content.includes('Las clases de Liderazgo (4 hrs/mes) y el acceso a Lengua Académica ya están incluidos'), `${filePath} missing ES notice about Full-Time inclusions`);
+    // Full Enrollment quarterly pricing
+    for (const price of ['$825', '$960', '$1,095']) assert(content.includes(price), `${filePath} missing quarterly price ${price}`);
 
-    // Full-Time quarterly pricing preserved
-    assert(content.includes('$1,125'), `${filePath} missing $1,125 quarterly tuition`);
-    assert(content.includes('$1,237.50'), `${filePath} missing $1,237.50 quarterly tuition`);
-    assert(content.includes('$1,350'), `${filePath} missing $1,350 quarterly tuition`);
-
-    // ZERO support packages ($275, $320, $365) in Arizona
-    assert(!content.includes('$275'), `${filePath} contains prohibited $275!`);
-    assert(!content.includes('$320'), `${filePath} contains prohibited $320!`);
-    assert(!content.includes('$365'), `${filePath} contains prohibited $365!`);
-
-    // Form dropdown in Arizona has both FT and Standalone
-    assert(content.includes('opt_serv_ft_15'), `${filePath} missing opt_serv_ft_15`);
-    assert(content.includes('opt_serv_abc'), `${filePath} missing opt_serv_abc`);
-    assert(content.includes('opt_serv_spanish'), `${filePath} missing opt_serv_spanish`);
-    assert(content.includes('opt_serv_english'), `${filePath} missing opt_serv_english`);
-    assert(content.includes('opt_serv_ls'), `${filePath} missing opt_serv_ls`);
+    // Form dropdown in Arizona has both Full Enrollment and standalone academic courses
+    for (const key of ['opt_serv_ft_15', 'opt_serv_abc', 'opt_serv_spanish', 'opt_serv_english']) {
+      assert(content.includes(key), `${filePath} missing ${key}`);
+    }
+    assert(!content.includes('opt_serv_ls'), `${filePath} must not offer the Life Skills workshop`);
   }
 });
 
@@ -114,7 +101,7 @@ test('Matricula separates spanish-live and english-live and assigns 1-5 for Full
   const content = fs.readFileSync(matPath, 'utf8');
 
   // #studentGrade has option 1-5 AND preserves K-5 for Florida
-  assert(content.includes('<option value="1-5" selected>Elementary School (Grades 1–5)</option>'), 'matricula missing 1-5 option');
+  assert(content.includes('<option value="1-5" selected>Elementary School (Grades K–5)</option>'), 'matricula missing 1-5 option');
   assert(content.includes('<option value="K-5">Elementary School (Grades K–5 · Florida EMA)</option>'), 'matricula missing K-5 Florida option');
 
   // Parameter handling: fulltime-15 assigns studentGrade = '1-5'
@@ -128,8 +115,8 @@ test('Matricula separates spanish-live and english-live and assigns 1-5 for Full
   assert(content.includes("document.getElementById('serviceSelect').value = 'english-live'"), 'matricula missing english-live select assignment');
 
   // Dropdown options include separate spanish-live and english-live
-  assert(content.includes('value="spanish-live"'), 'matricula dropdown missing spanish-live');
-  assert(content.includes('value="english-live"'), 'matricula dropdown missing english-live');
+  assert(content.includes("optHtml('spanish-live'") || content.includes('value="spanish-live"'), 'matricula dropdown missing spanish-live');
+  assert(content.includes("optHtml('english-live'") || content.includes('value="english-live"'), 'matricula dropdown missing english-live');
 
   // Summary titles and prices include spanish-live and english-live
   assert(content.includes("'spanish-live':"), 'matricula titles missing spanish-live');
@@ -148,19 +135,19 @@ test('Scholarships directory has the 4 standalone offerings with rates and state
   const html = fs.readFileSync(hubHtmlPath, 'utf8');
   const js = fs.readFileSync(hubJsPath, 'utf8');
 
-  // Standalone subsection in HTML
-  assert(html.includes('data-i18n="standalone_hub_title"'), 'scholarships/index.html missing standalone_hub_title');
+  // Standalone courses section in the redesigned hub
+  assert(html.includes('id="cursos"'), 'scholarships/index.html missing #cursos section');
   assert(html.includes('$1,110'), 'scholarships/index.html missing $1,110 ABC rate');
   assert(html.includes('$240'), 'scholarships/index.html missing $240 language rate');
   assert(html.includes('$120'), 'scholarships/index.html missing $120 leadership rate');
+  assert(html.includes('$520'), 'scholarships/index.html missing $520 bundle rate');
 
   // Links to states
   assert(html.includes('href="/utah/"') && html.includes('href="/wyoming/"') && html.includes('href="/arizona/"'), 'scholarships/index.html missing state links');
 
-  // Disclaimer: No afirmar aprobación sin verificarla
-  assert(html.includes('data-i18n="standalone_approval_note_text"'), 'scholarships/index.html missing standalone approval disclaimer');
-  assert(js.includes('Offering availability does not guarantee approval under each state\'s program guidelines.'), 'scholarships.js missing EN approval disclaimer');
-  assert(js.includes('La disponibilidad de la oferta no garantiza su aprobación automática bajo la normativa de cada programa.'), 'scholarships.js missing ES approval disclaimer');
+  // Disclaimer: no afirmar aprobación sin verificarla
+  assert(html.includes('Each program administrator determines which expenses are eligible.'), 'scholarships/index.html missing eligibility disclaimer');
+  assert(js.includes('Cada administrador del programa determina qué gastos son elegibles.'), 'scholarships.js missing ES eligibility disclaimer');
 });
 
 // 6. CARD CTA BUTTONS TO PRESELECTION IN MATRICULA ACROSS 6 STATES

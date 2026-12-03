@@ -37,150 +37,54 @@ test('Wyoming index.html and scholarships/wyoming/index.html are 100% identical'
   assert.strictEqual(wyomingHtml, scholarshipsWyomingHtml, 'scholarships/wyoming/index.html must match wyoming/index.html');
 });
 
-// The 11 Odyssey offerings
-const EXPECTED_OFFERINGS = [
-  {
-    num: 1,
-    name: 'Monthly Virtual Academic Support Package - Grades 1-5 (Elementary)',
-    price: '$275',
-    grades: 'Grades 1-5',
-    ages: 'Ages 6-11',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  },
-  {
-    num: 2,
-    name: 'Monthly Virtual Academic Support Package - Grades 6-8 (Middle School)',
-    price: '$320',
-    grades: 'Grades 6-8',
-    ages: 'Ages 11-14',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  },
-  {
-    num: 3,
-    name: 'Monthly Virtual Academic Support Package - Grades 9-12 (High School)',
-    price: '$365',
-    grades: 'Grades 9-12',
-    ages: 'Ages 14-18',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  },
-  {
-    num: 4,
-    name: 'Initial Academic Assessment & Individualized Learning Plan (ILP) Setup',
-    price: '$295',
-    grades: 'Grades K-12',
-    ages: 'Ages 5-18',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'WY School Fees'
-  },
-  {
-    num: 5,
-    name: 'ABC Reading Online Classes - Grades K-1 (Ages 5-6) - Monthly',
-    price: '$1,110',
-    grades: 'Grades K-1',
-    ages: 'Ages 5-6',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  },
-  {
-    num: 6,
-    name: 'Elementary Life Skills, Character & Habits Workshop (1x/week) - Grades K-5',
-    price: '$120',
-    grades: 'Grades K-5',
-    ages: 'Ages 5-11',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Study Skills'
-  },
-  {
-    num: 7,
-    name: 'Middle School Leadership & Practical Life Skills Workshop (1x/week) - Grades 6-8',
-    price: '$120',
-    grades: 'Grades 6-8',
-    ages: 'Ages 11-14',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Study Skills'
-  },
-  {
-    num: 8,
-    name: 'High School Leadership, Ethics & Career Readiness Workshop (1x/week) - Grades 9-12',
-    price: '$120',
-    grades: 'Grades 9-12',
-    ages: 'Ages 14-18',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Study Skills'
-  },
-  {
-    num: 9,
-    name: 'Spanish Language & Literacy Live Classes (2x/week) - Monthly',
-    price: '$240',
-    grades: 'Grades K-12',
-    ages: 'Ages 5-18',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  },
-  {
-    num: 10,
-    name: 'Academic English & Literacy Live Classes (2x/week) - Monthly',
-    price: '$240',
-    grades: 'Grades K-12',
-    ages: 'Ages 5-18',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  },
-  {
-    num: 11,
-    name: 'Live Interactive Classes Bundle: Spanish, English & Life Skills - Monthly',
-    price: '$520',
-    grades: 'Grades K-12',
-    ages: 'Ages 5-18',
-    utahCat: 'Educational Classes',
-    wyomingCat: 'Online Classes'
-  }
+// Odyssey offerings under the Full Enrollment model
+const COMMON = [
+  { name: 'Full Enrollment K–12 – Elementary', price: '$275' },
+  { name: 'Full Enrollment K–12 – Middle School', price: '$320' },
+  { name: 'Full Enrollment K–12 – High School', price: '$365' },
+  { name: 'ABC Reading Online Classes - Grades K-1 (Ages 5-6) - Monthly', price: '$1,110' },
+  { name: 'Spanish Language & Literacy Live Classes (2x/week) - Monthly', price: '$240' },
+  { name: 'Academic English & Literacy Live Classes (2x/week) - Monthly', price: '$240' },
+  { name: 'Elementary Life Skills, Character & Habits Workshop (1x/week) - Grades K-5', price: '$120' },
+  { name: 'Middle School Leadership & Practical Life Skills Workshop (1x/week) - Grades 6-8', price: '$120' },
+  { name: 'High School Leadership, Ethics & Career Readiness Workshop (1x/week) - Grades 9-12', price: '$120' }
 ];
+const BUNDLE = { name: 'Live Interactive Classes Bundle: Spanish, English & Life Skills - Monthly', price: '$520' };
+const decode = (h) => h.replace(/&amp;/g, '&');
 
-// 2. All 11 offerings present in Utah
-test('All 11 Odyssey offerings correctly present in Utah index.html', () => {
-  for (const item of EXPECTED_OFFERINGS) {
-    assert(utahHtml.includes(item.name), `Utah page missing offering name: ${item.name}`);
-    assert(utahHtml.includes(item.price), `Utah page missing offering price: ${item.price} for ${item.name}`);
-    assert(utahHtml.includes(item.utahCat), `Utah page missing category "${item.utahCat}" for ${item.name}`);
+test('Utah offers Full Enrollment, standalone courses, Life Skills workshops and the $520 bundle', () => {
+  const html = decode(utahHtml);
+  for (const item of [...COMMON, BUNDLE]) {
+    assert(html.includes(item.name), `Utah page missing offering name: ${item.name}`);
+    assert(html.includes(item.price), `Utah page missing offering price: ${item.price} for ${item.name}`);
   }
 });
 
-// 3. All 11 offerings present in Wyoming
-test('All 11 Odyssey offerings correctly present in Wyoming index.html', () => {
-  for (const item of EXPECTED_OFFERINGS) {
-    assert(wyomingHtml.includes(item.name), `Wyoming page missing offering name: ${item.name}`);
-    assert(wyomingHtml.includes(item.price), `Wyoming page missing offering price: ${item.price} for ${item.name}`);
-    assert(wyomingHtml.includes(item.wyomingCat), `Wyoming page missing category "${item.wyomingCat}" for ${item.name}`);
+test('Wyoming offers the same catalog without the Utah-only $520 bundle', () => {
+  const html = decode(wyomingHtml);
+  for (const item of COMMON) {
+    assert(html.includes(item.name), `Wyoming page missing offering name: ${item.name}`);
+    assert(html.includes(item.price), `Wyoming page missing offering price: ${item.price} for ${item.name}`);
   }
+  assert(!html.includes('$520'), 'Wyoming must not offer the $520 Live Interactive Bundle (Utah Odyssey only)');
+  assert(!html.includes('service=bundle'), 'Wyoming must not link to the bundle service');
 });
 
-// 4. Pending notices check
-test('Pending approval notices in Utah and Wyoming (EN and ES)', () => {
-  const pendingEn = 'Payment using scholarship funds is subject to program requirements and offering approval.';
-  const pendingEs = 'El pago con fondos de la beca está sujeto a los requisitos del programa y a la aprobación de la oferta.';
-  const pillEn = 'Pending approval in Odyssey';
-  const pillEs = 'Pendiente de aprobación en Odyssey';
-
+test('Eligibility disclaimers present and no "pending approval" labels (EN and ES)', () => {
+  const disclaimerEn = 'Payment using scholarship funds is subject to program requirements and offering approval.';
   for (const [name, content] of [['Utah', utahHtml], ['Wyoming', wyomingHtml]]) {
-    assert(content.includes(pendingEn), `${name} missing pending EN disclaimer: "${pendingEn}"`);
-    assert(content.includes(pendingEs), `${name} missing pending ES disclaimer: "${pendingEs}"`);
-    assert(content.includes(pillEn), `${name} missing pending EN pill: "${pillEn}"`);
-    assert(content.includes(pillEs), `${name} missing pending ES pill: "${pillEs}"`);
+    assert(content.includes(disclaimerEn), `${name} missing EN disclaimer`);
+    assert(content.includes('Each program administrator determines which expenses are eligible.'), `${name} missing EN eligibility phrase`);
+    assert(content.includes('Cada administrador del programa determina qué gastos son elegibles.'), `${name} missing ES eligibility phrase`);
+    assert(!/pending formal approval/i.test(content) && !/pendientes? de aprobación/i.test(content), `${name} must not show pending-approval labels`);
   }
 });
 
-// 5. Mentor time standardization
-test('Mentor time standardized to 2 hrs/mo per student (about 30 min/week)', () => {
-  const mentorEn = 'Two hours per month of mentor time per student (about 30 minutes per week)';
-  const mentorEs = 'Dos horas al mes de tiempo de mentoría por estudiante (aproximadamente 30 minutos a la semana)';
-
+test('Full Enrollment mentor, live English class and records are described (EN and ES)', () => {
   for (const [name, content] of [['Utah', utahHtml], ['Wyoming', wyomingHtml]]) {
-    assert(content.includes(mentorEn), `${name} missing standardized mentor time in EN`);
-    assert(content.includes(mentorEs), `${name} missing standardized mentor time in ES`);
+    assert(content.includes('1:1 academic mentor') && content.includes('Mentor académico 1:1'), `${name} missing 1:1 mentor`);
+    assert(content.includes('Live weekly English (ELA) classes') && content.includes('Clases semanales en vivo de inglés (ELA)'), `${name} missing weekly ELA classes`);
+    assert(content.includes('MSA-CESS FL175'), `${name} missing MSA-CESS FL175`);
   }
 });
 

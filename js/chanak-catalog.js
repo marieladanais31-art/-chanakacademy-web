@@ -90,7 +90,7 @@ window.CHANAK_CATALOG = {
       "billingLabelEs": "Trimestral por adelantado (3 meses + $295 inicial)",
       "url": "/arizona/",
       "sisProgramId": "arizona-esa",
-      "approvedServiceName": "K–12 Academic Support & Educational Services"
+      "approvedServiceName": "Full Enrollment K–12"
     },
     {
       "code": "AL",
@@ -102,7 +102,7 @@ window.CHANAK_CATALOG = {
       "billingLabelEs": "Trimestral por adelantado (ajustado al tope anual de $2,000 por estudiante)",
       "url": "/alabama/",
       "sisProgramId": "alabama-homeschool",
-      "approvedServiceName": "Education Service Provider (ESP) · Virtual Academic Support"
+      "approvedServiceName": "Full Enrollment K–12 · Education Service Provider (ESP)"
     },
     {
       "code": "SC",
@@ -114,7 +114,7 @@ window.CHANAK_CATALOG = {
       "billingLabelEs": "Trimestral por adelantado (3 meses + $295 inicial)",
       "url": "/south-carolina/",
       "sisProgramId": "south-carolina-estf",
-      "approvedServiceName": "K–12 Academic Support & Educational Services"
+      "approvedServiceName": "Full Enrollment K–12"
     },
     {
       "code": "NH",
@@ -126,7 +126,7 @@ window.CHANAK_CATALOG = {
       "billingLabelEs": "Trimestral por adelantado (3 meses + $295 inicial)",
       "url": "/new-hampshire/",
       "sisProgramId": "new-hampshire-efa",
-      "approvedServiceName": "K–12 Academic Support & Educational Services"
+      "approvedServiceName": "Full Enrollment K–12"
     },
     {
       "code": "UT",
@@ -138,7 +138,7 @@ window.CHANAK_CATALOG = {
       "billingLabelEs": "Mensual (a mes vencido / servicio prestado)",
       "url": "/utah/",
       "sisProgramId": "utah-fits-all",
-      "approvedServiceName": "Monthly Virtual Academic Support Package & Initial Academic Assessment & ILP Setup"
+      "approvedServiceName": "Full Enrollment K–12 + Initial Assessment & Academic Setup"
     },
     {
       "code": "WY",
@@ -150,7 +150,7 @@ window.CHANAK_CATALOG = {
       "billingLabelEs": "Mensual (a mes vencido / servicio prestado)",
       "url": "/wyoming/",
       "sisProgramId": "wyoming-esa",
-      "approvedServiceName": "Monthly Virtual Academic Support Package & Initial Academic Assessment & ILP Setup"
+      "approvedServiceName": "Full Enrollment K–12 + Initial Assessment & Academic Setup"
     }
   ]
 };

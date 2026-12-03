@@ -372,7 +372,7 @@
       footer_msa: "Acreditada por MSA-CESS",
       footer_states: "Estados y Plataformas",
       footer_contact: "Sede y Contacto",
-      footer_legal: "Chanak TrainUp Education, Inc. (d/b/a Chanak International Academy), organización sin fines de lucro 501(c)(3), FLDOE #134620, Acreditada por MSA-CESS (FL175). El uso de becas estatales está sujeto a la elegibilidad del estudiante y a las normas de cada programa estatal. Todos los derechos reservados &copy; 2026–2027.",
+      footer_legal: "Chanak TrainUp Education, Inc. (d/b/a Chanak International Academy), organización sin fines de lucro 501(c)(3), FLDOE #134620, Acreditada por MSA-CESS (FL175). El uso de fondos estatales está sujeto a la elegibilidad del estudiante y a las normas de cada programa estatal. Todos los derechos reservados &copy; 2026–2027.",
       lbl_parent: "Nombre completo del padre, madre o tutor *",
       ph_parent: "Ej. María Pérez",
       lbl_email: "Correo electrónico *",

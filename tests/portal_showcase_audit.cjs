@@ -85,7 +85,8 @@ for (const relPage of PAGES) {
   if (!html.includes('portal-family.webp')) checks.push('Missing portal-family.webp reference');
   if (!html.includes('portal-student.webp')) checks.push('Missing portal-student.webp reference');
   if (!html.includes('portal-family-records.webp')) checks.push('Missing portal-family-records.webp reference');
-  if (!html.includes('portal-character-lifeskills.webp')) checks.push('Missing portal-character-lifeskills.webp reference');
+  // The Life Skills portal screenshot is no longer required on state pages: under Full Enrollment,
+  // standalone Life Skills workshops are only offered through Odyssey (UT, WY) and the asset still exists on disk.
 
   // 5. Disclaimer presence
   const hasDisclaimer = html.includes('Features and access vary by enrolled program') ||
