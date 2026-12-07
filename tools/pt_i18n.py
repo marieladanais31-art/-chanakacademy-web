@@ -32,7 +32,7 @@ PT = {
  'dd_l3': 'Inglês acadêmico, Life Skills e mentoria semanal',
  'dd_price': 'Compatível com a escola dele: <b>itinerários de 4, 3 e 2 anos e intensivo</b>', 'dd_cta': 'Conhecer o Dual Diploma →',
  'ms_who': 'Modalidade em comunidade', 'ms_h3': 'Microschool & Academic Partnerships',
- 'ms_p': 'Uma parceria com comunidades que já existem: igrejas, cooperativas e educadores que reúnem 10 famílias ou mais, nos Estados Unidos e em outros países. As famílias individuais entram pelo Homeschool ou pelo Dual Diploma.',
+ 'ms_p': 'Uma parceria com comunidades que já existem: igrejas, cooperativas e educadores que reúnem 10 famílias ou mais, nos Estados Unidos e em outros países.',
  'ms_l1': 'Plano de estudos americano credenciado pela MSA-CESS, fornecido pela Chanak',
  'ms_l2': 'Equipe qualificada conforme o seu país e certificada pela Chanak',
  'ms_l3': 'Instalações que cumprem a norma local; sua comunidade mantém a identidade',

@@ -131,10 +131,10 @@ T = {
     ),
  'ms_h3': dict(es='Microschool & Academic Partnerships', en='Microschool & Academic Partnerships', ca='Microschool & Academic Partnerships', fr='Microschool & Academic Partnerships'),
  'ms_p': dict(
-    es='Una alianza con comunidades que ya existen: iglesias, cooperativas y educadores que reúnen a 10 familias o más, en Estados Unidos y en otros países. Las familias individuales entran por Homeschool o Dual Diploma.',
-    en='A partnership with communities that already exist: churches, co-ops and educators who gather 10 or more families, in the United States and in other countries. Individual families join through Homeschool or Dual Diploma.',
-    ca='Una aliança amb comunitats que ja existeixen: esglésies, cooperatives i educadors que reuneixen 10 famílies o més, als Estats Units i en altres països. Les famílies individuals entren per Homeschool o Dual Diploma.',
-    fr='Un partenariat avec des communautés qui existent déjà : églises, coopératives et éducateurs qui réunissent 10 familles ou plus, aux États-Unis et dans d’autres pays. Les familles individuelles passent par Homeschool ou Dual Diploma.',
+    es='Una alianza con comunidades que ya existen: iglesias, cooperativas y educadores que reúnen a 10 familias o más, en Estados Unidos y en otros países.',
+    en='A partnership with communities that already exist: churches, co-ops and educators who gather 10 or more families, in the United States and in other countries.',
+    ca='Una aliança amb comunitats que ja existeixen: esglésies, cooperatives i educadors que reuneixen 10 famílies o més, als Estats Units i en altres països.',
+    fr='Un partenariat avec des communautés qui existent déjà : églises, coopératives et éducateurs qui réunissent 10 familles ou plus, aux États-Unis et dans d’autres pays.',
     ),
  'ms_l1': dict(
     es='Plan de estudios americano K–12, aportado por Chanak',
