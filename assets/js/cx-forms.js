@@ -37,6 +37,11 @@
         var ok = f.parentNode.querySelector('template.cx-ok-t');
         var box = document.createElement('div'); box.className = 'cx-ok';
         if (ok) box.appendChild(ok.content.cloneNode(true)); else box.textContent = 'OK';
+        var dossier = box.querySelector('[data-cx-project-dossier]');
+        if (dossier && /^https:\/\/www\.chanakacademy\.org\/assets\/dossiers\/chanak-(?:microschools-(?:espana|united-states|es)|alianzas-panama)\.pdf$/.test(j.dossier || '')) {
+          dossier.href = j.dossier;
+          dossier.hidden = false;
+        }
         var reference = box.querySelector('[data-cx-folio]');
         if (reference) reference.textContent = j.folio || '';
         var emailHelp = box.querySelector('[data-cx-email-help]');

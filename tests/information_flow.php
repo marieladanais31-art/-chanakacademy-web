@@ -15,6 +15,12 @@ $cases=[
  [['necesidad'=>'offcampus','pais'=>'Estats Units'],'offcampus','US','es','off-campus-us-es'],
  [['necesidad'=>'dual','country_code'=>'ZZ'],'dual','ZZ','es','dual-diploma-global-es'],
  [['programa_interes'=>'Florida PEP (Step Up · EMA)','pais'=>'Estados Unidos'],'florida_pep_ema','US','es','florida-heip-es'],
+ [['necesidad'=>'microschool','pais'=>'ES','language'=>'es'],'microschool','ES','es','chanak-microschools-espana'],
+ [['necesidad'=>'microschool','pais'=>'Panamá, Panamá Oeste','language'=>'es'],'microschool','PA','es','chanak-alianzas-panama'],
+ [['producto'=>'microschool','pais'=>'EE. UU. (Florida)','language'=>'es'],'microschool','US','es','chanak-microschools-united-states'],
+ [['producto'=>'microschool','pais'=>'US','language'=>'en'],'microschool','US','en','chanak-microschools-united-states'],
+ [['producto'=>'microschool','pais'=>'GLOBAL','language'=>'es'],'microschool','GLOBAL','es','chanak-microschools-es'],
+ [['producto'=>'microschool','pais'=>'Panama City, FL','language'=>'es'],'microschool','PANAMA CITY, FL','es','chanak-microschools-es'],
 ];
 foreach($cases as [$data,$route,$country,$lang,$file]){
  $actual=chanak_resolve_route($data,'https://www.chanakacademy.org/');
@@ -35,7 +41,7 @@ foreach($cases as [$data,$route,$country,$lang,$file]){
  check($p['fees']==='' && $p['complete']==='','no extra dossiers '.$file);
  $expectedRecipients = in_array($actual, ['alabama_choose', 'florida_pep_ema', 'classwallet', 'esa'], true)
    ? ['scholarships@chanakacademy.org']
-   : ($actual === 'dual' ? ['dualdiploma@chanakacademy.org'] : ['offcampus@chanakacademy.org']);
+   : match ($actual) { 'dual' => ['dualdiploma@chanakacademy.org'], 'microschool' => ['administration@chanakacademy.org'], default => ['offcampus@chanakacademy.org'] };
  check(chanak_route_recipients($actual)===$expectedRecipients,'single internal recipient '.$file);
 }
 check(chanak_resolve_route(['pais'=>'Panama'],'')==='general','country never implies Dual Diploma');

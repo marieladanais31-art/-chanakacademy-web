@@ -55,7 +55,7 @@ function chanak_route_recipients(string $route): array {
 }
 function chanak_information_pack(string $route, array $data, string $referer, string $site): ?array {
     $catalog=json_decode((string)file_get_contents(__DIR__.'/../assets/dossiers/catalog.json'),true);
-    $entry=$catalog['routes'][$route] ?? null;
+    $entry=$catalog['routes'][$route === 'microschool' ? 'microschools' : $route] ?? null;
     if (!$entry) return null;
     $raw=(string)($data['language'] ?? $data['lang'] ?? $data['lang_pref'] ?? $data['preferred_language'] ?? $data['idioma_preferido'] ?? '');
     if (strpos(chanak_normalize($raw), 'en') === 0) {
@@ -69,11 +69,22 @@ function chanak_information_pack(string $route, array $data, string $referer, st
     $country=strtoupper(trim($rawCountry));
     $aliases=['espana'=>'ES','spain'=>'ES','espanya'=>'ES','espagne'=>'ES','mexico'=>'MX','panama'=>'PA','colombia'=>'CO','estados unidos'=>'US','united states'=>'US','usa'=>'US','etats-unis'=>'US','estats units'=>'US'];
     $country=$aliases[chanak_normalize($rawCountry)] ?? $country;
+    if ($route === 'microschool' || $route === 'microschools') {
+        // Accept the new country selector as well as previous free-text country fields.
+        $projectCountry = chanak_normalize($rawCountry);
+        if (preg_match('~^(espana|spain|espanya|espagne|es)(?:$|\s*[,(/;–-])~u', $projectCountry)) {
+            $country = 'ES';
+        } elseif (preg_match('~^(panama|pa)(?:$|\s*[,(/;–-])~u', $projectCountry)) {
+            $country = 'PA';
+        } elseif (preg_match('~^(estados unidos|united states(?: of america)?|usa|u\.s\.a\.|u\.s\.|ee\.\s*uu\.?|etats-unis|estats units|us)(?:$|\s*[,(/;–-])~u', $projectCountry)) {
+            $country = 'US';
+        }
+    }
     if (in_array($route,['florida_pep_ema','alabama_choose','classwallet'],true)) $country='US';
     $country=isset($entry['countries'][$country]) ? $country : ($country ?: 'GLOBAL');
     $path=$entry['single'][$language] ?? $entry['countries'][$country][$language] ?? $entry['countries']['GLOBAL'][$language] ?? null;
     if (!$path) return null;
     $url=preg_match('~^https://~i',(string)$path) ? (string)$path : rtrim($site,'/').$path;
-    // Exactly one family dossier. Compatibility keys carry no extra documents.
+    // Select one dossier. Compatibility keys carry no extra documents.
     return ['language'=>$language,'country'=>$country,'dossier'=>$url,'initial'=>$url,'fees'=>'','complete'=>''];
 }

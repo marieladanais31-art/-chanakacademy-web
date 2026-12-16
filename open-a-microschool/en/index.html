@@ -975,7 +975,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <label class="cx-check"><input type="checkbox" name="consentimiento" required><span>I accept the <a href="/privacidad/en/">privacy policy</a> and agree to be contacted by Chanak about this request.</span></label>
 <button class="cx-btn cx-btn-t" type="submit">Get the kit →</button><p class="cx-err" role="alert" hidden></p></form>
 <template class="cx-ok-t"><h3>Thank you. Here is your kit</h3><p>We will also write to offer you a partnership conversation.</p><p><a class="cx-btn cx-btn-n" href="/en/microschools/budget/">Budget calculator →</a></p><p><a class="cx-btn cx-btn-o" href="/en/microschools/7-mistakes/">7 mistakes when opening a Microschool →</a></p><p><a href="/assets/descargas/Calculadora-Presupuesto-Microschool-Chanak-ES.xlsx" download>Spreadsheet (Excel, in Spanish)</a></p></template></div>
-</div></section></div><!-- /cx:kit --><script defer src="/assets/js/cx-forms.js?v=20261202"></script>
+</div></section></div><!-- /cx:kit --><script defer src="/assets/js/cx-forms.js?v=20261216d"></script>
 <section class="content-sec bg-white" id="recursos">
       <div class="wrap">
         <div class="sec-header">
@@ -1036,9 +1036,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
             <strong>Institutional Transparency:</strong> Financial and operational conditions are provided in the partnership dossier following the call. We customize terms based on cohort size, facility scope, and regional regulatory frameworks.
           </div>
 
-          <form class="ajax-microschool-form" method="POST" action="/enviar-formulario.php">
+          <form data-cx-form data-lang="en" data-sending="Sending…" data-err="We could not confirm submission. Your information is still on this page. Contact administration@chanakacademy.org if the problem continues." method="POST" action="/enviar-formulario.php">
             <input type="hidden" name="producto" value="microschool">
             <input type="hidden" name="origen" value="open_microschool_partner_en">
+            <input type="hidden" name="language" value="en">
             <input type="hidden" id="field-test-summary" name="test_summary" value="Pending test">
 
             <div class="form-row">
@@ -1084,8 +1085,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
             <div class="form-row">
               <div class="form-group">
-                <label for="p-pais">Country and State / Province *</label>
-                <input type="text" id="p-pais" name="pais" class="form-control" required placeholder="e.g. U.S. (Florida), Spain (Valencia), Mexico...">
+                <label for="p-pais">Project country *</label>
+                <select id="p-pais" name="pais" class="form-control" required><option value="">Choose a country</option><option value="US">United States</option><option value="ES">Spain</option><option value="PA">Panama</option><option value="GLOBAL">Other country</option></select>
               </div>
               <div class="form-group">
                 <label for="p-ciudad">City or Metropolitan Area *</label>
@@ -1093,6 +1094,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
               </div>
             </div>
 
+            <div class="form-group">
+              <label for="p-region">State, province or region *</label>
+              <input id="p-region" name="region_proyecto" class="form-control" required placeholder="e.g. Florida. If you selected Other country, include the country name.">
+            </div>
             <div class="form-group">
               <label for="p-alumnos">Projected Student Capacity / Interested Families</label>
               <input type="text" id="p-alumnos" name="capacidad_estimada" class="form-control" placeholder="e.g. 6–10 learners in initial cohort">
@@ -1111,13 +1116,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
             <div style="margin-top: 26px; text-align: center;">
               <button type="submit" class="btn btn-teal" style="width: 100%; padding: 14px 28px; font-size: 1.05rem;">Request Partner Dossier & Discovery Call →</button>
             </div>
+            <p class="cx-err" role="alert" hidden></p>
           </form>
-
-          <div class="form-success" role="alert">
-            <h3>Institutional Inquiry Submitted!</h3>
-            <p>Thank you for your organization's interest in partnering with Chanak Microschools. Our partnerships director will review your materials and reach out to schedule an introductory call and share the comprehensive dossier.</p>
-            <a href="/?lang=en" class="btn btn-teal" style="margin-top: 14px;">Return to Homepage</a>
-          </div>
+          <template class="cx-ok-t">
+            <h3>Project received</h3>
+            <p>Our partnerships team will review your project and contact you to arrange a first conversation.</p>
+            <p><a data-cx-project-dossier hidden download>Download the country dossier (PDF)</a></p>
+          </template>
         </div>
       </div>
     </section>
@@ -1144,5 +1149,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     </div>
   </footer>
 
+<script>
+    (() => {
+      const field = document.getElementById('p-pais');
+      const country = new URLSearchParams(location.search).get('pais');
+      if (field && !field.value && ['ES', 'PA', 'US'].includes(country)) field.value = country;
+    })();
+  </script>
 </body>
 </html>
