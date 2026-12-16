@@ -725,7 +725,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
           <h1 class="hero-title">Abre una microescuela cristiana <em>en tu comunidad</em></h1>
           <p class="hero-lead">Tú diriges las clases en grupos pequeños. Chanak aporta currículo estadounidense K–12, plataforma académica y formación para tu equipo. Cuéntanos tu proyecto y revisaremos contigo los requisitos, el presupuesto y los pasos para abrir.</p>
           <div class="hero-ctas">
-            <a href="#registro-grupo" class="btn btn-gold">Solicitar evaluación de mi proyecto</a>
+            <a href="/open-a-microschool/?lang=es#partner-form" class="btn btn-gold">Solicitar evaluación de mi proyecto</a>
             <a href="#rutas-microschool" class="btn btn-outline-white">Ver modalidades</a>
             <a href="/open-a-microschool/?lang=es#sede-espana" class="btn btn-outline-white">Abrir en España</a>
           </div>
@@ -748,12 +748,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <article class="card">
         <h3 class="card-title">Dirijo un colegio y quiero ofrecer Dual Diploma</h3>
         <p class="card-desc">Si tu colegio ya está autorizado, puedes explorar un convenio académico con Chanak. El alumnado sigue escolarizado en su colegio y cursa el programa estadounidense en paralelo, según los requisitos de admisión y graduación.</p>
-        <a class="btn btn-teal" href="/alianzas/">Ver alianzas con colegios</a>
+        <a class="btn btn-teal" href="/open-a-microschool/?lang=es&amp;ruta=colegio#partner-form">Consultar una alianza con mi colegio</a>
       </article>
       <article class="card">
         <h3 class="card-title">Quiero desarrollar un proyecto fuera de España</h3>
         <p class="card-desc">Revisamos si el proyecto encaja como sede de Chanak, alianza académica o apoyo presencial complementario según la normativa del lugar y las funciones del operador.</p>
-        <a class="btn btn-teal" href="#registro-grupo">Evaluar un proyecto internacional</a>
+        <a class="btn btn-teal" href="/open-a-microschool/?lang=es&amp;ruta=internacional#partner-form">Evaluar un proyecto internacional</a>
       </article>
     </div>
     <p>¿Buscas información para tu hijo? Consulta <a href="/dual-diploma/">Dual Diploma</a> si ya estudia en un colegio, o revisa las <a href="/off-campus/">opciones de Chanak a distancia</a>, según las normas de escolarización que correspondan.</p>
@@ -877,7 +877,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <p class="sec-lead">Una vez revisado el proyecto, la propuesta distingue la incorporación y los servicios de Chanak, los gastos de operación de la sede y los costos de autorizaciones o revisión externa cuando correspondan.</p>
     </div>
     <div class="hero-ctas">
-      <a class="btn btn-teal" href="#registro-grupo">Solicitar evaluación de mi proyecto</a>
+      <a class="btn btn-teal" href="/open-a-microschool/?lang=es#partner-form">Solicitar evaluación de mi proyecto</a>
       <a class="btn btn-teal" href="/microschools/presupuesto/">Estimar el presupuesto de la sede</a>
     </div>
   </div>
@@ -990,126 +990,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </div></section></div><!-- /cx:fundadores --><!-- cx:herramientas --><div class="cx"><section class="cx-sec" id="herramientas"><div class="cx-wrap">
 <div class="cx-center"><h2>Herramientas para fundadores</h2></div><div class="cx-grid cx-g3"><a class="cx-card" href="/microschools/presupuesto/" style="text-decoration:none"><h3>Calculadora de presupuesto →</h3><p>Inversión inicial, gasto mensual, punto de equilibrio y previo normativo de tu país.</p></a><a class="cx-card" href="/microschools/7-errores/" style="text-decoration:none"><h3>7 errores al abrir una Microschool →</h3><p>Una guía breve para evitarlos desde el primer día.</p></a><a class="cx-card" href="/open-a-microschool/?lang=es" style="text-decoration:none"><h3>Abre una Microschool →</h3><p>El camino del socio, los requisitos y la solicitud como Entidad Colaboradora.</p></a><a class="cx-card" href="/unete/mentores/" style="text-decoration:none"><h3>Mentores y colaboradores →</h3><p>¿Quieres acompañar estudiantes sin abrir una sede? Conoce cómo colaborar.</p></a></div></div></section></div><!-- /cx:herramientas -->
 <section class="content-sec bg-white" id="registro-grupo">
-      <div class="wrap">
-        <div class="sec-header">
-          <span class="sec-badge">GRUPOS Y COMUNIDADES</span>
-          <h2 class="sec-title">Cuéntanos sobre tu proyecto</h2>
-          <p class="sec-lead">Indica dónde quieres abrir, cuántas familias están interesadas y si ya tienes un espacio. El equipo de alianzas revisará tu proyecto y te contactará para coordinar la evaluación inicial.</p>
-        </div>
-
-        <div class="form-container">
-          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;margin-bottom:24px;font-size:0.9rem;color:#1e40af;">
-            <strong>Aviso para familias individuales:</strong> Si buscas matrícula directa individual para tu familia, explora <a href="/off-campus/" style="color:#1d4ed8;font-weight:700;text-decoration:underline;">Homeschool guiado</a> o <a href="/dual-diploma/" style="color:#1d4ed8;font-weight:700;text-decoration:underline;">Dual Diploma</a>.
-          </div>
-
-          <form class="ajax-microschool-form" method="POST" action="/enviar-formulario.php">
-            <input type="hidden" name="producto" value="microschool">
-            <input type="hidden" name="origen" value="microschools_group_registration">
-            
-            <div class="form-row">
-              <div class="form-group">
-                <label for="field-org">Nombre de la organización o comunidad *</label>
-                <input type="text" id="field-org" name="organizacion" class="form-control" required placeholder="Colegio, iglesia, asociación o grupo familiar">
-              </div>
-              <div class="form-group">
-                <label for="field-nombre">Persona de contacto *</label>
-                <input type="text" id="field-nombre" name="nombre" class="form-control" required placeholder="Nombre y apellidos" autocomplete="name">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="field-email">Correo electrónico *</label>
-                <input type="email" id="field-email" name="email" class="form-control" required placeholder="correo@ejemplo.com" autocomplete="email">
-              </div>
-              <div class="form-group">
-                <label for="field-telefono">Teléfono / WhatsApp (opcional)</label>
-                <input type="tel" id="field-telefono" name="telefono" class="form-control" placeholder="+1 o +34 ..." autocomplete="tel">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="field-pais">País y Estado / Región *</label>
-                <input type="text" id="field-pais" name="pais" class="form-control" required placeholder="Ej. EE. UU. (Florida), España (Valencia)...">
-              </div>
-              <div class="form-group">
-                <label for="field-ciudad">Ciudad o Municipio *</label>
-                <input type="text" id="field-ciudad" name="ciudad" class="form-control" required placeholder="Ej. Miami, Orlando, Madrid, Monterrey...">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="field-familias">Número aproximado de familias *</label>
-                <select id="field-familias" name="num_familias" class="form-control" required>
-                  <option value="">Selecciona una opción...</option>
-                  <option value="Menos de 10">Menos de 10 familias</option>
-                  <option value="10-25">10 a 25 familias</option>
-                  <option value="26-50">26 a 50 familias</option>
-                  <option value="Más de 50">Más de 50 familias</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="field-espacio">¿Disponen de espacio físico? *</label>
-                <select id="field-espacio" name="espacio_fisico" class="form-control" required>
-                  <option value="">Selecciona una opción...</option>
-                  <option value="Sí, disponemos de espacio propio o alquilado">Sí, disponemos de espacio adecuado</option>
-                  <option value="En proceso de búsqueda o adecuación">En proceso de búsqueda o adecuación</option>
-                  <option value="No, necesitamos orientación">No, necesitamos orientación</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Niveles educativos de interés *</label>
-              <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;">
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.92rem;font-weight:600;cursor:pointer;">
-                  <input type="checkbox" name="niveles[]" value="K-5 Primaria"> K–5 Primaria
-                </label>
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.92rem;font-weight:600;cursor:pointer;">
-                  <input type="checkbox" name="niveles[]" value="6-8 Middle School"> 6–8 Middle School
-                </label>
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.92rem;font-weight:600;cursor:pointer;">
-                  <input type="checkbox" name="niveles[]" value="9-12 High School"> 9–12 High School (Diploma)
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="field-programa">Programa de interés (opcional)</label>
-              <select id="field-programa" name="programa_interes" class="form-control">
-                <option value="">Selecciona una opción...</option>
-                <option value="Homeschool con apoyo presencial">Apoyo presencial complementario fuera de España</option>
-                <option value="Plan Completo con diploma Chanak">Plan Completo con diploma Chanak</option>
-                <option value="Alianza institucional completa">Alianza institucional completa para organización</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="field-mensaje">Detalles sobre tu comunidad o preguntas</label>
-              <textarea id="field-mensaje" name="mensaje" rows="3" class="form-control" placeholder="Cuéntanos sobre tu grupo, perfil de familias, objetivos o calendario previsto..."></textarea>
-            </div>
-
-            <div class="form-check">
-              <input type="checkbox" id="field-privacidad" name="privacidad" required>
-              <label for="field-privacidad">He leído y acepto la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a>. La información será tratada exclusivamente para coordinar la iniciativa de microschool.</label>
-            </div>
-
-            <div style="margin-top: 26px; text-align: center;">
-    <div class="form-group"><label style="font-size:0.9rem;font-weight:400"><input type="checkbox" name="newsletter" value="si"> Deseo recibir noticias y propuestas educativas de Chanak por email (opcional).</label></div>
-                    <button type="submit" class="btn btn-teal" style="width: 100%; padding: 14px 28px; font-size: 1.05rem;">Enviar mi proyecto</button>
-            </div>
-          </form>
-
-          <div class="form-success" role="alert">
-            <h3>Hemos recibido tu proyecto</h3>
-            <p>Hemos recibido la información de tu comunidad. Nuestro equipo de desarrollo de alianzas se pondrá en contacto para evaluar los detalles del grupo y orientarte en los siguientes pasos.</p>
-            <a href="/" class="btn btn-teal" style="margin-top: 14px;">Volver a la portada</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="wrap">
+    <div class="sec-header">
+      <h2 class="sec-title">Solicita una evaluación de tu proyecto</h2>
+      <p class="sec-lead">Deja tus datos de contacto y cuéntanos qué modalidad, localidad y grados tienes en mente, cuántas familias están interesadas y en qué etapa está el local. Revisaremos tu solicitud para preparar la primera conversación.</p>
+      <a class="btn btn-teal" href="/open-a-microschool/?lang=es#partner-form">Completar solicitud</a>
+      <a class="btn btn-teal" href="/assets/dossiers/chanak-microschools-es.pdf" download>Descargar brochure de Chanak (PDF)</a>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- Footer -->
