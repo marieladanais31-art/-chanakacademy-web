@@ -241,9 +241,21 @@
         "footnote": "Mensualidad única para todos los niveles. Material y currículo no incluidos; cada familia elige y adquiere el suyo (coste orientativo $1.800.000-2.050.000 COP/año, equivalente al de España)."
       },
       "dual_diploma": {
-        "status": "on_request",
+        "status": "published",
         "title": "Chanak Dual Diploma",
-        "routes": []
+        "assessmentFee": "COP 175.259",
+        "assessmentLabel": "Diagnóstico y auditoría de créditos",
+        "enrollmentFee": "COP 876.295",
+        "installments": "10 mensualidades",
+        "routes": [
+          {
+            "key": "from",
+            "title": "Según grado de entrada",
+            "level": "9.º a 12.º",
+            "monthly": "COP 490.725"
+          }
+        ],
+        "footnote": "Equivalentes referenciales a US$140/mes (desde), US$250 de matrícula y US$50 de evaluación. TRM del 16/12/2026: COP 3.505,18 por US$1. Admisiones confirma la cotización antes del pago."
       }
     },
     "US": {
