@@ -1042,7 +1042,14 @@ if ($esMatricula) {
     $reply = $isEn ? ($AUTOREPLY['florida_pep_ema_en'] ?? $AUTOREPLY['florida_pep_ema']) : $AUTOREPLY['florida_pep_ema'];
 } else {
     $reply = ($isEn && isset($AUTOREPLY[$autoreplyKey . '_en'])) ? $AUTOREPLY[$autoreplyKey . '_en'] : ($AUTOREPLY[$autoreplyKey] ?? $AUTOREPLY['general']);
-    if ($commercialRegion === '' && $pack && !in_array($route, ['offcampus', 'dual'], true)) {
+    if ($route === 'microschool' && $pack) {
+        $reply = [
+            'subject' => $isEn ? 'Your Chanak partnership dossier' : 'Tu dossier de alianzas Chanak',
+            'body' => $isEn
+                ? "Hello {nombre},\n\nThank you for sharing your project. Download the PDF for the country where you plan to operate: {dossier}\n\nOur team will review your project and contact you to discuss the next steps. You can reply to this email with questions.\n\nChanak International Academy"
+                : "Hola {nombre},\n\nGracias por compartir tu proyecto. Descarga el PDF correspondiente al país donde quieres operar: {dossier}\n\nNuestro equipo revisará tu solicitud y te contactará para conversar sobre los siguientes pasos. Puedes responder a este correo si tienes preguntas.\n\nChanak International Academy",
+        ];
+    } elseif ($commercialRegion === '' && $pack && !in_array($route, ['offcampus', 'dual'], true)) {
         $en = $isEn;
         $subject = $en ? 'Your program dossier' : 'Tu dossier del programa';
         $reply = [

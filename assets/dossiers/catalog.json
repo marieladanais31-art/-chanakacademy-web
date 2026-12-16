@@ -110,9 +110,23 @@
       }
     },
     "microschools": {
-      "single": {
-        "es": "https://drive.google.com/file/d/1EshUW3IJgsS7tFTzvwpmn4P7uZA8e8lB/view",
-        "en": "https://drive.google.com/file/d/1u_hu7FKGZKHBNbENRLSN0GsU3pfz17Xd/view"
+      "countries": {
+        "ES": {
+          "es": "/assets/dossiers/chanak-microschools-espana.pdf",
+          "en": "/assets/dossiers/chanak-microschools-espana.pdf"
+        },
+        "PA": {
+          "es": "/assets/dossiers/chanak-alianzas-panama.pdf",
+          "en": "/assets/dossiers/chanak-alianzas-panama.pdf"
+        },
+        "US": {
+          "es": "/assets/dossiers/chanak-microschools-united-states.pdf",
+          "en": "/assets/dossiers/chanak-microschools-united-states.pdf"
+        },
+        "GLOBAL": {
+          "es": "/assets/dossiers/chanak-microschools-es.pdf",
+          "en": "https://drive.google.com/file/d/1u_hu7FKGZKHBNbENRLSN0GsU3pfz17Xd/view"
+        }
       }
     }
   },
