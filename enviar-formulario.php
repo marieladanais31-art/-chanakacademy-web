@@ -221,6 +221,9 @@ $AUTOREPLY = [
             . "Gracias por tu interés en el Programa de Embajadores de Chanak International Academy.\n\n"
             . "Revisamos cada solicitud y te responderemos por correo con la decisión. En este paso no pedimos datos bancarios ni documentos de identidad.\n\n"
             . "Recuerda: las personas o familias que reciben fondos de un programa estatal de educación no pueden participar en el programa.\n\n"
+            . "Carpeta general del programa: {ambassador_kit}\n"
+            . "Si Google Drive te pide acceso, solicítalo con tu correo. También puedes consultar los dossiers públicos: {site}/dossiers/\n"
+            . "Si aprobamos tu solicitud y se firma el acuerdo, te enviaremos tu código y tus enlaces personales de matrícula.\n\n"
             . "Más información: {landing}\n\n"
             . "Un saludo,\nEquipo Chanak International Academy\n\n"
             . "Chanak International Academy · Escuela privada registrada en Florida (FLDOE #134620) · Acreditada por MSA-CESS.",
@@ -231,6 +234,9 @@ $AUTOREPLY = [
             . "Thank you for your interest in the Chanak International Academy Ambassador Program.\n\n"
             . "We review every application and will reply by email with our decision. At this step we do not ask for bank details or identity documents.\n\n"
             . "Please remember: people or families who receive funds from a state education program cannot participate in the program.\n\n"
+            . "Ambassador program folder: {ambassador_kit}\n"
+            . "If Google Drive asks for access, request it using your email address. Public brochures are also available: {site}/dossiers/\n"
+            . "Once your application is approved and your agreement is signed, we will send your referral code and personal enrollment links.\n\n"
             . "More information: {site}/en/join/ambassadors/\n\n"
             . "Kind regards,\nChanak International Academy\n\n"
             . "Chanak International Academy · Private school registered in Florida (FLDOE #134620) · Accredited by MSA-CESS.",
@@ -1025,6 +1031,7 @@ $replyBody = strtr($reply['body'], [
     '{servicio}'         => $matServicio,
     '{landing}'          => $landing,
     '{dossier}'          => $dossier,
+    '{ambassador_kit}'   => 'https://drive.google.com/drive/folders/1Ijq3oEiscEhb-kyrvER2D5Kn91R3bRHt',
     '{dossier_offcampus}' => $dossierLinks['offcampus'],
     '{dossier_dual}'     => $dossierLinks['dual'],
     '{site}'             => $CONFIG['site_url'],
