@@ -8,4 +8,4 @@ _private/leads.csv
 _private/mail-errors.log
 _private/brevo-key.php
 scratch/
-
+/_private/ambassador-signatures.jsonl

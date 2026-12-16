@@ -221,6 +221,7 @@ $AUTOREPLY = [
             . "Gracias por tu interés en el Programa de Embajadores de Chanak International Academy.\n\n"
             . "Revisamos cada solicitud y te responderemos por correo con la decisión. En este paso no pedimos datos bancarios ni documentos de identidad.\n\n"
             . "Recuerda: las personas o familias que reciben fondos de un programa estatal de educación no pueden participar en el programa.\n\n"
+            . "{ambassador_receipt}Materiales del programa: {site}/unete/embajadores/#materiales\n"
             . "Carpeta general del programa: {ambassador_kit}\n"
             . "Si Google Drive te pide acceso, solicítalo con tu correo. También puedes consultar los dossiers públicos: {site}/dossiers/\n"
             . "Si aprobamos tu solicitud y se firma el acuerdo, te enviaremos tu código y tus enlaces personales de matrícula.\n\n"
@@ -234,6 +235,7 @@ $AUTOREPLY = [
             . "Thank you for your interest in the Chanak International Academy Ambassador Program.\n\n"
             . "We review every application and will reply by email with our decision. At this step we do not ask for bank details or identity documents.\n\n"
             . "Please remember: people or families who receive funds from a state education program cannot participate in the program.\n\n"
+            . "{ambassador_receipt}Program materials: {site}/en/join/ambassadors/#materiales\n"
             . "Ambassador program folder: {ambassador_kit}\n"
             . "If Google Drive asks for access, request it using your email address. Public brochures are also available: {site}/dossiers/\n"
             . "Once your application is approved and your agreement is signed, we will send your referral code and personal enrollment links.\n\n"
@@ -810,10 +812,52 @@ $route = chanak_resolve_route($data, $_SERVER['HTTP_REFERER'] ?? '');
 $routeCfg = $CONFIG['routes'][$route];
 $routeCfg['to'] = chanak_route_recipients($route);
 $label    = $routeCfg['label'];
+$ambassadorReceipt = null;
+$isAmbassadorSignature = $route === 'embajador' && (
+    isset($data['version_acuerdo']) || isset($data['firma_acuerdo'])
+    || first_value($data, ['flujo']) === 'firma-embajadores'
+);
+if ($isAmbassadorSignature) {
+    require_once __DIR__ . '/_private/ambassador-agreement.php';
+    $signatureError = chanak_ambassador_signature_error($data);
+    if ($signatureError !== null) {
+        respond_json(422, ['ok' => false, 'success' => false, 'error_code' => $signatureError]);
+    }
+    $signLanguage = strpos($lang, 'en') === 0 ? 'en' : 'es';
+    $agreementPath = CHANAK_AMBASSADOR_AGREEMENTS[$signLanguage];
+    $agreementHash = is_readable(__DIR__ . $agreementPath) ? hash_file('sha256', __DIR__ . $agreementPath) : false;
+    $folio = 'AMB-' . strtoupper(bin2hex(random_bytes(6)));
+    $ambassadorReceipt = [
+        'reference' => $folio,
+        'signed_at_utc' => gmdate('Y-m-d H:i:s') . ' UTC',
+        'version' => CHANAK_AMBASSADOR_AGREEMENT_VERSION,
+        'sha256' => $agreementHash,
+        'agreement_url' => $CONFIG['site_url'] . $agreementPath,
+        'language' => $signLanguage,
+        'form_name' => $name,
+        'signature' => clean_value($data['firma_acuerdo']),
+        'email' => $email,
+        'country' => $country,
+        'city' => $city,
+        'organization' => first_value($data, ['organizacion']),
+        'type' => clean_value($data['tipo_embajador']),
+        'message' => clean_value($data['mensaje']),
+        'declared_no_state_funds' => true,
+        'accepted_program_terms_and_disclosure' => true,
+        'accepted_privacy' => true,
+        'consented_to_sign' => true,
+        'status' => 'pending_chanak_review',
+    ];
+    if (!$agreementHash || !chanak_store_ambassador_signature($ambassadorReceipt, private_dir())) {
+        log_mail_error('No se pudo guardar la firma de embajadores: ' . $folio);
+        respond_json(503, ['ok' => false, 'success' => false, 'error_code' => 'agreement_storage']);
+    }
+}
+
 /* Lead de MATRÍCULA (viene de /matricula/): alta intención — se marca en el
    asunto y usa autorespuesta propia. El enrutamiento y la lista Brevo siguen
    siendo los del programa. */
-$esMatricula = contains_any(strtolower(implode(' ', [
+$esMatricula = $route !== 'embajador' && contains_any(strtolower(implode(' ', [
     first_value($data, ['origen', 'origin']),
     $_SERVER['HTTP_REFERER'] ?? '',
 ])), ['matricula', 'matrícula']);
@@ -935,7 +979,7 @@ brevo_add_contact($email, $name, $phone, $brevoLists, $brevoExtraAttributes);
 
 /* ── 2) CORREO INTERNO al equipo ── */
 $folioPrefix = $folio !== '' ? '[' . $folio . '] ' : '';
-$subjectInterno = $folioPrefix . 'Solicitud web [' . $label . '] — ' . ($name !== '' ? $name : $email) . ($country !== '' ? ' (' . $country . ')' : '');
+$subjectInterno = $folioPrefix . ($ambassadorReceipt ? 'Solicitud de código con acuerdo firmado [' : 'Solicitud web [') . $label . '] — ' . ($name !== '' ? $name : $email) . ($country !== '' ? ' (' . $country . ')' : '');
 
 $lines = [
     'Nueva solicitud recibida desde chanakacademy.org',
@@ -945,7 +989,14 @@ $lines = [
     'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? ''),
 ];
 if ($folio !== '') {
-    $lines[] = 'FOLIO SIS: ' . $folio;
+    $lines[] = ($ambassadorReceipt ? 'REFERENCIA EMBAJADORES: ' : 'FOLIO SIS: ') . $folio;
+}
+if ($ambassadorReceipt) {
+    $lines[] = 'ACUERDO: ' . $ambassadorReceipt['agreement_url'];
+    $lines[] = 'VERSIÓN: ' . $ambassadorReceipt['version'];
+    $lines[] = 'SHA-256: ' . $ambassadorReceipt['sha256'];
+    $lines[] = 'FECHA DE FIRMA: ' . $ambassadorReceipt['signed_at_utc'];
+    $lines[] = 'Revisa la solicitud y formaliza el acuerdo por Chanak. Después genera el código desde https://sis.chanakacademy.org/admin?section=embajadoras';
 }
 if ($studentName !== '') {
     $lines[] = 'ESTUDIANTE: ' . $studentName;
@@ -1020,7 +1071,16 @@ $planName = (strpos($planParam, 'full') !== false || strpos($planParam, 'complet
     : ((strpos($planParam, 'guided') !== false || strpos($planParam, 'guiado') !== false)
         ? ($isEn ? 'Guided Homeschool' : 'Homeschool Guiado')
         : ($isEn ? 'Not selected; Admissions will confirm' : 'Pendiente de confirmar con Admisiones'));
+$ambassadorReceiptText = '';
+if ($ambassadorReceipt) {
+    $receiptDetails = $ambassadorReceipt['reference'] . ' · ' . $ambassadorReceipt['signed_at_utc'] . "\n";
+    $receiptDetails .= ($isEn ? 'Signed by: ' : 'Firma: ') . $ambassadorReceipt['signature'] . "\n";
+    $receiptDetails .= ($isEn ? 'Agreement version: ' : 'Versión del acuerdo: ') . $ambassadorReceipt['version'] . "\n";
+    $receiptDetails .= $ambassadorReceipt['agreement_url'] . "\n\n";
+    $ambassadorReceiptText = ($isEn ? 'We recorded your signature and code request. Chanak’s review is pending. Reference: ' : 'Registramos tu firma y tu solicitud de código. La revisión de Chanak queda pendiente. Referencia: ') . $receiptDetails;
+}
 $replyBody = strtr($reply['body'], [
+    '{ambassador_receipt}' => $ambassadorReceiptText,
     '{plan}'             => $planName,
     '{nombre}'           => $name !== '' ? $name : ($isEn ? 'Family' : 'familia'),
     '{estudiante}'       => $studentName !== '' ? $studentName : ($isEn ? 'your student' : 'tu hijo/a'),

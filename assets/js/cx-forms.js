@@ -24,15 +24,27 @@
       try {
         var r = await fetch(f.getAttribute('action') || '/enviar-formulario.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(data, utm())) });
         var j = await r.json().catch(function () { return {}; });
-        if (!r.ok || j.success !== true) throw 0;
+        if (!r.ok || j.success !== true) {
+          var agreementErrors = {
+            agreement_name: f.dataset.agreementName,
+            agreement_fields: f.dataset.agreementFields,
+            agreement_consent: f.dataset.agreementConsent,
+            agreement_version: f.dataset.agreementVersion
+          };
+          throw new Error(agreementErrors[j.error_code] || f.dataset.err || 'Error');
+        }
         if (window.ChanakTracking) window.ChanakTracking.lead(data.necesidad || 'general');
         var ok = f.parentNode.querySelector('template.cx-ok-t');
         var box = document.createElement('div'); box.className = 'cx-ok';
         if (ok) box.appendChild(ok.content.cloneNode(true)); else box.textContent = 'OK';
+        var reference = box.querySelector('[data-cx-folio]');
+        if (reference) reference.textContent = j.folio || '';
+        var emailHelp = box.querySelector('[data-cx-email-help]');
+        if (emailHelp && j.email_status) emailHelp.hidden = j.email_status.family_accepted === true;
         f.replaceWith(box); box.setAttribute('tabindex', '-1'); box.focus();
       } catch (e) {
         b.disabled = false; b.textContent = o;
-        if (er) { er.textContent = f.dataset.err || 'Error'; er.hidden = false; }
+        if (er) { er.textContent = e instanceof Error && e.message && e.name !== 'TypeError' ? e.message : (f.dataset.err || 'Error'); er.hidden = false; }
       }
     });
   });
