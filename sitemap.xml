@@ -437,4 +437,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
+  <url><loc>https://www.chanakacademy.org/dual-diploma/paises/</loc></url>
+  <url><loc>https://www.chanakacademy.org/dual-diploma/colombia/</loc></url>
+  <url><loc>https://www.chanakacademy.org/dual-diploma/espana/</loc></url>
+  <url><loc>https://www.chanakacademy.org/dual-diploma/mexico/</loc></url>
+  <url><loc>https://www.chanakacademy.org/dual-diploma/internacional/</loc></url>
 </urlset>
