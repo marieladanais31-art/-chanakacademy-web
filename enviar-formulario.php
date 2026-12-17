@@ -1044,6 +1044,7 @@ if ($esMatricula) {
     $reply = ($isEn && isset($AUTOREPLY[$autoreplyKey . '_en'])) ? $AUTOREPLY[$autoreplyKey . '_en'] : ($AUTOREPLY[$autoreplyKey] ?? $AUTOREPLY['general']);
     if ($route === 'microschool' && $pack) {
         $institutionalDual = chanak_normalize((string)($data['ruta_proyecto'] ?? '')) === 'dual-diploma-institucional';
+        $spainSite = !$institutionalDual && $pack['country'] === 'ES';
         $reply = [
             'subject' => $institutionalDual
                 ? ($isEn ? 'Your Dual Diploma dossier for schools' : 'Tu dossier de Dual Diploma para colegios')
@@ -1052,6 +1053,14 @@ if ($esMatricula) {
                 ? "Hello {nombre},\n\nThank you for sharing your project. Download the PDF for your project: {dossier}\n\nOur team will review your project and contact you to discuss the next steps. You can reply to this email with questions.\n\nChanak International Academy"
                 : "Hola {nombre},\n\nGracias por compartir tu proyecto. Descarga el PDF de tu proyecto: {dossier}\n\nNuestro equipo revisará tu solicitud y te contactará para conversar sobre los siguientes pasos. Puedes responder a este correo si tienes preguntas.\n\nChanak International Academy",
         ];
+        if ($spainSite) {
+            $reply = [
+                'subject' => $isEn ? 'Your Spain dossier · Chanak International Academy' : 'Tu dossier para abrir un centro en España · Chanak',
+                'body' => $isEn
+                    ? "Hello {nombre},\n\nThank you for telling us about your project. Here is Chanak’s guide to opening an authorized foreign school in Spain: {dossier}\n\nIt explains the learning model, premises and staffing requirements, authorization process and Chanak fees. Our partnerships team will review your request and contact you for an initial conversation. If the project moves forward, we will send the document checklist and application for the legal representative to sign.\n\nChanak International Academy"
+                    : "Hola {nombre},\n\nGracias por contarnos tu proyecto. Aquí tienes la guía de Chanak para abrir un centro docente extranjero en España: {dossier}\n\nIncluye el modelo educativo, los requisitos del local y del equipo, el proceso de autorización y las cuotas de Chanak. El equipo de alianzas revisará tu solicitud y te contactará para una primera conversación. Si el proyecto avanza, te enviaremos el checklist de documentos y el formulario que firma el representante legal.\n\nChanak International Academy",
+            ];
+        }
     } elseif ($commercialRegion === '' && $pack && !in_array($route, ['offcampus', 'dual'], true)) {
         $en = $isEn;
         $subject = $en ? 'Your program dossier' : 'Tu dossier del programa';
