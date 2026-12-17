@@ -112,8 +112,7 @@
     "microschools": {
       "countries": {
         "ES": {
-          "es": "/assets/dossiers/chanak-microschools-espana.pdf",
-          "en": "/assets/dossiers/chanak-microschools-espana-en.pdf"
+          "delivery": "email_attachment"
         },
         "PA": {
           "es": "/assets/dossiers/chanak-alianzas-panama.pdf",

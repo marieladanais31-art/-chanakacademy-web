@@ -13,6 +13,9 @@ AddDefaultCharset UTF-8
 
 RewriteEngine On
 
+# Las guías de España solo se distribuyen por correo tras la solicitud.
+RewriteRule ^assets/dossiers/chanak-microschools-espana(?:-en)?\.pdf(?:/.*)?$ - [G,L,NC]
+
 # Version canonica unica: https + www
 # Excluir peticiones POST para que no se pierdan los datos del formulario por redireccion 301
 RewriteCond %{REQUEST_METHOD} !POST

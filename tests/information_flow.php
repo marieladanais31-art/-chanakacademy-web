@@ -15,8 +15,8 @@ $cases=[
  [['necesidad'=>'offcampus','pais'=>'Estats Units'],'offcampus','US','es','off-campus-us-es'],
  [['necesidad'=>'dual','country_code'=>'ZZ'],'dual','ZZ','es','dual-diploma-global-es'],
  [['programa_interes'=>'Florida PEP (Step Up · EMA)','pais'=>'Estados Unidos'],'florida_pep_ema','US','es','florida-heip-es'],
- [['necesidad'=>'microschool','pais'=>'ES','language'=>'es'],'microschool','ES','es','chanak-microschools-espana'],
- [['necesidad'=>'microschool','pais'=>'Spain','language'=>'en','ruta_proyecto'=>'espana'],'microschool','ES','en','chanak-microschools-espana-en'],
+ [['necesidad'=>'microschool','pais'=>'ES','language'=>'es'],'microschool','ES','es','private'],
+ [['necesidad'=>'microschool','pais'=>'Spain','language'=>'en','ruta_proyecto'=>'espana'],'microschool','ES','en','private'],
  [['necesidad'=>'microschool','pais'=>'ES','language'=>'en','ruta_proyecto'=>'dual_diploma_institucional'],'microschool','ES','en','chanak-dual-diploma-colegios-en'],
  [['necesidad'=>'microschool','pais'=>'Panamá, Panamá Oeste','language'=>'es'],'microschool','PA','es','chanak-alianzas-panama'],
  [['producto'=>'microschool','pais'=>'EE. UU. (Florida)','language'=>'es'],'microschool','US','es','chanak-microschools-united-states'],
@@ -38,7 +38,9 @@ foreach($cases as [$data,$route,$country,$lang,$file]){
  $url=(string)$p['dossier'];
  $urlHost=(string)parse_url($url,PHP_URL_HOST);
  $urlPath=(string)parse_url($url,PHP_URL_PATH);
- if($urlHost==='drive.google.com'){
+ if($file==='private'){
+   check($url==='' && $p['initial']==='' && $p['delivery']==='email_attachment','Spain dossier has no public URL');
+ } elseif($urlHost==='drive.google.com'){
    check((bool)preg_match('~^/file/d/[A-Za-z0-9_-]+/view$~',$urlPath),'verified public Drive PDF format '.$file);
  } else {
    check(str_ends_with($urlPath,$file.'.pdf'),'single local dossier '.$file);

@@ -648,7 +648,7 @@ function brevo_add_contact(string $email, string $name, string $phone, array $li
  *    evita problemas SPF al enviar "desde" un dominio con correo en Google).
  * 2) mail() de Hostinger como respaldo.
  */
-function send_email(array $to, string $subject, string $body, string $fromEmail, string $fromName, string $replyTo): bool
+function send_email(array $to, string $subject, string $body, string $fromEmail, string $fromName, string $replyTo, ?array $attachment = null): bool
 {
     $key = brevo_key();
     if ($key !== '' && function_exists('curl_init')) {
@@ -659,6 +659,9 @@ function send_email(array $to, string $subject, string $body, string $fromEmail,
             'subject'     => $subject,
             'textContent' => $body,
         ];
+        if ($attachment !== null) {
+            $payload['attachment'] = [['name' => $attachment['name'], 'content' => base64_encode($attachment['bytes'])]];
+        }
         $ch = curl_init('https://api.brevo.com/v3/smtp/email');
         curl_setopt_array($ch, [
             CURLOPT_POST           => true,
@@ -682,9 +685,19 @@ function send_email(array $to, string $subject, string $body, string $fromEmail,
     }
 
     $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $contentType = 'text/plain; charset=UTF-8';
+    if ($attachment !== null) {
+        $boundary = 'chanak-' . bin2hex(random_bytes(16));
+        $contentType = 'multipart/mixed; boundary="' . $boundary . '"';
+        $body = "--{$boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body))
+            . "--{$boundary}\r\nContent-Type: application/pdf\r\n"
+            . "Content-Transfer-Encoding: base64\r\n" . 'Content-Disposition: attachment; filename="' . $attachment['name'] . '"' . "\r\n\r\n"
+            . chunk_split(base64_encode($attachment['bytes'])) . "--{$boundary}--\r\n";
+    }
     $headers = implode("\r\n", [
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Type: ' . $contentType,
         'From: ' . $fromName . ' <' . $fromEmail . '>',
         'Reply-To: ' . $replyTo,
         'X-Mailer: PHP/' . phpversion(),
@@ -895,6 +908,43 @@ if ($commercialRegion === '' && $pack) {
 }
 
 $origin   = first_value($data, ['origen', 'origin']) ?: ($_SERVER['HTTP_REFERER'] ?? ($_SERVER['REQUEST_URI'] ?? ''));
+$privateSpain = ($pack['delivery'] ?? '') === 'email_attachment';
+$partnerApplication = in_array($origin, ['open_microschool_partner', 'open_microschool_partner_en'], true);
+$isEnglishPack = ($pack['language'] ?? $lang) === 'en';
+$attachment = null;
+$bookingUrl = '';
+if ($privateSpain && $partnerApplication) {
+    $digits = preg_replace('/[^0-9]/', '', $phone);
+    $completeDetails = $name !== '' && $city !== ''
+        && first_value($data, ['organizacion']) !== ''
+        && first_value($data, ['ruta_proyecto']) !== '';
+    if (!$completeDetails || !preg_match('/^[0-9]{7,15}$/D', $digits) || !preg_match('/^[+0-9() .-]+$/D', $phone)) {
+        respond_json(422, [
+            'success' => false,
+            'error_code' => 'project_details',
+            'message' => $isEnglishPack
+                ? 'Enter a valid telephone number and complete the contact and project information.'
+                : 'Indica un teléfono válido y completa los datos de contacto y del proyecto.',
+        ]);
+    }
+
+    $filename = $isEnglishPack ? 'Chanak_Dossier_Espana_EN.pdf' : 'Chanak_Dossier_Espana_ES.pdf';
+    $path = private_dir() . '/dossiers-espana/' . $filename;
+    if (is_file($path) && is_readable($path) && filesize($path) <= 8 * 1024 * 1024) {
+        $bytes = file_get_contents($path);
+        if (is_string($bytes) && str_starts_with($bytes, '%PDF-')) {
+            $attachment = ['name' => $filename, 'bytes' => $bytes];
+        }
+    }
+
+    $bookingFile = private_dir() . '/microschools-booking-url.txt';
+    if (is_file($bookingFile)) {
+        $candidate = explode('?', trim((string) file_get_contents($bookingFile)), 2)[0];
+        if (preg_match('~^https://(?:calendar\.app\.google/[a-zA-Z0-9_-]+|calendar\.google\.com/calendar/(?:u/[0-9]+/)?appointments/(?:schedules/)?[a-zA-Z0-9_-]+)$~D', $candidate)) {
+            $bookingUrl = $candidate;
+        }
+    }
+}
 
 /* ── 1) GUARDAR EL LEAD (antes de cualquier correo) ── */
 $csvPath = private_dir() . '/leads.csv';
@@ -1005,6 +1055,9 @@ if ($hub !== '' && $hub !== 'NONE') {
     $lines[] = 'HUB ESTATAL: ' . $hub;
 }
 $lines[] = '';
+if ($privateSpain && $partnerApplication && $attachment === null) {
+    $lines[] = 'DOSSIER ESPAÑA: envío manual necesario. Adjunta la versión ' . ($isEnglishPack ? 'EN' : 'ES') . ' al responder.';
+}
 $lines[] = 'DATOS DEL FORMULARIO';
 foreach ($data as $key => $value) {
     if (in_array($key, ['website', 'url', 'company_website'], true)) {
@@ -1054,11 +1107,23 @@ if ($esMatricula) {
                 : "Hola {nombre},\n\nGracias por compartir tu proyecto. Descarga el PDF de tu proyecto: {dossier}\n\nNuestro equipo revisará tu solicitud y te contactará para conversar sobre los siguientes pasos. Puedes responder a este correo si tienes preguntas.\n\nChanak International Academy",
         ];
         if ($spainSite) {
+            $bookingLine = $bookingUrl === '' ? '' : ($isEnglishPack
+                ? "\n\nBook an introductory Google Meet call: " . $bookingUrl
+                : "\n\nReserva una primera cita por Google Meet: " . $bookingUrl);
+            if (!$partnerApplication) {
+                $bookingLine = ($isEnglishPack
+                    ? "\n\nTo request your Spain dossier, complete the project form: " . $CONFIG['site_url'] . "/open-a-microschool/en/?ruta=espana#partner-form"
+                    : "\n\nPara solicitar el dossier de España, completa el formulario del proyecto: " . $CONFIG['site_url'] . "/open-a-microschool/?lang=es&ruta=espana#partner-form");
+            }
             $reply = [
-                'subject' => $isEn ? 'Your Spain dossier · Chanak International Academy' : 'Tu dossier para abrir un centro en España · Chanak',
-                'body' => $isEn
-                    ? "Hello {nombre},\n\nThank you for telling us about your project. Here is Chanak’s guide to opening an authorized foreign school in Spain: {dossier}\n\nIt explains the learning model, premises and staffing requirements, authorization process and Chanak fees. Our partnerships team will review your request and contact you for an initial conversation. If the project moves forward, we will send the document checklist and application for the legal representative to sign.\n\nChanak International Academy"
-                    : "Hola {nombre},\n\nGracias por contarnos tu proyecto. Aquí tienes la guía de Chanak para abrir un centro docente extranjero en España: {dossier}\n\nIncluye el modelo educativo, los requisitos del local y del equipo, el proceso de autorización y las cuotas de Chanak. El equipo de alianzas revisará tu solicitud y te contactará para una primera conversación. Si el proyecto avanza, te enviaremos el checklist de documentos y el formulario que firma el representante legal.\n\nChanak International Academy",
+                'subject' => $isEnglishPack ? 'Your project in Spain · Chanak International Academy' : 'Tu proyecto en España · Chanak International Academy',
+                'body' => ($isEnglishPack
+                    ? "Hello {nombre},\n\nThank you for telling us about your project. " . ($attachment !== null
+                        ? "Chanak’s Spain dossier is attached. It explains the learning model, authorization, premises, staffing and fees."
+                        : "Our partnerships team will review your request.") . $bookingLine . "\n\nChanak International Academy"
+                    : "Hola {nombre},\n\nGracias por contarnos tu proyecto. " . ($attachment !== null
+                        ? "Adjuntamos el dossier de España con el modelo educativo, el proceso de autorización, los requisitos del local y del equipo, y las cuotas de Chanak."
+                        : "El equipo de alianzas revisará tu solicitud.") . $bookingLine . "\n\nChanak International Academy"),
             ];
         }
     } elseif ($commercialRegion === '' && $pack && !in_array($route, ['offcampus', 'dual'], true)) {
@@ -1123,7 +1188,8 @@ $sentAuto = send_email(
     $replyBody,
     $CONFIG['from_email'],
     $CONFIG['from_name'],
-    $routeCfg['to'][0]
+    $routeCfg['to'][0],
+    $attachment
 );
 if (!$sentAuto) {
     log_mail_error('FALLO autorespuesta [' . $label . '] lead=' . $email);
@@ -1140,7 +1206,9 @@ respond_json(200, [
     'service' => $service,
     'student' => $studentName,
     'dossier' => $dossier,
-    'dossiers' => $commercialRegion === '' && $pack ? ['program' => $pack['dossier']] : ($route === 'general' ? $dossierLinks : array_filter([$route => $dossier])),
+    'dossiers' => $privateSpain ? [] : ($commercialRegion === '' && $pack ? ['program' => $pack['dossier']] : ($route === 'general' ? $dossierLinks : array_filter([$route => $dossier]))),
+    'booking_url' => $bookingUrl,
+    'dossier_delivery' => $privateSpain && $partnerApplication ? ($sentAuto && $attachment !== null ? 'emailed' : 'manual_follow_up') : '',
     'email_status' => ['internal_accepted' => $sentInterno, 'family_accepted' => $sentAuto],
     'language' => $pack['language'] ?? $lang,
 ]);

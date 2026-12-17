@@ -9,3 +9,6 @@ _private/mail-errors.log
 _private/brevo-key.php
 scratch/
 /_private/ambassador-signatures.jsonl
+
+/_private/dossiers-espana/
+/_private/microschools-booking-url.txt
