@@ -88,6 +88,9 @@ function chanak_information_pack(string $route, array $data, string $referer, st
     }
     if (in_array($route,['florida_pep_ema','alabama_choose','classwallet'],true)) $country='US';
     $country=isset($entry['countries'][$country]) ? $country : ($country ?: 'GLOBAL');
+    if (($entry['countries'][$country]['delivery'] ?? '') === 'email_attachment') {
+        return ['language'=>$language,'country'=>$country,'dossier'=>'','initial'=>'','fees'=>'','complete'=>'','delivery'=>'email_attachment'];
+    }
     $path=$entry['single'][$language] ?? $entry['countries'][$country][$language] ?? $entry['countries']['GLOBAL'][$language] ?? null;
     if (!$path) return null;
     $url=preg_match('~^https://~i',(string)$path) ? (string)$path : rtrim($site,'/').$path;

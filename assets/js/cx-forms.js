@@ -31,17 +31,24 @@
             agreement_consent: f.dataset.agreementConsent,
             agreement_version: f.dataset.agreementVersion
           };
-          throw new Error(agreementErrors[j.error_code] || f.dataset.err || 'Error');
+          throw new Error(agreementErrors[j.error_code] || (j.error_code === 'project_details' && j.message) || f.dataset.err || 'Error');
         }
         if (window.ChanakTracking) window.ChanakTracking.lead(data.necesidad || 'general');
         var ok = f.parentNode.querySelector('template.cx-ok-t');
         var box = document.createElement('div'); box.className = 'cx-ok';
         if (ok) box.appendChild(ok.content.cloneNode(true)); else box.textContent = 'OK';
         var dossier = box.querySelector('[data-cx-project-dossier]');
-        if (dossier && /^https:\/\/www\.chanakacademy\.org\/assets\/dossiers\/chanak-(?:microschools-(?:espana(?:-en)?|united-states|es|en)|alianzas-panama|dual-diploma-colegios-(?:es|en))\.pdf$/.test(j.dossier || '')) {
+        if (dossier && /^https:\/\/www\.chanakacademy\.org\/assets\/dossiers\/chanak-(?:microschools-(?:united-states|es|en)|alianzas-panama|dual-diploma-colegios-(?:es|en))\.pdf$/.test(j.dossier || '')) {
           dossier.href = j.dossier;
           dossier.hidden = false;
         }
+        var booking = box.querySelector('[data-cx-project-booking]');
+        if (booking && /^https:\/\/(?:calendar\.app\.google\/[a-zA-Z0-9_-]+|calendar\.google\.com\/calendar\/(?:u\/[0-9]+\/)?appointments\/(?:schedules\/)?[a-zA-Z0-9_-]+)$/.test(j.booking_url || '')) {
+          booking.href = j.booking_url;
+          booking.hidden = false;
+        }
+        var mailed = box.querySelector('[data-cx-dossier-emailed]');
+        if (mailed) mailed.hidden = j.dossier_delivery !== 'emailed';
         var reference = box.querySelector('[data-cx-folio]');
         if (reference) reference.textContent = j.folio || '';
         var emailHelp = box.querySelector('[data-cx-email-help]');
