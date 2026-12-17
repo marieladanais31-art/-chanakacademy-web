@@ -16,6 +16,8 @@ $cases=[
  [['necesidad'=>'dual','country_code'=>'ZZ'],'dual','ZZ','es','dual-diploma-global-es'],
  [['programa_interes'=>'Florida PEP (Step Up · EMA)','pais'=>'Estados Unidos'],'florida_pep_ema','US','es','florida-heip-es'],
  [['necesidad'=>'microschool','pais'=>'ES','language'=>'es'],'microschool','ES','es','chanak-microschools-espana'],
+ [['necesidad'=>'microschool','pais'=>'Spain','language'=>'en','ruta_proyecto'=>'espana'],'microschool','ES','en','chanak-microschools-espana-en'],
+ [['necesidad'=>'microschool','pais'=>'ES','language'=>'en','ruta_proyecto'=>'dual_diploma_institucional'],'microschool','ES','en','chanak-dual-diploma-colegios-en'],
  [['necesidad'=>'microschool','pais'=>'Panamá, Panamá Oeste','language'=>'es'],'microschool','PA','es','chanak-alianzas-panama'],
  [['producto'=>'microschool','pais'=>'EE. UU. (Florida)','language'=>'es'],'microschool','US','es','chanak-microschools-united-states'],
  [['producto'=>'microschool','pais'=>'US','language'=>'en'],'microschool','US','en','chanak-microschools-united-states'],
