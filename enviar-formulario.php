@@ -937,6 +937,7 @@ if ($privateSpain && $partnerApplication) {
         }
     }
 
+    $bookingUrl = 'https://calendar.app.google/j2ryesk1PdAwjaiJ7';
     $bookingFile = private_dir() . '/microschools-booking-url.txt';
     if (is_file($bookingFile)) {
         $candidate = explode('?', trim((string) file_get_contents($bookingFile)), 2)[0];
