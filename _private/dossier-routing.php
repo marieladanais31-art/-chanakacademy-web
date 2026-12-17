@@ -55,7 +55,13 @@ function chanak_route_recipients(string $route): array {
 }
 function chanak_information_pack(string $route, array $data, string $referer, string $site): ?array {
     $catalog=json_decode((string)file_get_contents(__DIR__.'/../assets/dossiers/catalog.json'),true);
-    $entry=$catalog['routes'][$route === 'microschool' ? 'microschools' : $route] ?? null;
+    $catalogRoute = $route;
+    if (in_array($route, ['microschool', 'microschools'], true)) {
+        $catalogRoute = chanak_normalize((string)($data['ruta_proyecto'] ?? '')) === 'dual-diploma-institucional'
+            ? 'dual_institucional'
+            : 'microschools';
+    }
+    $entry = $catalog['routes'][$catalogRoute] ?? null;
     if (!$entry) return null;
     $raw=(string)($data['language'] ?? $data['lang'] ?? $data['lang_pref'] ?? $data['preferred_language'] ?? $data['idioma_preferido'] ?? '');
     if (strpos(chanak_normalize($raw), 'en') === 0) {

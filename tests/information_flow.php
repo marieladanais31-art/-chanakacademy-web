@@ -20,6 +20,10 @@ $cases=[
  [['producto'=>'microschool','pais'=>'EE. UU. (Florida)','language'=>'es'],'microschool','US','es','chanak-microschools-united-states'],
  [['producto'=>'microschool','pais'=>'US','language'=>'en'],'microschool','US','en','chanak-microschools-united-states'],
  [['producto'=>'microschool','pais'=>'GLOBAL','language'=>'es'],'microschool','GLOBAL','es','chanak-microschools-es'],
+ [['producto'=>'microschool','pais'=>'GLOBAL','language'=>'en'],'microschool','GLOBAL','en','chanak-microschools-en'],
+ [['necesidad'=>'microschool','pais'=>'Panamá','ruta_proyecto'=>'dual_diploma_institucional'],'microschool','PA','es','chanak-dual-diploma-colegios-es'],
+ [['necesidad'=>'microschool','pais'=>'US','language'=>'en','ruta_proyecto'=>'dual_diploma_institucional'],'microschool','US','en','chanak-dual-diploma-colegios-en'],
+
  [['producto'=>'microschool','pais'=>'Panama City, FL','language'=>'es'],'microschool','PANAMA CITY, FL','es','chanak-microschools-es'],
 ];
 foreach($cases as [$data,$route,$country,$lang,$file]){

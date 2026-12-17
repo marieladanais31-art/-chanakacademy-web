@@ -1093,7 +1093,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
               <select id="p-ruta" name="ruta_proyecto" class="form-control" required>
                 <option value="">Elige una modalidad</option>
                 <option value="espana">Centro docente presencial en España</option>
-                <option value="colegio">Alianza o Dual Diploma para un colegio existente</option>
+                <option value="colegio">Microschool o Component School con un colegio existente</option>
+                <option value="dual_diploma_institucional">Dual Diploma para un colegio · dossier independiente</option>
                 <option value="internacional">Proyecto presencial fuera de España</option>
                 <option value="orientacion">Necesito orientación para elegir</option>
               </select>
@@ -1142,7 +1143,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
               const select = document.getElementById('p-ruta');
               const params = new URLSearchParams(location.search);
               const route = params.get('ruta');
-              if (select && !select.value && ['espana', 'colegio', 'internacional'].includes(route)) select.value = route;
+              if (select && !select.value && ['espana', 'colegio', 'internacional', 'dual_diploma_institucional'].includes(route)) select.value = route;
               const country = document.getElementById('p-pais');
               const requested = params.get('pais') || (route === 'espana' ? 'ES' : '');
               if (country && !country.value && ['ES', 'PA', 'US'].includes(requested)) country.value = requested;
