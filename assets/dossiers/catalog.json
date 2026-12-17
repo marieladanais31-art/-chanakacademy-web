@@ -125,8 +125,14 @@
         },
         "GLOBAL": {
           "es": "/assets/dossiers/chanak-microschools-es.pdf",
-          "en": "https://drive.google.com/file/d/1u_hu7FKGZKHBNbENRLSN0GsU3pfz17Xd/view"
+          "en": "/assets/dossiers/chanak-microschools-en.pdf"
         }
+      }
+    },
+    "dual_institucional": {
+      "single": {
+        "es": "/assets/dossiers/chanak-dual-diploma-colegios-es.pdf",
+        "en": "/assets/dossiers/chanak-dual-diploma-colegios-en.pdf"
       }
     }
   },

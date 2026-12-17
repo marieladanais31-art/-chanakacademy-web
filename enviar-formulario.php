@@ -1043,11 +1043,14 @@ if ($esMatricula) {
 } else {
     $reply = ($isEn && isset($AUTOREPLY[$autoreplyKey . '_en'])) ? $AUTOREPLY[$autoreplyKey . '_en'] : ($AUTOREPLY[$autoreplyKey] ?? $AUTOREPLY['general']);
     if ($route === 'microschool' && $pack) {
+        $institutionalDual = chanak_normalize((string)($data['ruta_proyecto'] ?? '')) === 'dual-diploma-institucional';
         $reply = [
-            'subject' => $isEn ? 'Your Chanak partnership dossier' : 'Tu dossier de alianzas Chanak',
+            'subject' => $institutionalDual
+                ? ($isEn ? 'Your Dual Diploma dossier for schools' : 'Tu dossier de Dual Diploma para colegios')
+                : ($isEn ? 'Your Chanak site dossier' : 'Tu dossier de sede Chanak'),
             'body' => $isEn
-                ? "Hello {nombre},\n\nThank you for sharing your project. Download the PDF for the country where you plan to operate: {dossier}\n\nOur team will review your project and contact you to discuss the next steps. You can reply to this email with questions.\n\nChanak International Academy"
-                : "Hola {nombre},\n\nGracias por compartir tu proyecto. Descarga el PDF correspondiente al país donde quieres operar: {dossier}\n\nNuestro equipo revisará tu solicitud y te contactará para conversar sobre los siguientes pasos. Puedes responder a este correo si tienes preguntas.\n\nChanak International Academy",
+                ? "Hello {nombre},\n\nThank you for sharing your project. Download the PDF for your project: {dossier}\n\nOur team will review your project and contact you to discuss the next steps. You can reply to this email with questions.\n\nChanak International Academy"
+                : "Hola {nombre},\n\nGracias por compartir tu proyecto. Descarga el PDF de tu proyecto: {dossier}\n\nNuestro equipo revisará tu solicitud y te contactará para conversar sobre los siguientes pasos. Puedes responder a este correo si tienes preguntas.\n\nChanak International Academy",
         ];
     } elseif ($commercialRegion === '' && $pack && !in_array($route, ['offcampus', 'dual'], true)) {
         $en = $isEn;
