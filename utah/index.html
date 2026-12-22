@@ -2483,6 +2483,7 @@
         email: document.getElementById('parentEmail').value.trim(),
         telefono: document.getElementById('parentPhone').value.trim(),
         pais: 'Estados Unidos',
+        language: document.documentElement.lang === 'es' ? 'es' : 'en',
         state: document.getElementById('formState').value,
         programa_estatal: 'Utah Fits All',
         student_grade: document.getElementById('studentGrade').value,
@@ -2502,7 +2503,7 @@
         });
         let data = {};
         try { data = await res.json(); } catch(e) {}
-        if (!res.ok || (data && data.success === false)) {
+        if (!res.ok || res.redirected || data?.success !== true) {
           throw new Error((data && data.message) || 'Error en el servidor');
         }
         form.style.display = 'none';
