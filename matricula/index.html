@@ -27,6 +27,11 @@
       } else {
         var raw = (q.get('programa') || q.get('program') || '').toLowerCase();
         prog = PROG[raw] || (/_/.test(raw) ? raw : '');
+        if (raw === 'dual-diploma-panama') {
+          prog = 'dual_diploma';
+          if (!q.get('country')) out.set('country', 'PA');
+        }
+        if (!raw && /^(guided|full)$/i.test(q.get('plan') || '')) prog = 'off_campus';
       }
       if (prog) out.set('program', prog);
       if (q.get('country') && !hub) out.set('country', q.get('country').toUpperCase());
