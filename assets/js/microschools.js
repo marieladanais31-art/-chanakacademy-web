@@ -99,8 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
-        // Even if PHP returns plain text or JSON, consider 200 OK as success
-        if (response.ok) {
+        if (response.ok && !response.redirected && (await response.json()).success === true) {
           window.dispatchEvent(new CustomEvent('chanak:lead-success',{detail:{program:'microschool'}}));
           form.style.display = 'none';
           if (successBox) {
@@ -108,13 +107,17 @@ document.addEventListener('DOMContentLoaded', () => {
             successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         } else {
-          // Fallback to standard submission
-          form.submit();
+          throw new Error('Unconfirmed');
         }
       } catch (err) {
-        // Fallback to standard submission on network failure
-        console.warn('Ajax submission fallback to native POST', err);
-        form.submit();
+        const messages = {
+          en: 'We could not confirm receipt. Please retry.',
+          es: 'No pudimos confirmar la recepción. Inténtalo de nuevo.',
+          ca: 'No hem pogut confirmar la recepció. Torna-ho a provar.',
+          fr: 'Réception non confirmée. Veuillez réessayer.',
+          pt: 'Não foi possível confirmar a receção. Tente novamente.'
+        };
+        window.alert(messages[document.documentElement.lang.split('-')[0]] || messages.en);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
