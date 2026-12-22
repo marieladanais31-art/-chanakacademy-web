@@ -2115,7 +2115,7 @@
         });
 
         const result = await res.json();
-        if (!res.ok || result.ok !== true) throw new Error('Unconfirmed');
+        if (!res.ok || res.redirected || result.ok !== true) throw new Error('Unconfirmed');
         form.style.display = 'none';
         const confirmation = document.getElementById('confirmationBox');
         confirmation.classList.add('active');
