@@ -328,7 +328,7 @@ function fmt_aed(int $amount): string
  headers: { 'Content-Type': 'application/json' },
  body: JSON.stringify(payload)
  });
- if (!response.ok) throw new Error('Request failed');
+ if (!response.ok || response.redirected || (await response.json()).success !== true) throw new Error('Request failed');
 
  if (typeof gtag === 'function') {
  gtag('event', 'form_submitted', { event_category: 'international_admissions', event_label: 'dual-diploma-uae' });
