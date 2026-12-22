@@ -19,8 +19,9 @@
       select.value=c;
       Array.from(select.options).forEach(function(o){o.defaultSelected=o.value===c});
     });
-    $$('a[href^="/matricula/?"]').forEach(function(link){
+    $$('a[href*="/matricula/?"]').forEach(function(link){
       var url=new URL(link.href);
+      if(url.origin!==location.origin || url.pathname!=='/matricula/')return;
       url.searchParams.set('country',c);
       if(!url.searchParams.has('programa'))url.searchParams.set('programa',program);
       link.setAttribute('href',url.pathname+url.search+url.hash);
