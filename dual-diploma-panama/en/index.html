@@ -75,7 +75,7 @@ infoRequestForm.addEventListener('submit', async (event) => {
  body: JSON.stringify(payload)
  });
 
- if (!response.ok) throw new Error('Request failed');
+ if (!response.ok || response.redirected || (await response.json()).success !== true) throw new Error('Request failed');
 
  infoRequestForm.reset();
  infoRequestStatus.textContent = 'Thank you. Our admissions team will contact you soon.';

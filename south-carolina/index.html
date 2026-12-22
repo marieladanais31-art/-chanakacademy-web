@@ -2126,6 +2126,7 @@
       btn.textContent = document.documentElement.lang === 'es' ? 'Enviando...' : 'Sending...';
 
       const formData = new FormData(form);
+      formData.set('language', document.documentElement.lang === 'es' ? 'es' : 'en');
       formData.append('source_page', window.location.pathname);
       formData.append('to_email', 'offcampus@chanakacademy.org');
 
@@ -2134,19 +2135,16 @@
           method: 'POST',
           body: formData
         });
-        if (resp.ok) {
-          confBox.style.display = 'block';
-          form.style.display = 'none';
-          confBox.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          alert(document.documentElement.lang === 'es' ? 'Hubo un error al enviar. Por favor contáctanos por WhatsApp.' : 'Submission error. Please reach out via WhatsApp.');
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-      } catch (err) {
+        if (!resp.ok || resp.redirected || (await resp.json()).success !== true) throw new Error('Unconfirmed');
         confBox.style.display = 'block';
         form.style.display = 'none';
         confBox.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = originalText;
+        alert(document.documentElement.lang === 'es'
+          ? 'No pudimos confirmar la recepción. Inténtalo de nuevo o escribe a offcampus@chanakacademy.org.'
+          : 'We could not confirm receipt. Try again or email offcampus@chanakacademy.org.');
       }
     }
   </script>

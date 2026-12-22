@@ -194,7 +194,7 @@
  body: JSON.stringify(payload)
  });
 
- if (!response.ok) throw new Error('Request failed');
+ if (!response.ok || response.redirected || (await response.json()).success !== true) throw new Error('Request failed');
 
  statusMessage.textContent = 'Solicitud recibida. Ahora serás redirigido al pago seguro de la Evaluación Académica Inicial.';
  statusMessage.classList.add('ok');

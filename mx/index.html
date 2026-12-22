@@ -233,7 +233,7 @@ footer a{color:#cbd5e1;text-decoration:none}
         <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:8px;text-align:center;">Solicitar orientación · México</h3>
         <p style="text-align:center;color:#94a3b8;font-size:14px;margin-bottom:24px;">Analizamos curso, expediente, inglés, créditos, itinerario recomendado y objetivos universitarios. Te enviamos el dossier oficial y una propuesta de Plan de Estudio personalizada.</p>
 
-        <form action="/enviar-formulario.php" method="POST">
+        <form id="regionalInquiry" action="/enviar-formulario.php" method="POST">
           <input type="hidden" name="programa" value="dual"/>
           <input type="hidden" name="necesidad" value="dual"/>
           <input type="hidden" name="detected_country" value="MX"/>
@@ -262,6 +262,28 @@ footer a{color:#cbd5e1;text-decoration:none}
 
           <button type="submit">Solicitar orientación gratuita →</button>
         </form>
+        <p id="regionalStatus" role="status" tabindex="-1"></p>
+        <script>
+        document.getElementById('regionalInquiry').addEventListener('submit', async function (event) {
+          event.preventDefault();
+          const button = this.querySelector('button[type="submit"]');
+          if (button.disabled) return;
+          const status = document.getElementById('regionalStatus');
+          button.disabled = true;
+          status.textContent = 'Enviando…';
+          try {
+            const response = await fetch(this.action, {method: 'POST', body: new FormData(this)});
+            if (!response.ok || response.redirected || (await response.json()).success !== true) throw new Error('Unconfirmed');
+            this.hidden = true;
+            this.style.display = 'none';
+            status.textContent = 'Solicitud recibida. Admisiones se pondrá en contacto contigo.';
+          } catch (err) {
+            button.disabled = false;
+            status.textContent = 'No pudimos confirmar la recepción. Inténtalo de nuevo.';
+          }
+          status.focus();
+        });
+        </script>
       </div>
     </div>
   </section>
