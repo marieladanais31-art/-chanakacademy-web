@@ -1510,7 +1510,7 @@
         </p>
 
         <!-- Mensaje de confirmación -->
-        <div id="confirmationBox" class="confirmation-box">
+        <div id="confirmationBox" role="status" tabindex="-1" class="confirmation-box">
           <div class="conf-icon-svg" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </div>
@@ -1616,6 +1616,7 @@
             </label>
           </div>
 
+          <p id="sendError" role="alert" hidden></p>
           <button type="submit" class="btn-cta form-submit-btn" id="submitBtn" data-i18n="cta_main">Request Guidance</button>
         </form>
 
@@ -2053,6 +2054,29 @@
       } catch (e) {}
     }
 
+    const gradeField = document.getElementById('studentGrade');
+    const serviceField = document.getElementById('serviceInterest');
+    function matchGrade() {
+      if (gradeField.selectedIndex > 0 && serviceField.selectedIndex < 3) {
+        serviceField.selectedIndex = gradeField.selectedIndex - 1;
+      }
+    }
+    gradeField.addEventListener('change', matchGrade);
+    serviceField.addEventListener('change', () => {
+      if (serviceField.selectedIndex < 3) gradeField.selectedIndex = serviceField.selectedIndex + 1;
+    });
+    const tags = new URLSearchParams(location.search);
+    const campaign = {};
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+      const value = tags.get(key);
+      if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) campaign[key] = value;
+    }
+    document.querySelectorAll('a[href^="/matricula/?"]').forEach(link => {
+      const url = new URL(link.href);
+      Object.entries(campaign).forEach(([key,value]) => url.searchParams.set(key,value));
+      link.href = url.href;
+    });
+
     async function handleFormSubmit(e) {
       e.preventDefault();
       const form = e.target;
@@ -2062,7 +2086,13 @@
       btn.textContent = document.documentElement.lang === 'es' ? 'Enviando...' : 'Sending...';
 
       const formData = new FormData(form);
+      const error = document.getElementById('sendError');
+      error.hidden = true;
       const payload = {
+        ...campaign,
+        country: 'US',
+        language: document.documentElement.lang === 'es' ? 'es' : 'en',
+        consent: formData.has('consent') ? 'Yes' : 'No',
         parent_name: formData.get('parent_name'),
         email: formData.get('email'),
         phone: formData.get('phone') || '',
@@ -2084,17 +2114,19 @@
           body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
-          form.style.display = 'none';
-          document.getElementById('confirmationBox').classList.add('active');
-        } else {
-          alert(document.documentElement.lang === 'es' ? 'Hubo un error al enviar el formulario. Por favor, contáctanos por WhatsApp.' : 'There was an error sending the form. Please contact us via WhatsApp.');
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-      } catch (err) {
+        const result = await res.json();
+        if (!res.ok || result.ok !== true) throw new Error('Unconfirmed');
         form.style.display = 'none';
-        document.getElementById('confirmationBox').classList.add('active');
+        const confirmation = document.getElementById('confirmationBox');
+        confirmation.classList.add('active');
+        confirmation.focus();
+      } catch (err) {
+        error.textContent = document.documentElement.lang === 'es'
+          ? 'No pudimos confirmar la recepción. Inténtalo de nuevo o escribe a offcampus@chanakacademy.org.'
+          : 'We could not confirm receipt. Try again or email offcampus@chanakacademy.org.';
+        error.hidden = false;
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     }
 
