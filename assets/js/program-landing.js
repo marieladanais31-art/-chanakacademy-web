@@ -7,13 +7,36 @@
   function sisUrl(source){var r=window.SUPPORTED_REGIONS&&window.SUPPORTED_REGIONS[code()];var u=new URL('https://sis.chanakacademy.org/matricula');u.searchParams.set('programa',program);u.searchParams.set('program',program==='off-campus'?'off_campus':'dual_diploma');u.searchParams.set('country',code());u.searchParams.set('currency',r?r.currency:'USD');u.searchParams.set('src',source||'program-landing');if(program==='off-campus')u.searchParams.set('scope','international');return u.toString()}
   function paymentUrl(c){return ''; /* Payment follows the approved individual quote; country alone cannot select an invoice. */}
   function dossierUrl(c){var country=['ES','MX','PA','CO','US','GLOBAL'].indexOf(c)>=0?c:'GLOBAL';if(program==='off-campus')return document.documentElement.lang.indexOf('en')===0?'https://drive.google.com/file/d/1Hy2z93TBsKJ-h3PLQ8wA2WrhPrGbJkn5/view':'https://drive.google.com/file/d/1v2I1MIHqZSqToofcTdoTnsx5i3H2XfLn/view';return document.documentElement.lang.indexOf('en')===0?'https://drive.google.com/file/d/1Q7QucYO9qq5UccXtQ-SpgzDfxKw10dVI/view':'https://drive.google.com/file/d/1gzyYL1Eflu4mrgAlfAzUXmXvFRBfbonc/view'}
+  function syncMarkets(c){
+    $$('[data-market-picker]').forEach(function(select){
+      if(!select.options.length){
+        Object.keys(window.SUPPORTED_REGIONS||{}).forEach(function(key){
+          var region=window.SUPPORTED_REGIONS[key];
+          select.add(new Option(region.name+' ('+(region.displayCurrency||region.currency)+')',key));
+        });
+        select.addEventListener('change',function(){window.setCurrentCountry(select.value)});
+      }
+      select.value=c;
+      Array.from(select.options).forEach(function(o){o.defaultSelected=o.value===c});
+    });
+    $$('a[href^="/matricula/?"]').forEach(function(link){
+      var url=new URL(link.href);
+      url.searchParams.set('country',c);
+      if(!url.searchParams.has('programa'))url.searchParams.set('programa',program);
+      link.setAttribute('href',url.pathname+url.search+url.hash);
+    });
+  }
   function render(){
     var c=code(),region=window.SUPPORTED_REGIONS&&window.SUPPORTED_REGIONS[c]||{flag:'🌎',name:'Internacional',currency:'USD'};
+    syncMarkets(c);
     $$('[data-region-label]').forEach(function(el){el.textContent=region.flag+' '+((document.documentElement.lang||'').indexOf('en')===0&&region.nameEn?region.nameEn:region.name)});
     $$('[data-sis]').forEach(function(el){el.href=sisUrl(el.dataset.sis||'cta')});
     $$('[data-dossier]').forEach(function(el){el.href=dossierUrl(c)});
     var market=window.CHANAK_PRICING&&window.CHANAK_PRICING.markets&&(window.CHANAK_PRICING.markets[c]||window.CHANAK_PRICING.markets.GLOBAL);
     var data=market&&(program==='off-campus'?market.off_campus:market.dual_diploma);
+    if(program==='dual-diploma' && data && (data.status==='on_request'||(data.routes||[]).some(function(r){return r.key==='adult_completion'}))){
+      data={status:'on_request',note:'Indícanos el grado y el país donde estudias para recibir una propuesta de Dual Diploma.'};
+    }
     var mount=$('#regional-price');if(mount&&data){
       var isEn=document.documentElement.lang&&document.documentElement.lang.indexOf('en')===0;
       var price=isEn?'Personalized plan upon review':'Plan personalizado tras revisión';
