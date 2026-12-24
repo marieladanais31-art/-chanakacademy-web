@@ -2,6 +2,15 @@
    No guarda nada en el navegador. Honeypot `website`; sin datos bancarios ni documentos de identidad. */
 (function () {
   'use strict';
+  try {
+    var q = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+      if (q.get(k)) sessionStorage.setItem('chanak_' + k, q.get(k));
+    });
+    if (!sessionStorage.getItem('chanak_utm_landing')) {
+      sessionStorage.setItem('chanak_utm_landing', location.pathname);
+    }
+  } catch (e) {}
   function utm() {
     var u = {};
     try {
@@ -14,11 +23,13 @@
     f.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       if (!f.checkValidity()) { f.reportValidity(); return; }
+      var priv = f.querySelector('input[name="privacidad"]');
+      if (priv && !priv.checked) { priv.reportValidity(); return; }
       var b = f.querySelector('button[type=submit]'), o = b.textContent, er = f.querySelector('.cx-err');
       var data = {};
       new FormData(f).forEach(function (v, k) { data[k] = (k in data) ? data[k] + ', ' + v : v; });
       f.querySelectorAll('input[type=checkbox]').forEach(function (c) { if (c.name) data[c.name] = c.checked ? 'si' : 'no'; });
-      data.privacidad = true;
+      data.privacidad = priv ? priv.checked : true;
       data.language = f.dataset.lang || document.documentElement.lang || 'es';
       b.disabled = true; b.textContent = f.dataset.sending || '…'; if (er) er.hidden = true;
       try {
@@ -33,12 +44,12 @@
           };
           throw new Error(agreementErrors[j.error_code] || (j.error_code === 'project_details' && j.message) || f.dataset.err || 'Error');
         }
-        if (window.ChanakTracking) window.ChanakTracking.lead(data.necesidad || 'general');
+        if (window.ChanakTracking) window.ChanakTracking.lead(data.necesidad || data.producto || 'general');
         var ok = f.parentNode.querySelector('template.cx-ok-t');
         var box = document.createElement('div'); box.className = 'cx-ok';
         if (ok) box.appendChild(ok.content.cloneNode(true)); else box.textContent = 'OK';
         var dossier = box.querySelector('[data-cx-project-dossier]');
-        if (dossier && /^https:\/\/www\.chanakacademy\.org\/assets\/dossiers\/chanak-(?:microschools-(?:united-states|es|en)|alianzas-panama|dual-diploma-colegios-(?:es|en))\.pdf$/.test(j.dossier || '')) {
+        if (dossier && /^https:\/\/www\.chanakacademy\.org\/assets\/dossiers\/chanak-(?:microschools-(?:united-states(?:-es)?|es|en)|alianzas-panama|dual-diploma-colegios-(?:es|en))\.pdf$/.test(j.dossier || '')) {
           dossier.href = j.dossier;
           dossier.hidden = false;
         }
