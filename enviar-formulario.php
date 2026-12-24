@@ -985,9 +985,36 @@ $leadListFile = __DIR__ . '/_private/brevo-lead-lists.php';
 $isWebsiteLead = !$esMatricula && in_array($route, ['microschool', 'dual', 'offcampus'], true);
 if ($isWebsiteLead && is_file($leadListFile)) {
     $leadListConfig = @include $leadListFile;
-    if (is_array($leadListConfig) && isset($leadListConfig[$route])
-        && filter_var($leadListConfig[$route], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false) {
-        $brevoLists = [(int) $leadListConfig[$route]];
+    if (is_array($leadListConfig)) {
+        $resolvedListId = null;
+        $originCandidates = isset($leadListConfig['origins']) && is_array($leadListConfig['origins'])
+            ? $leadListConfig['origins']
+            : [];
+        foreach ($leadListConfig as $k => $v) {
+            if (is_string($k) && $k !== 'origins' && !in_array($k, ['microschool', 'dual', 'offcampus'], true)) {
+                $originCandidates[$k] = $v;
+            }
+        }
+        foreach ($originCandidates as $pattern => $candidateId) {
+            $pattern = trim((string) $pattern);
+            if ($pattern === '' || filter_var($candidateId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+                continue;
+            }
+            $matched = str_ends_with($pattern, '*')
+                ? str_starts_with($origin, substr($pattern, 0, -1))
+                : ($origin === $pattern);
+            if ($matched) {
+                $resolvedListId = (int) $candidateId;
+                break;
+            }
+        }
+        if ($resolvedListId === null && isset($leadListConfig[$route])
+            && filter_var($leadListConfig[$route], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false) {
+            $resolvedListId = (int) $leadListConfig[$route];
+        }
+        if ($resolvedListId !== null) {
+            $brevoLists = [$resolvedListId];
+        }
     }
 }
 $newsletterOptIn = strtolower(first_value($data, ['newsletter', 'boletin', 'suscripcion', 'subscribe']));

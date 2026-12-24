@@ -79,8 +79,8 @@ T = {
    ['What it is: a small, in-person Christian school day led by our own team, using an accredited-school curriculum and platform from Chanak.','What we provide: staff, site and family relationships. Chanak provides curriculum, SIS, training and academic follow-up.','What it takes: a committed group of families (from 5), a qualified team, a safe site and a written agreement.','What it is not: an automatic accreditation, a funding promise or a replacement for state and local approvals.','Next step: request the Founder’s Guide and a first conversation.']),
  s_territory=('OTHER TERRITORIES','Spain and other countries','Looking for Spain or another country? Requirements, authorization and minimums differ, and they are explained separately.',[('Spain','/open-a-microschool/en/#sede-espana'),('Other countries','/microschools/en/#por-pais'),('Microschools overview','/microschools/en/')]),
  s_form=('APPLICATION','Request a U.S. partnership conversation','Share the basics of your project. We will review it and tell you which documents to prepare. Please do not include personal information about children.',
-   dict(profile='Founder profile *', profiles=['Church or ministry','Educator or school leader','Group of families','Other'],
-        name='Full name *',role='Role or title *',org='Organization or group name *',email='Email *',phone='Phone / WhatsApp *',state='State *',city='City *',families='Estimated number of committed families *',grades='Grades you plan to serve *',site='Site available *',sites=['I have a site','I am looking for a site','Not sure yet'],date='Target opening date *',msg='Anything else we should know? (no personal information about children)',
+   dict(profile='Founder profile *', profile_ph='Select your profile…', profiles=['Church or ministry','Educator or school leader','Group of families','Other'],
+        name='Full name *',role='Role or title *',org='Organization or group name *',email='Email *',phone='Phone / WhatsApp *',state='State *',city='City *',families='Estimated number of committed families *',grades='Grades you plan to serve *',site='Site available *',site_ph='Select site status…',sites=['I have a site','I am looking for a site','Not sure yet'],date='Target opening date *',msg='Anything else we should know? (no personal information about children)',
         consent='I have read and agree to the <a href="/privacidad/" target="_blank" rel="noopener">privacy policy</a>. The information will be used only to evaluate this partnership.',
         submit='Request the Founder’s Guide and a conversation →',sending='Sending…',err='We could not confirm submission. Your information is still on this page. Contact administration@chanakacademy.org if the problem continues.',
         ok_h='Project received',ok_p='Our partnerships team will review it and contact you to arrange a first conversation.',ok_dl='Download the Founder’s Guide (PDF)')),
@@ -152,8 +152,8 @@ T = {
    ['Qué es: una jornada escolar cristiana, presencial y en grupo pequeño, dirigida por nuestro propio equipo, con el currículo y la plataforma de una escuela acreditada (Chanak).','Qué ponemos nosotros: personal, local y relación con las familias. Chanak aporta currículo, SIS, formación y seguimiento académico.','Qué hace falta: un grupo de familias comprometidas (desde 5), un equipo cualificado, un local seguro y un convenio por escrito.','Qué no es: una acreditación automática, una promesa de financiación ni un sustituto de las aprobaciones estatales y locales.','Siguiente paso: pedir la guía del fundador y una primera conversación.']),
  s_territory=('OTROS TERRITORIOS','España y otros países','¿Buscas España u otro país? Los requisitos, la autorización y los mínimos son distintos y se explican aparte.',[('España','/open-a-microschool/?lang=es#sede-espana'),('Otros países','/microschools/?lang=es#por-pais'),('Resumen de Microschools','/microschools/?lang=es')]),
  s_form=('SOLICITUD','Solicita una conversación de alianza en EE. UU.','Cuéntanos lo básico de tu proyecto. Lo revisaremos y te diremos qué documentos preparar. No incluyas datos personales de menores.',
-   dict(profile='Perfil del fundador *', profiles=['Iglesia o ministerio','Educador o director de escuela','Grupo de familias','Otro'],
-        name='Nombre completo *',role='Cargo *',org='Nombre de la organización o grupo *',email='Correo electrónico *',phone='Teléfono / WhatsApp *',state='Estado *',city='Ciudad *',families='Número estimado de familias comprometidas *',grades='Grados que piensas atender *',site='Local disponible *',sites=['Tengo local','Estoy buscando local','Aún no lo sé'],date='Fecha prevista de apertura *',msg='¿Algo más que debamos saber? (sin datos personales de menores)',
+   dict(profile='Perfil del fundador *', profile_ph='Selecciona tu perfil…', profiles=['Iglesia o ministerio','Educador o director de escuela','Grupo de familias','Otro'],
+        name='Nombre completo *',role='Cargo *',org='Nombre de la organización o grupo *',email='Correo electrónico *',phone='Teléfono / WhatsApp *',state='Estado *',city='Ciudad *',families='Número estimado de familias comprometidas *',grades='Grados que piensas atender *',site='Local disponible *',site_ph='Selecciona una opción…',sites=['Tengo local','Estoy buscando local','Aún no lo sé'],date='Fecha prevista de apertura *',msg='¿Algo más que debamos saber? (sin datos personales de menores)',
         consent='He leído y acepto la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a>. La información se usará solo para evaluar esta alianza.',
         submit='Solicitar la guía del fundador y una conversación →',sending='Enviando…',err='No pudimos confirmar el envío. Tus datos siguen en esta página. Escribe a administration@chanakacademy.org si el problema continúa.',
         ok_h='Proyecto recibido',ok_p='Nuestro equipo de alianzas lo revisará y te contactará para concertar una primera conversación.',ok_dl='Descargar la guía del fundador (PDF)')),
@@ -176,6 +176,8 @@ CSS = '''
 .us-church{background:#fff8ec;border:2px solid #c38b23;border-radius:16px;padding:26px}.us-church li{margin:.5rem 0;line-height:1.6}
 .us-faq details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:10px 0}.us-faq summary{font-weight:700;cursor:pointer;color:#0c2d48}.us-faq p{color:#475569;line-height:1.6}
 .us-terr{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.form-check input[type="checkbox"]{flex-shrink:0}
+.cx-ok a[data-cx-project-dossier]{display:inline-block;margin-top:8px;font-weight:700}
 @media print{.us-nav,form,.hero-ctas{display:none}}
 </style>
 '''
@@ -194,8 +196,9 @@ def build(lang):
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{URL[lang]}">', head)
     head = re.sub(r'(?:[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?)+', f'  <link rel="alternate" hreflang="en" href="{URL["en"]}">\n  <link rel="alternate" hreflang="es" href="{URL["es"]}">\n  <link rel="alternate" hreflang="x-default" href="{URL["en"]}">\n', head)
     head = re.sub(r'<!-- cx:ld -->.*?<!-- /cx:ld -->', '', head, flags=re.S)
+    head = re.sub(r'\s*<script>\s*\(function\(\)\{\s*var l = localStorage\.getItem\(\'chanak_lang\'\);.*?</script>', '', head, flags=re.S)
     head = re.sub(r'<meta name="robots"[^>]*>', '', head)
-    head = head.replace('../../assets/js/', '/assets/js/')
+    head = re.sub(r'(?:\.\./)+assets/js/', '/assets/js/', head)
     head += f'<meta name="robots" content="index,follow">\n{CSS}'
     # cabecera de la página original, hasta el subnav
     b0 = src.index('<body'); sub = src.index('<nav class="cx-subnav"'); sub_end = src.index('</nav>', sub) + 6
@@ -207,7 +210,7 @@ def build(lang):
     header = header.replace('<span>Christian American K–12 School · FLDOE #134620 · Dallas Baptist University Global Community</span>', f'<span>{t["top"]}</span>')
     nav = '<nav class="us-nav" aria-label="%s"><div class="wrap">%s</div></nav>' % (t['nav_aria'], ''.join(f'<a href="{h}">{E(l)}</a>' for h, l in t['nav']))
     tail = src[src.index('</main>'):]  # pie + scripts del original
-    tail = tail.replace('../../assets/js/', '/assets/js/')
+    tail = re.sub(r'(?:\.\./)+assets/js/', '/assets/js/', tail)
 
     sec = lambda cls, i, inner: f'<section class="content-sec {cls}" id="{i}"><div class="wrap">{inner}</div></section>'
     hdr = lambda b, h, lead='': f'<div class="sec-header"><span class="sec-badge">{E(b)}</span><h2 class="sec-title">{E(h)}</h2>{f"<p class=sec-lead>{E(lead)}</p>" if lead else ""}</div>'
@@ -252,12 +255,13 @@ def build(lang):
     form = f'''<section class="content-sec bg-slate" id="apply"><div class="wrap">{hdr(fm[0], fm[1], fm[2])}<div class="form-container">
 <form data-cx-form data-lang="{lang}" data-sending="{E(fo['sending'])}" data-err="{E(fo['err'])}" method="POST" action="/enviar-formulario.php">
 <input type="hidden" name="producto" value="microschool"><input type="hidden" name="origen" value="microschool_usa_founder_{lang}"><input type="hidden" name="language" value="{lang}"><input type="hidden" name="pais" value="US"><input type="hidden" name="ruta_proyecto" value="estados_unidos">
-<div class="form-group"><label for="u-perfil">{E(fo['profile'])}</label><select id="u-perfil" name="perfil_fundador" class="form-control" required><option value=""></option>{opts(fo['profiles'])}</select></div>
-<div class="form-row">{inp('u-nombre','nombre',fo['name'],extra='autocomplete="name"')}{inp('u-cargo','cargo',fo['role'])}</div>
-<div class="form-row">{inp('u-org','organizacion',fo['org'])}{inp('u-email','email',fo['email'],'email','autocomplete="email"')}</div>
-<div class="form-row">{inp('u-tel','telefono',fo['phone'],'tel','autocomplete="tel"')}{inp('u-estado','region_proyecto',fo['state'])}</div>
-<div class="form-row">{inp('u-ciudad','ciudad',fo['city'])}{inp('u-familias','num_familias',fo['families'],'text','placeholder="5–10"')}</div>
-<div class="form-row">{inp('u-grados','grados',fo['grades'],'text','placeholder="K–5"')}<div class="form-group"><label for="u-local">{E(fo['site'])}</label><select id="u-local" name="espacio_fisico" class="form-control" required><option value=""></option>{opts(fo['sites'])}</select></div></div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="form-group"><label for="u-perfil">{E(fo['profile'])}</label><select id="u-perfil" name="perfil_fundador" class="form-control" required><option value="">{E(fo['profile_ph'])}</option>{opts(fo['profiles'])}</select></div>
+<div class="form-row">{inp('u-nombre','nombre',fo['name'],extra='autocomplete="name"')}{inp('u-cargo','cargo',fo['role'],extra='autocomplete="organization-title"')}</div>
+<div class="form-row">{inp('u-org','organizacion',fo['org'],extra='autocomplete="organization"')}{inp('u-email','email',fo['email'],'email','autocomplete="email"')}</div>
+<div class="form-row">{inp('u-tel','telefono',fo['phone'],'tel','autocomplete="tel"')}{inp('u-estado','region_proyecto',fo['state'],extra='autocomplete="address-level1"')}</div>
+<div class="form-row">{inp('u-ciudad','ciudad',fo['city'],extra='autocomplete="address-level2"')}{inp('u-familias','num_familias',fo['families'],'text','placeholder="5–10"')}</div>
+<div class="form-row">{inp('u-grados','grados',fo['grades'],'text','placeholder="K–5"')}<div class="form-group"><label for="u-local">{E(fo['site'])}</label><select id="u-local" name="espacio_fisico" class="form-control" required><option value="">{E(fo['site_ph'])}</option>{opts(fo['sites'])}</select></div></div>
 {inp('u-fecha','fecha_prevista',fo['date'],'text','placeholder="2027-08"')}
 <div class="form-group"><label for="u-msg">{E(fo['msg'])}</label><textarea id="u-msg" name="mensaje" rows="3" class="form-control"></textarea></div>
 <div class="form-check"><input type="checkbox" id="u-priv" name="privacidad" required><label for="u-priv">{fo['consent']}</label></div>
