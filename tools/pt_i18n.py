@@ -32,7 +32,7 @@ PT = {
  'dd_l3': 'Inglês acadêmico, Life Skills e mentoria semanal',
  'dd_price': 'Compatível com a escola dele: <b>itinerários de 4, 3 e 2 anos e intensivo</b>', 'dd_cta': 'Conhecer o Dual Diploma →',
  'ms_who': 'Modalidade em comunidade', 'ms_h3': 'Microschool & Academic Partnerships',
- 'ms_p': 'Uma parceria com comunidades que já existem: igrejas, cooperativas e educadores que reúnem 10 famílias ou mais, nos Estados Unidos e em outros países.',
+ 'ms_p': 'Uma parceria com comunidades que já existem: igrejas, cooperativas e educadores que reúnem 5 famílias ou mais (10 na Espanha), nos Estados Unidos e em outros países.',
  'ms_l1': 'Plano de estudos americano credenciado pela MSA-CESS, fornecido pela Chanak',
  'ms_l2': 'Equipe qualificada conforme o seu país e certificada pela Chanak',
  'ms_l3': 'Instalações que cumprem a norma local; sua comunidade mantém a identidade',
@@ -113,7 +113,7 @@ LINKS_PT = dict(home='/pt/', hs='/off-campus/', dd='/dual-diploma/', ms='/micros
 
 FAQ_PT = [
  ('A Chanak International Academy é credenciada?', 'Sim. A Chanak International Academy é credenciada pela Middle States Association Commissions on Elementary and Secondary Schools (MSA-CESS) e é uma escola privada registrada no Departamento de Educação da Flórida (FLDOE #134620). É operada pela Chanak TrainUp Education, Inc., entidade sem fins lucrativos 501(c)(3).'),
- ('Qual é a diferença entre Homeschool Guiado, Full Enrollment, Dual Diploma e Microschool?', 'No Homeschool Guiado a família lidera o dia a dia com um plano individual e mentoria familiar mensal. No Full Enrollment o estudante é matriculado em tempo integral, com aulas ao vivo e mentoria semanal. No Dual Diploma ele continua na escola local e soma o High School Diploma americano. A Microschool é uma parceria com comunidades de 10 famílias ou mais que aprendem em pequenos grupos presenciais.'),
+ ('Qual é a diferença entre Homeschool Guiado, Full Enrollment, Dual Diploma e Microschool?', 'No Homeschool Guiado a família lidera o dia a dia com um plano individual e mentoria familiar mensal. No Full Enrollment o estudante é matriculado em tempo integral, com aulas ao vivo e mentoria semanal. No Dual Diploma ele continua na escola local e soma o High School Diploma americano. A Microschool é uma parceria com comunidades de 5 famílias ou mais (10 na Espanha) que aprendem em pequenos grupos presenciais.'),
  ('Como são estruturadas as mensalidades?', 'Os valores variam conforme o programa escolhido (Homeschool Guiado, Full Enrollment ou Dual Diploma), a série do estudante e o país de residência. Para ver o detalhe completo, as opções de pagamento mensal ou anual e o que a matrícula inclui, consulte a página de mensalidades ou a seção de cada programa.'),
  ('O diploma vale no meu país?', 'O High School Diploma e o histórico são emitidos pela Chanak como escola americana credenciada. É uma credencial acadêmica; os trâmites de reconhecimento, homologação ou apostila só são necessários quando uma autoridade concreta os exige para um uso específico. O cumprimento da norma escolar cabe a cada país e a cada família.'),
  ('Qual é a relação da Chanak com a Dallas Baptist University?', 'A Chanak é membro da Global Community da Dallas Baptist University (DBU), uma rede de mais de 280 escolas em 50 países. A participação dá acesso a formação docente, programas de inglês e oportunidades de bolsa conforme cada programa da DBU. A DBU não credencia a Chanak e a participação não garante admissão nem bolsas.'),

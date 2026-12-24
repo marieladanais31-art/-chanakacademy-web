@@ -14,7 +14,7 @@ TEXT = {
  'Partenariat institutionnel complet': 'Parceria institucional completa',
  'Microschool chrétienne : apprendre en communauté · Chanak': 'Microschool cristã: aprender em comunidade · Chanak',
  'Avis aux familles :': 'Aviso para as famílias:',
- "Microschool s'adresse aux groupes qui disposent déjà d'une communauté de familles (par exemple, 10 ou plus). Êtes-vous une famille individuelle ? Découvrez le": 'A Microschool é voltada a grupos que já contam com uma comunidade de famílias (por exemplo, 10 ou mais). Você é uma família individual? Conheça o',
+ "Microschool s'adresse aux groupes qui disposent déjà d'une communauté de familles (par exemple, 10 ou plus). Êtes-vous une famille individuelle ? Découvrez le": 'A Microschool é voltada a grupos que já contam com uma comunidade de famílias (por exemplo, 5 ou mais (10 na Espanha)). Você é uma família individual? Conheça o',
  'Homeschool guidé': 'Homeschool Guiado',
  'et le': 'e o',
  'COMMUNAUTÉ · PRÉSENTIEL · MODÈLE 60/20/20': 'COMUNIDADE · PRESENCIAL · MODELO 60/20/20',
@@ -30,7 +30,7 @@ TEXT = {
  "Qu'est-ce qu'une Chanak Microschool ?": 'O que é uma Chanak Microschool?',
  "Une Chanak Microschool est une communauté d'apprentissage présentiel en effectif restreint (généralement 5 à 30 élèves) conjuguant la bienveillance, la flexibilité et la socialisation d'un cadre communautaire avec le soutien académique et l'exigence d'une école américaine accréditée par MSA-CESS.": 'Uma Chanak Microschool é uma comunidade de aprendizagem presencial com poucos estudantes (geralmente de 5 a 30) que reúne o acolhimento, a flexibilidade e a socialização de um ambiente comunitário com o apoio acadêmico e a exigência de uma escola americana credenciada pela MSA-CESS.',
  'Pour qui est-ce conçu ?': 'Para quem é pensada?',
- 'Écoles, églises, organisations et collectifs de familles organisés (par exemple, 10 familles ou plus) souhaitant un programme présentiel avec diplôme américain.': 'Escolas, igrejas, organizações e coletivos de famílias organizados (por exemplo, 10 famílias ou mais) que desejam um programa presencial com diploma americano.',
+ 'Écoles, églises, organisations et collectifs de familles organisés (par exemple, 5 familles ou plus aux États-Unis) souhaitant un programme présentiel avec diplôme américain.': 'Escolas, igrejas, organizações e coletivos de famílias organizados (por exemplo, 5 famílias ou mais (10 na Espanha)) que desejam um programa presencial com diploma americano.',
  'Effectifs Réduits': 'Turmas pequenas',
  "Accompagnement individualisé où chaque élève est valorisé dans son rythme d'apprentissage et ses talents, loin de la massification de la classe classique.": 'Acompanhamento individualizado, em que cada estudante é valorizado em seu ritmo de aprendizagem e em seus talentos, longe da massificação da sala de aula tradicional.',
  'Accréditation Institutionnelle': 'Credenciamento institucional',
@@ -88,7 +88,7 @@ TEXT = {
  'Source externe indépendante de Chanak. Fournie à titre de contexte sectoriel.': 'Fonte externa independente da Chanak. Oferecida como contexto setorial.',
  'PARTENARIATS ET COMMUNAUTÉS': 'PARCERIAS E COMUNIDADES',
  'Inscrivez votre groupe ou communauté de familles': 'Inscreva o seu grupo ou comunidade de famílias',
- 'Indiquez les détails de votre organisation ou communauté de familles (par exemple, 10 ou plus). Notre direction des partenariats vous contactera.': 'Informe os dados da sua organização ou comunidade de famílias (por exemplo, 10 ou mais). Nossa direção de parcerias entrará em contato com você.',
+ 'Indiquez les détails de votre organisation ou communauté de familles (par exemple, 10 ou plus). Notre direction des partenariats vous contactera.': 'Informe os dados da sua organização ou comunidade de famílias (por exemplo, 5 ou mais (10 na Espanha)). Nossa direção de parcerias entrará em contato com você.',
  'Avis aux familles individuelles :': 'Aviso para famílias individuais:',
  'Si vous recherchez une inscription directe pour votre famille, découvrez le': 'Se você procura uma matrícula direta para a sua família, conheça o',
  'ou le': 'ou o',
@@ -198,7 +198,7 @@ TEXT = {
  'Avez-vous identifié un éducateur ou enseignant motivé prêt à suivre la formation et obtenir la certification officielle de Coordinateur Chanak ?': 'Vocês identificaram um educador ou professor motivado, disposto a fazer a formação e obter a certificação oficial de Coordenador Chanak?',
  'Oui, candidat(s) pressenti(s)': 'Sim, já temos pessoas em vista',
  "Besoin d'accompagnement au recrutement": 'Precisamos de apoio no recrutamento',
- "Disposez-vous d'une communauté de familles intéressées (par exemple, 10 ou plus) pour les cycles K–5, 6–8 ou 9–12 ?": 'Vocês têm uma comunidade de famílias interessadas (por exemplo, 10 ou mais) para as etapas K–5, 6–8 ou 9–12?',
+ "Disposez-vous d'une communauté de familles intéressées (par exemple, 10 ou plus) pour les cycles K–5, 6–8 ou 9–12 ?": 'Vocês têm uma comunidade de famílias interessadas (por exemplo, 5 ou mais (10 na Espanha)) para as etapas K–5, 6–8 ou 9–12?',
  "Oui, nous disposons d'une communauté ou de familles intéressées": 'Sim, temos uma comunidade ou famílias interessadas',
  'Nous débutons la sensibilisation communautaire': 'Estamos começando a sensibilização da comunidade',
  'Êtes-vous résolu à appliquer les normes de protection des mineurs (vérification des casiers, assurances et autorisations requises localement) ?': 'Vocês estão decididos a aplicar as normas de proteção de menores (verificação de antecedentes, seguros e autorizações exigidas localmente)?',
@@ -305,7 +305,7 @@ def apply(C):
     A = lambda name, pt: _put(getattr(C, name), pt)
     A('PIL_EYE', 'Os três pilares')
     A('PIL_H2', 'O que torna possível uma Microschool Chanak')
-    A('PIL_LEAD', 'Uma Microschool é uma parceria com uma comunidade de famílias que já existe (mínimo de lançamento: 10 famílias), nos Estados Unidos e em outros países. Toda sede se apoia nos mesmos três pilares.')
+    A('PIL_LEAD', 'Uma Microschool é uma parceria com uma comunidade de famílias que já existe (mínimo de lançamento: a partir de 5 famílias nos EUA e de 10 na Espanha e em outros países), nos Estados Unidos e em outros países. Toda sede se apoia nos mesmos três pilares.')
     pillars = [
         ('A · Plano de estudos americano credenciado pela MSA-CESS, fornecido pela Chanak',
          'Currículo americano K–12 alinhado aos padrões B.E.S.T. e à norma da Flórida, sob o credenciamento MSA-CESS da Chanak. Inclui Mastery Learning, o modelo 60/20/20, plataforma, históricos e diploma. Você pode complementá-lo com o seu próprio currículo, dentro do marco Chanak.'),
@@ -342,7 +342,7 @@ def apply(C):
     A('OPEN_TITLE', 'Como abrir uma Microschool cristã · Chanak')
     A('OPEN_DESC', 'Abra uma Chanak Microschool (Partner Learning Center): você traz espaço e comunidade; a Chanak, o credenciamento MSA-CESS, o currículo e a formação.')
     A('MS_TITLE', 'Microschool cristã: aprender em comunidade · Chanak')
-    A('MS_DESC', 'Pequenos grupos presenciais com plano de estudos americano credenciado pela MSA-CESS. Parceria para comunidades de 10 famílias ou mais.')
+    A('MS_DESC', 'Pequenos grupos presenciais com plano de estudos americano credenciado pela MSA-CESS. Parceria para comunidades de 5 famílias ou mais (10 na Espanha).')
     A('HERO_H1', 'Abra uma Chanak Microschool <em>(Partner Learning Center)</em> na sua cidade')
     A('HERO_LEAD', 'Você traz a visão local, o espaço e a comunidade; a Chanak traz o credenciamento MSA-CESS, o currículo 60/20/20, o SIS, a formação de Guias e o acompanhamento nos fundos ESA nos estados americanos em que a Chanak é provedora aprovada e somente para os serviços aprovados em cada programa (revisado estado por estado).')
     A('HERO_CTA', 'Candidatar minha organização como Entidade Parceira →')
@@ -358,7 +358,7 @@ def apply(C):
              ('Taxa de incorporação da sede', 'Detalhada por escrito na sua proposta de parceria.'),
              ('Certificação de Guias e Coordenadores', 'Formação obrigatória no SIS, no Mastery Learning e no modelo 60/20/20.'),
              ('Trâmites, licenças e inspeções locais', 'Por exemplo, a autorização como centro estrangeiro (RD 806/1993) na Espanha, ou as licenças municipais e de segurança contra incêndio na América Latina.'),
-             ('Abertura oficial', 'Com a sua comunidade de famílias comprometidas (10 ou mais) e a visita de validação da Chanak.')]
+             ('Abertura oficial', 'Com a sua comunidade de famílias comprometidas (5 ou mais (10 na Espanha)) e a visita de validação da Chanak.')]
     for (a, b), (pa, pb) in zip(C.STEPS, steps):
         a['pt'] = pa; b['pt'] = pb
     A('KIT_EYE', 'Download gratuito')
@@ -368,7 +368,7 @@ def apply(C):
               send='Receber o kit →', ok_h='Obrigado. Aqui está o seu kit', ok_p='Também escreveremos para você oferecendo uma conversa sobre a parceria.', xlsx='Planilha (Excel, em espanhol)')
     for k, v in kf.items():
         C.KIT_F[k]['pt'] = v
-    faq = [('Quem pode abrir uma Chanak Microschool?', 'Igrejas, cooperativas, educadores e organizações com entidade legal que já reúnem uma comunidade de famílias (10 ou mais), nos Estados Unidos ou em outros países. As famílias individuais entram pelo Homeschool Guiado ou pelo Dual Diploma.'),
+    faq = [('Quem pode abrir uma Chanak Microschool?', 'Igrejas, cooperativas, educadores e organizações com entidade legal que já reúnem uma comunidade de famílias (5 ou mais (10 na Espanha)), nos Estados Unidos ou em outros países. As famílias individuais entram pelo Homeschool Guiado ou pelo Dual Diploma.'),
            ('A Microschool fica credenciada?', 'Não de forma independente. O credenciamento MSA-CESS é da Chanak International Academy e respalda os históricos e diplomas emitidos pela escola. Cada sede é uma Microschool associada (Partner Learning Center) que é validada e supervisionada.'),
            ('Quanto custa a parceria?', 'As condições econômicas são entregues por escrito na proposta de parceria, conforme o país, o número de famílias e os serviços. A mensalidade paga pelas famílias é fixada por cada parceiro. Você pode estimar o seu orçamento com a calculadora.'),
            ('Podem-se usar fundos ESA?', 'Somente nos estados dos EUA em que a Chanak é provedora aprovada e somente para os serviços aprovados em cada programa. A elegibilidade é decidida por cada estado; fora dos EUA não existem fundos ESA.'),
@@ -384,7 +384,7 @@ def apply(C):
     A('COND_EYE', 'Contratação direta')
     A('COND_H2', 'Uma parceria direta com a Chanak')
     A('COND_LEAD', 'Todas as parcerias comerciais e acadêmicas são firmadas diretamente com a Chanak International Academy, operada pela Chanak TrainUp Education, Inc., tanto nas Microschools EUA quanto nas International Microschools.')
-    cond = [('Mínimo de lançamento', '10 famílias comprometidas.'),
+    cond = [('Mínimo de lançamento', 'A partir de 5 famílias nos EUA; a partir de 10 na Espanha e em outros países.'),
             ('Contrato de parceria', 'Por escrito e diretamente com a Chanak.'),
             ('Responsabilidade do operador local', 'Instalações, pessoal presencial e autorizações locais.'),
             ('O que a Chanak oferece', 'Os serviços acadêmicos e tecnológicos estabelecidos no acordo.'),

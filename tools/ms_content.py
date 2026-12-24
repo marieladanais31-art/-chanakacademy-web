@@ -12,10 +12,10 @@ def d(es, en, ca, fr):
 PIL_EYE = d('Los tres pilares', 'The three pillars', 'Els tres pilars', 'Les trois piliers')
 PIL_H2 = d('Lo que hace posible una Microschool Chanak', 'What makes a Chanak Microschool possible', 'El que fa possible una Microschool Chanak', 'Ce qui rend possible une Microschool Chanak')
 PIL_LEAD = d(
-    'Una Microschool es una alianza con una comunidad de familias que ya existe (mínimo de lanzamiento: 10 familias), en Estados Unidos y en otros países. Toda sede se apoya en los mismos tres pilares.',
-    'A Microschool is a partnership with a community of families that already exists (launch minimum: 10 families), in the United States and in other countries. Every site rests on the same three pillars.',
-    'Una Microschool és una aliança amb una comunitat de famílies que ja existeix (mínim de llançament: 10 famílies), als Estats Units i en altres països. Tota seu es recolza en els mateixos tres pilars.',
-    'Une Microschool est un partenariat avec une communauté de familles qui existe déjà (minimum de lancement : 10 familles), aux États-Unis et dans d’autres pays. Chaque site repose sur les mêmes trois piliers.')
+    'Una Microschool es una alianza con una comunidad de familias que ya existe (mínimo de lanzamiento: desde 5 familias en EE. UU. y desde 10 en España y otros países), en Estados Unidos y en otros países. Toda sede se apoya en los mismos tres pilares.',
+    'A Microschool is a partnership with a community of families that already exists (launch minimum: from 5 families in the U.S. and from 10 in Spain and other countries), in the United States and in other countries. Every site rests on the same three pillars.',
+    'Una Microschool és una aliança amb una comunitat de famílies que ja existeix (mínim de llançament: des de 5 famílies als EUA i des de 10 a Espanya i altres països), als Estats Units i en altres països. Tota seu es recolza en els mateixos tres pilars.',
+    'Une Microschool est un partenariat avec une communauté de familles qui existe déjà (minimum de lancement : à partir de 5 familles aux États-Unis et de 10 en Espagne et dans les autres pays), aux États-Unis et dans d’autres pays. Chaque site repose sur les mêmes trois piliers.')
 PILLARS = [
     (d('A · Plan de estudios americano acreditado por MSA-CESS, proporcionado por Chanak',
        'A · American curriculum accredited by MSA-CESS, provided by Chanak',
@@ -105,10 +105,10 @@ OPEN_DESC = d(
     'Ouvrez une Chanak Microschool (Partner Learning Center) : vous apportez lieu et communauté ; Chanak, l’accréditation MSA-CESS et la formation.')
 MS_TITLE = d('Microschool cristiana: aprender en comunidad · Chanak', 'Christian Microschool: Learning in Community · Chanak', 'Microschool cristiana: aprendre en comunitat · Chanak', 'Microschool chrétienne : apprendre en communauté · Chanak')
 MS_DESC = d(
-    'Grupos pequeños y presenciales con plan de estudios americano acreditado por MSA-CESS. Alianza para comunidades de 10 familias o más.',
-    'Small in-person groups with an American curriculum accredited by MSA-CESS. A partnership for communities of 10 or more families.',
-    'Grups petits i presencials amb pla d’estudis americà acreditat per MSA-CESS. Aliança per a comunitats d’10 famílies o més.',
-    'Petits groupes en présentiel avec un programme américain accrédité MSA-CESS. Un partenariat pour des communautés de 10 familles ou plus.')
+    'Grupos pequeños y presenciales con plan de estudios americano acreditado por MSA-CESS. Alianza para comunidades de 5 familias o más en EE. UU. (10 en España).',
+    'Small in-person groups with an American curriculum accredited by MSA-CESS. A partnership for communities of 5 or more families (10 in Spain).',
+    'Grups petits i presencials amb pla d’estudis americà acreditat per MSA-CESS. Aliança per a comunitats d’5 famílies o més (10 a Espanya).',
+    'Petits groupes en présentiel avec un programme américain accrédité MSA-CESS. Un partenariat pour des communautés de 5 familles ou plus (10 en Espagne).')
 HERO_H1 = d('Abre una Chanak Microschool <em>(Partner Learning Center)</em> en tu ciudad', 'Open a Chanak Microschool <em>(Partner Learning Center)</em> in your city',
             'Obre una Chanak Microschool <em>(Partner Learning Center)</em> a la teva ciutat', 'Ouvrez une Chanak Microschool <em>(Partner Learning Center)</em> dans votre ville')
 HERO_LEAD = d(
@@ -147,7 +147,7 @@ STEPS = [
     (d('Trámites, licencias e inspecciones locales', 'Local procedures, licences and inspections', 'Tràmits, llicències i inspeccions locals', 'Démarches, licences et inspections locales'),
      d('Por ejemplo, la autorización como centro extranjero (RD 806/1993) en España, o los permisos municipales y de seguridad contra incendios en Latinoamérica.', 'For example, authorization as a foreign school (RD 806/1993) in Spain, or municipal and fire-safety permits in Latin America.', 'Per exemple, l’autorització com a centre estranger (RD 806/1993) a Espanya, o els permisos municipals i de seguretat contra incendis a Llatinoamèrica.', 'Par exemple, l’autorisation comme établissement étranger (RD 806/1993) en Espagne, ou les permis municipaux et de sécurité incendie en Amérique latine.')),
     (d('Apertura oficial', 'Official opening', 'Obertura oficial', 'Ouverture officielle'),
-     d('Con tu comunidad de familias comprometidas (10 o más) y la visita de validación de Chanak.', 'With your community of committed families (10 or more) and Chanak’s validation visit.', 'Amb la teva comunitat de famílies compromeses (10 o més) i la visita de validació de Chanak.', 'Avec votre communauté de familles engagées (10 ou plus) et la visite de validation de Chanak.')),
+     d('Con tu comunidad de familias comprometidas (5 o más; 10 en España) y la visita de validación de Chanak.', 'With your community of committed families (5 or more; 10 in Spain) and Chanak’s validation visit.', 'Amb la teva comunitat de famílies compromeses (5 o més; 10 a Espanya) i la visita de validació de Chanak.', 'Avec votre communauté de familles engagées (5 ou plus ; 10 en Espagne) et la visite de validation de Chanak.')),
 ]
 
 KIT_EYE = d('Descarga gratuita', 'Free download', 'Descàrrega gratuïta', 'Téléchargement gratuit')
@@ -171,10 +171,10 @@ KIT_F = dict(
 FAQ_H2 = d('Preguntas frecuentes de socios', 'Partner FAQ', 'Preguntes freqüents de socis', 'Questions fréquentes des partenaires')
 FAQ = [
     (d('¿Quién puede abrir una Chanak Microschool?', 'Who can open a Chanak Microschool?', 'Qui pot obrir una Chanak Microschool?', 'Qui peut ouvrir une Chanak Microschool ?'),
-     d('Iglesias, cooperativas, educadores y organizaciones con entidad legal que ya reúnen a una comunidad de familias (10 o más), en Estados Unidos o en otros países. Las familias individuales entran por Homeschool Guiado o Dual Diploma.',
-       'Churches, co-ops, educators and organizations with a legal entity that already gather a community of families (10 or more), in the United States or in other countries. Individual families join through Guided Homeschool or Dual Diploma.',
-       'Esglésies, cooperatives, educadors i organitzacions amb entitat legal que ja reuneixen una comunitat de famílies (10 o més), als Estats Units o en altres països. Les famílies individuals entren per Homeschool Guiat o Dual Diploma.',
-       'Les églises, coopératives, éducateurs et organisations dotés d’une entité juridique qui réunissent déjà une communauté de familles (10 ou plus), aux États-Unis ou ailleurs. Les familles individuelles passent par Homeschool guidé ou Dual Diploma.')),
+     d('Iglesias, cooperativas, educadores y organizaciones con entidad legal que ya reúnen a una comunidad de familias (5 o más; 10 en España), en Estados Unidos o en otros países. Las familias individuales entran por Homeschool Guiado o Dual Diploma.',
+       'Churches, co-ops, educators and organizations with a legal entity that already gather a community of families (5 or more; 10 in Spain), in the United States or in other countries. Individual families join through Guided Homeschool or Dual Diploma.',
+       'Esglésies, cooperatives, educadors i organitzacions amb entitat legal que ja reuneixen una comunitat de famílies (5 o més; 10 a Espanya), als Estats Units o en altres països. Les famílies individuals entren per Homeschool Guiat o Dual Diploma.',
+       'Les églises, coopératives, éducateurs et organisations dotés d’une entité juridique qui réunissent déjà une communauté de familles (5 ou plus ; 10 en Espagne), aux États-Unis ou ailleurs. Les familles individuelles passent par Homeschool guidé ou Dual Diploma.')),
     (d('¿La Microschool queda acreditada?', 'Is the Microschool itself accredited?', 'La Microschool queda acreditada?', 'La Microschool est-elle elle-même accréditée ?'),
      d('No de forma independiente. La acreditación MSA-CESS es de Chanak International Academy y respalda los expedientes y diplomas que emite la escuela. Cada sede es un Microschool asociado (Partner Learning Center) que se valida y supervisa.',
        'Not independently. MSA-CESS accreditation belongs to Chanak International Academy and backs the records and diplomas issued by the school. Each site is a partner Microschool (Partner Learning Center) that is validated and supervised.',
@@ -213,7 +213,7 @@ COND_LEAD = d('Todas las alianzas comerciales y académicas se firman directamen
               'Tous les partenariats commerciaux et académiques sont signés directement avec Chanak International Academy, gérée par Chanak TrainUp Education, Inc., aussi bien pour Microschools USA que pour International Microschools.')
 COND = [
     (d('Mínimo de lanzamiento', 'Launch minimum', 'Mínim de llançament', 'Minimum de lancement'),
-     d('10 familias comprometidas.', '10 committed families.', '10 famílies compromeses.', '10 familles engagées.')),
+     d('Desde 5 familias en EE. UU.; desde 10 en España y otros países.', 'From 5 families in the U.S.; from 10 in Spain and other countries.', 'Des de 5 famílies als EUA; des de 10 a Espanya i altres països.', 'À partir de 5 familles aux États-Unis ; à partir de 10 en Espagne et dans les autres pays.')),
     (d('Contrato de alianza', 'Partnership agreement', 'Contracte d’aliança', 'Contrat de partenariat'),
      d('Por escrito y directamente con Chanak.', 'In writing and directly with Chanak.', 'Per escrit i directament amb Chanak.', 'Par écrit et directement avec Chanak.')),
     (d('Responsabilidad del operador local', 'Local operator’s responsibility', 'Responsabilitat de l’operador local', 'Responsabilité de l’opérateur local'),

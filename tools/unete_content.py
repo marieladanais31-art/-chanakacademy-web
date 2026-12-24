@@ -30,8 +30,8 @@ HUB = dict(
            'Share Chanak with the families you already serve. You receive approved materials, training and clear terms in writing.'),
     c2_cta=d('Conocer el programa →', 'Explore the program →'),
     c2_note=d('No está abierto a personas o familias que reciban fondos de un programa estatal de educación.', 'Not open to people or families who receive funds from a state education program.'),
-    ms=d('¿Lideras una iglesia o una comunidad de 10 familias o más? Conoce las <a href="{u}">alianzas Microschool</a>.',
-         'Do you lead a church or a community of 10 or more families? See <a href="{u}">Microschool partnerships</a>.'),
+    ms=d('¿Lideras una iglesia o una comunidad de 5 familias o más (10 en España)? Conoce las <a href="{u}">alianzas Microschool</a>.',
+         'Do you lead a church or a community of 5 or more families (10 in Spain)? See <a href="{u}">Microschool partnerships</a>.'),
 )
 
 # ── Mentores ──
