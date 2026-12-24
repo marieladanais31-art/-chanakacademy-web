@@ -127,6 +127,10 @@ class BudgetSheet(Flowable):
         c.setFillColor(INK); c.setFont('Sans', 9.2); yy = self.h - 13 * mm
         c.setFillColor(SOFT if not self.k.pm else colors.white); c.setStrokeColor(LINE)
         rows = L['scen']
+        if not rows:
+            c.setFillColor(MUTED); c.setFont('Sans', 9.2)
+            for ln in wrap_text(c, L['scen_note'], 'Sans', 9.2, col): c.drawString(x2, yy - 2, ln); yy -= 12
+            return
         cw = [col * 0.46, col * 0.27, col * 0.27]
         c.setFillColor(NAVY); c.rect(x2, yy - 2, col, 7 * mm, stroke=0, fill=1)
         c.setFillColor(colors.white); c.setFont('SansB', 8.6)

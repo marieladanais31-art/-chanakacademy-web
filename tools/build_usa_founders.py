@@ -46,10 +46,9 @@ T = {
    [('Coordinator','Organizes staff and academic follow-through. May oversee more than one site under the agreed structure.'),('Mentor','Supports daily goals, supervises assessments and tracks progress.'),('Assistant','Helps with routines and materials, under the mentor.')],
    'All staff who have access to students complete the background checks required where you operate. Coordinators and mentors complete the Chanak training pathway.'),
  s_budget=('BUDGET','Starting budget and monthly budget',
-   'You budget your local costs: staffing, premises, permits, supplies and any facility changes. Chanak’s institutional fees from the U.S. guide are below. The agreement sets the amounts billed to families and the billing months.',
-   [('One-time site onboarding','US$2,500 — US$1,250 at the start of the agreement and US$1,250 at school startup, before site activation.'),
-    ('Academic services','US$40 per active student per month.'),
-    ('Annual Chanak oversight (Component School)','Up to 100 students US$850 · 101–249 US$975 · 250–499 US$1,225 · 500–749 US$1,525 · 750–1,000 US$1,925 · more than 1,000 US$2,075.'),
+   'You budget your local costs: staffing, premises, permits, supplies and any facility changes. Chanak’s institutional fees are shared in the proposal, not published online. The agreement sets the amounts billed to families and the billing months.',
+   [('What you budget','Staffing, premises, permits, insurance, supplies and any facility changes.'),
+    ('What Chanak quotes','Chanak’s institutional fees (site onboarding, academic services and, for a Component School, annual oversight) are not published online. They are shared in writing in the partnership proposal, after the feasibility review.'),
     ('External review','MSA-CESS review, visits and travel, if applicable, are quoted separately.')],
    'Build your own scenarios with the editable budget calculator.', 'Open the budget calculator →', '/en/microschools/budget/'),
  s_site=('YOUR SITE','Preparing the building',
@@ -120,10 +119,9 @@ T = {
    [('Coordinador','Organiza al personal y el seguimiento académico. Puede supervisar más de una sede según la estructura acordada.'),('Mentor','Apoya las metas diarias, supervisa las evaluaciones y sigue el avance.'),('Asistente','Ayuda con rutinas y materiales, bajo la guía del mentor.')],
    'Todo el personal con acceso a los estudiantes completa las verificaciones de antecedentes que exige el lugar donde operas. Coordinadores y mentores completan la ruta de formación de Chanak.'),
  s_budget=('PRESUPUESTO','Presupuesto inicial y mensual',
-   'Tú presupuestas tus costes locales: personal, local, permisos, suministros y posibles adecuaciones. Abajo, las cuotas institucionales de Chanak de la guía de EE. UU. El convenio fija los importes que se facturan a las familias y los meses de facturación.',
-   [('Alta única de la sede','US$2,500 — US$1,250 al inicio del convenio y US$1,250 al arranque escolar, antes de activar la sede.'),
-    ('Servicios académicos','US$40 por estudiante activo al mes.'),
-    ('Supervisión anual de Chanak (Component School)','Hasta 100 estudiantes US$850 · 101–249 US$975 · 250–499 US$1,225 · 500–749 US$1,525 · 750–1,000 US$1,925 · más de 1,000 US$2,075.'),
+   'Tú presupuestas tus costes locales: personal, local, permisos, suministros y posibles adecuaciones. Las cuotas institucionales de Chanak se entregan en la propuesta, no se publican en línea. El convenio fija los importes que se facturan a las familias y los meses de facturación.',
+   [('Lo que presupuestas tú','Personal, local, permisos, seguros, suministros y posibles adecuaciones.'),
+    ('Lo que cotiza Chanak','Las cuotas institucionales de Chanak (alta de la sede, servicios académicos y, en una Component School, supervisión anual) no se publican en línea. Se entregan por escrito en la propuesta de alianza, después de la revisión de viabilidad.'),
     ('Revisión externa','La revisión de MSA-CESS, visitas y viajes, si corresponden, se cotizan aparte.')],
    'Crea tus propios escenarios con la calculadora de presupuesto editable.', 'Abrir la calculadora de presupuesto →', '/microschools/presupuesto/'),
  s_site=('TU LOCAL','Preparar el edificio',
@@ -217,7 +215,7 @@ def build(lang):
     hero = f'''<section class="hero-sec"><div class="wrap hero-grid"><div><span class="hero-badge">{E(t["badge"])}</span>
 <h1 class="hero-title">{t["h1"]}</h1><p class="hero-lead">{E(t["lead"])}</p>
 <div class="hero-ctas"><a href="#apply" class="btn btn-gold">{E(t["cta1"])}</a><a href="{GUIDE[lang]}" class="btn btn-outline-white" download>{E(t["cta2"])}</a></div></div>
-<div class="hero-image-wrap"><img src="/assets/img/microschool-classroom.webp" alt="{'Students in a small in-person group with their teacher' if lang=='en' else 'Estudiantes en un grupo pequeño presencial con su docente'}" width="640" height="400"><div class="hero-image-caption">{t["caption"]}</div></div></div></section>'''
+<div class="hero-image-wrap"><img src="/assets/img/gen/microschool-espacio.webp" alt="{'A bright, welcoming small-group classroom' if lang=='en' else 'Estudiantes en un grupo pequeño presencial con su docente'}" width="640" height="400"><div class="hero-image-caption">{t["caption"]}</div></div></div></section>'''
 
     h, d, cards = t['s_founders'][0], t['s_founders'][1], t['s_founders'][3]
     founders = sec('bg-white', 'founders', hdr(t['s_founders'][0], t['s_founders'][1], t['s_founders'][2]) + '<div class="us-3">' + ''.join(f'<div class="us-card"><div class="ic">{i}</div><h3>{E(a)}</h3><p>{E(b)}</p><p class="first">{E(c)}</p></div>' for i, a, b, c in cards) + '</div>'
